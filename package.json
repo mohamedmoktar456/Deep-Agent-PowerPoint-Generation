@@ -1,0 +1,15 @@
+{
+  "name": "deep-agent-powerpoint-studio-renderer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:benchmark": "node .claude/skills/powerpoint-generation/scripts/build_deck.mjs --spec samples/benchmark/deck.json --output output/standalone_skill.pptx",
+    "test": "node --test tests/renderer.test.mjs"
+  },
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  },
+  "overrides": {
+    "image-size": "^2.0.3"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Powering Remote Communities with Solar + Storage",
+  "subtitle": "A gated pilot to reduce modeled energy cost and fuel exposure",
+  "audience": "Community Energy Board",
+  "date": "December 2026",
+  "section_label": "NORTH VALLEY PILOT  /  ILLUSTRATIVE CASE",
+  "source_note": "Source: Project benchmark model. All figures are illustrative assumptions, not site results.",
+  "speaker_notes": "The scenario and every number in this deck are synthetic benchmark inputs supplied with the project.",
+  "slides": [
+    {
+      "title": "A 12-month pilot could lower modeled power cost by one third",
+      "layout": "metrics",
+      "takeaway": "The board can test the cost and reliability case before authorizing a broader rollout.",
+      "metrics": [
+        { "label": "Annual modeled savings", "value": "$2.04M", "context": "14.6 million kWh × $0.14/kWh" },
+        { "label": "Solar share target", "value": "42%", "context": "Share of annual electricity demand" },
+        { "label": "Battery capacity", "value": "18 MWh", "context": "Illustrative pilot assumption" }
+      ],
+      "speaker_notes": "Savings calculation: 14.6 GWh equals 14.6 million kWh. The unit-cost difference is $0.42 minus $0.28, or $0.14/kWh. Multiplying gives $2.044 million per year, rounded to $2.04M. These are illustrative assumptions, not site measurements."
+    },
+    {
+      "title": "The hybrid case lowers modeled cost per kWh by 33%",
+      "layout": "chart",
+      "takeaway": "The modeled $0.14/kWh reduction is the main economic case for testing the pilot.",
+      "chart": {
+        "title": "Illustrative energy cost ($/kWh)",
+        "categories": ["Diesel baseline", "Solar + storage"],
+        "series": [{ "name": "Modeled cost", "values": [0.42, 0.28] }],
+        "value_prefix": "$",
+        "max_value": 0.5
+      },
+      "chart_callout_value": "$0.14",
+      "chart_callout_label": "lower per kWh",
+      "chart_callout": "The cost gap depends on validating fuel, delivery, storage, and operating assumptions at the selected site.",
+      "speaker_notes": "The bar chart compares the supplied illustrative assumptions: $0.42/kWh diesel baseline and $0.28/kWh solar plus storage target. Relative reduction: ($0.42 − $0.28) / $0.42 = 33.3%, rounded to 33%."
+    },
+    {
+      "title": "Fuel and delivery savings offset the storage investment",
+      "layout": "table",
+      "takeaway": "The illustrative cost bridge reaches $0.28/kWh after adding solar and storage costs.",
+      "table": {
+        "columns": ["Cost element", "Diesel baseline", "Solar + storage", "Change"],
+        "rows": [
+          ["Generator fuel", "$0.27", "$0.12", "−$0.15"],
+          ["Fuel delivery", "$0.09", "$0.03", "−$0.06"],
+          ["Solar + storage", "$0.00", "$0.08", "+$0.08"],
+          ["Operations and maintenance", "$0.06", "$0.05", "−$0.01"],
+          ["Total per kWh", "$0.42", "$0.28", "−$0.14"]
+        ]
+      },
+      "table_note": "Illustrative cost components in dollars per kWh. Each column total matches the stated unit-cost assumption.",
+      "speaker_notes": "The baseline sums to $0.27 + $0.09 + $0.06 = $0.42/kWh. The hybrid case sums to $0.12 + $0.03 + $0.08 + $0.05 = $0.28/kWh. The components are synthetic and require site-level validation."
+    },
+    {
+      "title": "A 12-month pilot can verify reliability before scale",
+      "layout": "timeline",
+      "takeaway": "Use stage gates to test demand, installation readiness, and operating performance.",
+      "items": [
+        { "period": "MONTHS 0–3", "title": "Confirm site economics", "body": "Measure load and fuel use. Check the site, land rights, interconnection, and baseline service." },
+        { "period": "MONTHS 4–8", "title": "Procure and install", "body": "Validate bids against the cost model. Complete permitting, install the system, and document commissioning tests." },
+        { "period": "MONTHS 9–12", "title": "Prove operating results", "body": "Track uptime, solar share, delivered cost, and fuel displacement. Return to the board with measured results." }
+      ],
+      "speaker_notes": "The phases are proposed benchmark steps, not a contracted schedule. Set pass/fail thresholds before procurement and confirm site-specific lead times."
+    },
+    {
+      "title": "Approve a gated pilot with three measurable stop/go tests",
+      "layout": "columns",
+      "takeaway": "Authorize validation and conditional procurement, then require measured evidence before expansion.",
+      "items": [
+        { "tag": "GATE 1  /  VALIDATE", "title": "Confirm the baseline", "body": "Approve a site audit and measured load and fuel baseline. Recalculate savings using verified local costs." },
+        { "tag": "GATE 2  /  AUTHORIZE", "title": "Set a bid ceiling", "body": "Proceed to procurement only if bids, permits, land access, and interconnection meet board-approved limits." },
+        { "tag": "GATE 3  /  EVALUATE", "title": "Require operating proof", "body": "Review 12 months of uptime, solar contribution, delivered cost, and reliability before deciding on scale." }
+      ],
+      "speaker_notes": "Approval requested: fund the validation phase and allow procurement to proceed only after the board sets explicit cost, schedule, and reliability thresholds. No expansion is assumed in this benchmark."
+    }
+  ]
+}

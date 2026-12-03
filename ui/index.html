@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Northstar — Presentation Studio</title>
+  <style>
+    :root {
+      --ink: #152d39;
+      --muted: #60747c;
+      --line: #dce6e4;
+      --paper: #f6f8f5;
+      --white: #fff;
+      --green: #17866e;
+      --green-2: #dff2ea;
+      --gold: #dda84f;
+      --red: #a43c35;
+      --shadow: 0 24px 60px rgba(20, 45, 57, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 9% 3%, rgba(190, 226, 213, .32), transparent 30rem),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .shell { max-width: 1160px; margin: auto; padding: 26px 34px 64px; }
+    header { display: flex; align-items: center; justify-content: space-between; min-height: 58px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 750; letter-spacing: -.02em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; color: white; background: var(--ink); border-radius: 11px; }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .local-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; background: rgba(255,255,255,.72); color: var(--muted); font-size: 12px; }
+    .local-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-2); }
+    .hero { max-width: 760px; padding: 65px 0 34px; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 780; text-transform: uppercase; letter-spacing: .15em; }
+    h1 { margin: 14px 0 14px; max-width: 710px; font-size: clamp(38px, 5.4vw, 62px); line-height: 1.02; letter-spacing: -.055em; font-weight: 730; }
+    .hero p { margin: 0; max-width: 640px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, .78fr); gap: 20px; align-items: start; }
+    .panel { border: 1px solid rgba(210, 223, 219, .9); border-radius: 19px; background: rgba(255,255,255,.91); box-shadow: var(--shadow); }
+    .form-panel { padding: 27px; }
+    .side-panel { padding: 24px; }
+    .section-title { display: flex; align-items: center; gap: 11px; margin-bottom: 21px; }
+    .step { width: 26px; height: 26px; display: grid; place-items: center; background: var(--green-2); color: var(--green); border-radius: 50%; font-size: 12px; font-weight: 800; }
+    h2 { margin: 0; font-size: 16px; letter-spacing: -.02em; }
+    label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 720; }
+    .field { margin-bottom: 21px; }
+    textarea, input, select {
+      width: 100%; border: 1px solid #d8e3e0; border-radius: 11px; outline: none;
+      color: var(--ink); background: #fff; font: inherit; transition: border-color .15s, box-shadow .15s;
+    }
+    textarea:focus, input:focus, select:focus { border-color: #65aa96; box-shadow: 0 0 0 3px rgba(23,134,110,.1); }
+    textarea { min-height: 206px; resize: vertical; padding: 15px 16px; line-height: 1.58; font-size: 14px; }
+    input, select { height: 44px; padding: 0 12px; font-size: 13px; }
+    .hint { margin: 8px 0 0; color: #84949a; font-size: 11px; line-height: 1.5; }
+    .hint a { color: var(--green); font-weight: 650; text-decoration: none; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .provider-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 17px; }
+    .provider {
+      display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 42px;
+      border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--muted);
+      cursor: pointer; font: inherit; font-size: 12px; font-weight: 680;
+    }
+    .provider.active { border-color: #75b39f; background: #f1faf6; color: var(--green); box-shadow: inset 0 0 0 1px #75b39f; }
+    .provider svg { width: 16px; height: 16px; }
+    .key-wrap { position: relative; }
+    .key-wrap input { padding-right: 63px; }
+    .reveal { position: absolute; top: 0; right: 5px; height: 44px; padding: 0 9px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px; font-weight: 650; }
+    .key-safety { display: flex; gap: 8px; padding: 11px 12px; border-radius: 10px; background: #f4f7f6; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .key-safety svg { flex: 0 0 15px; width: 15px; height: 15px; margin-top: 1px; color: var(--green); }
+    .submit-row { display: flex; align-items: center; gap: 14px; margin-top: 23px; }
+    .submit {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-width: 196px; height: 48px;
+      padding: 0 18px; border: 0; border-radius: 11px; background: var(--ink); color: white; cursor: pointer;
+      font: inherit; font-size: 13px; font-weight: 720; transition: transform .15s, background .15s;
+    }
+    .submit:hover { background: #204757; transform: translateY(-1px); }
+    .submit:disabled { opacity: .62; cursor: wait; transform: none; }
+    .submit svg { width: 16px; height: 16px; }
+    .privacy-short { color: #829199; font-size: 11px; }
+    .status { display: none; margin-top: 18px; border-radius: 11px; padding: 14px 15px; font-size: 12px; line-height: 1.5; }
+    .status.show { display: block; }
+    .status.loading { color: #375a64; background: #eef5f3; }
+    .status.error { color: var(--red); background: #fff2f0; }
+    .status.success { color: #205e4f; background: #edf8f3; }
+    .status a { display: inline-flex; margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--green); color: white; font-weight: 700; text-decoration: none; }
+    .side-title { margin-bottom: 17px; }
+    .mini-slide { height: 158px; overflow: hidden; position: relative; padding: 19px; border-radius: 12px; color: white; background: #142e3c; }
+    .mini-kicker { color: #a8ddca; font-size: 7px; letter-spacing: .15em; font-weight: 700; }
+    .mini-title { max-width: 145px; margin-top: 18px; font-size: 18px; line-height: 1.05; font-weight: 760; letter-spacing: -.04em; }
+    .mini-sub { margin-top: 9px; color: #c8d8d8; font-size: 8px; }
+    .mini-art { position: absolute; right: 16px; top: 34px; width: 80px; height: 70px; border: 1px solid #60ad9a; background: repeating-linear-gradient(90deg,transparent 0 19px,#437a75 19px 20px), repeating-linear-gradient(0deg,#244956 0 19px,#437a75 19px 20px); }
+    .mini-sun { position: absolute; right: 29px; top: 17px; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); }
+    .feature-list { list-style: none; padding: 0; margin: 19px 0 0; }
+    .feature-list li { display: flex; gap: 10px; padding: 11px 0; border-bottom: 1px solid #edf1ef; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .feature-list li:last-child { border-bottom: 0; }
+    .check { flex: 0 0 17px; width: 17px; height: 17px; display: grid; place-items: center; border-radius: 50%; background: var(--green-2); color: var(--green); font-size: 10px; font-weight: 800; }
+    .note { margin-top: 20px; padding: 13px 14px; border-left: 2px solid var(--gold); background: #fbf8f0; color: #756947; font-size: 11px; line-height: 1.55; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 26px 4px 0; color: #819097; font-size: 10px; }
+    @media (max-width: 850px) { .workspace { grid-template-columns: 1fr; } .side-panel { display: none; } .hero { padding-top: 46px; } }
+    @media (max-width: 560px) { .shell { padding: 16px 15px 36px; } .local-pill { font-size: 0; } .local-pill i { margin: 0 3px; } .hero { padding-top: 44px; } .hero p { font-size: 14px; } .form-panel { padding: 20px 16px; } .two-col { grid-template-columns: 1fr; gap: 0; } .submit-row { align-items: flex-start; flex-direction: column; } .provider-row { gap: 5px; } .provider { font-size: 11px; } footer { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 17.5 12 4l7 13.5M8.5 12.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="18" r="2" fill="#dda84f"/></svg></span>
+        <span>Northstar <span style="font-weight:500;color:#7b8a90">/ Presentation Studio</span></span>
+      </div>
+      <div class="local-pill"><i></i> Runs on your computer</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Deep Agent PowerPoint Studio</div>
+      <h1>Turn a clear brief into a deck people can use.</h1>
+      <p>Describe the audience, the decision, and the evidence. The agent will build an editable PowerPoint, then check the file before you download it.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel form-panel">
+        <div class="section-title"><span class="step">1</span><h2>Describe your presentation</h2></div>
+        <form id="generation-form">
+          <div class="field">
+            <label for="prompt">Your brief</label>
+            <textarea id="prompt" name="prompt" required minlength="12" maxlength="30000" placeholder="Create a board presentation for a 12-month solar and storage pilot. The audience is the community energy board. Lead with the investment case, compare the cost assumptions I provide, outline the pilot gates, and end with the approval requested. Use a calm, editorial visual style."></textarea>
+            <p class="hint">Include source material, numbers, audience, slide count, and any design guidance you already know.</p>
+          </div>
+
+          <div class="section-title" style="margin-top:29px"><span class="step">2</span><h2>Choose an AI model</h2></div>
+          <div class="provider-row" role="group" aria-label="AI provider">
+            <button class="provider active" type="button" data-provider="google" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.24c1.9-1.75 2.98-4.33 2.98-7.35Z"/><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.62-2.42l-3.24-2.5c-.9.6-2.04.96-3.38.96-2.6 0-4.8-1.75-5.6-4.1H3.05v2.58A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 13.94a6.02 6.02 0 0 1 0-3.88V7.48H3.05a10 10 0 0 0 0 9.04l3.35-2.58Z"/><path fill="#EA4335" d="M12 5.96c1.47 0 2.8.5 3.84 1.5l2.88-2.88C16.96 2.96 14.7 2 12 2a10 10 0 0 0-8.95 5.48L6.4 10.06c.8-2.35 3-4.1 5.6-4.1Z"/></svg>Gemini</button>
+            <button class="provider" type="button" data-provider="openai" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2a4.2 4.2 0 0 0-7.6 2.45 4.2 4.2 0 0 0-1.1 7.25 4.2 4.2 0 0 0 4.1 6.45 4.2 4.2 0 0 0 7.35 1.55 4.2 4.2 0 0 0 6.2-4.2 4.2 4.2 0 0 0-.8-7.3A4.2 4.2 0 0 0 12 3.2Z" stroke="#536a73" stroke-width="1.5"/><path d="m7.1 8.3 9.8 5.7m-9.7 1.7 9.5-5.5m-4.8-4.6v11" stroke="#536a73" stroke-width="1.4" stroke-linecap="round"/></svg>OpenAI</button>
+            <button class="provider" type="button" data-provider="anthropic" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9 3h3.2l6 18h-3.3l-1.2-3.8H9.4L8.1 21H4.8L12.9 3Zm3.8 11.4-2.4-7.5-3.1 7.5h5.5Z" fill="#536a73"/><path d="m2 21 6.8-18h2.5L4.5 21H2Z" fill="#536a73"/></svg>Anthropic</button>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="model">Model</label>
+              <input id="model" name="model" value="gemini-4-carbon" required autocomplete="off">
+              <p class="hint" id="model-hint">Gemini 4 Carbon, a strong reasoning option.</p>
+            </div>
+            <div class="field">
+              <label for="api-key">API key</label>
+              <div class="key-wrap">
+                <input id="api-key" name="api_key" type="password" placeholder="Paste your provider key" autocomplete="off" spellcheck="false">
+                <button class="reveal" type="button" id="reveal-key">Show</button>
+              </div>
+              <p class="hint" id="key-hint">Create or copy a key in <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio</a>.</p>
+            </div>
+          </div>
+          <div class="key-safety"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.1 16.2 4v4.8c0 4.1-2.5 7.1-6.2 9.1-3.7-2-6.2-5-6.2-9.1V4L10 2.1Z" stroke="currentColor" stroke-width="1.5"/><path d="m7.2 9.8 1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The key is sent from this page to the local agent and then to the selected model provider. It stays in memory for this request and is not saved in the project or browser storage.</span></div>
+          <div class="submit-row">
+            <button class="submit" id="submit-button" type="submit"><span>Create my PowerPoint</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="privacy-short">Your files stay in this project folder.</span>
+          </div>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="panel side-panel">
+        <div class="section-title side-title"><span class="step">✓</span><h2>What you’ll get</h2></div>
+        <div class="mini-slide" aria-label="Preview of the benchmark presentation style">
+          <div class="mini-kicker">FIELD NOTE / DECISION BRIEF</div>
+          <div class="mini-title">A clear case for the next decision.</div>
+          <div class="mini-sub">Evidence-led. Editable. Ready to present.</div>
+          <div class="mini-sun"></div><div class="mini-art"></div>
+        </div>
+        <ul class="feature-list">
+          <li><span class="check">✓</span><span>Editable text, shapes, native charts, and tables</span></li>
+          <li><span class="check">✓</span><span>Sources and presenter notes alongside the slides</span></li>
+          <li><span class="check">✓</span><span>PowerPoint package and content checks before download</span></li>
+          <li><span class="check">✓</span><span>Shared skills for the standalone workflow and Deep Agent</span></li>
+        </ul>
+        <div class="note"><strong>Evidence matters.</strong> Supply the numbers and source documents you want the deck to rely on. The agent will label assumptions and won’t treat the sample benchmark as real project data.</div>
+      </aside>
+    </section>
+    <footer><span>Deep Agent PowerPoint Studio</span><span>Local interface · API keys are not stored</span></footer>
+  </main>
+  <script>
+    const providerButtons = [...document.querySelectorAll('.provider')];
+    const modelField = document.querySelector('#model');
+    const keyField = document.querySelector('#api-key');
+    const modelHint = document.querySelector('#model-hint');
+    const keyHint = document.querySelector('#key-hint');
+    const statusBox = document.querySelector('#status');
+    const submitButton = document.querySelector('#submit-button');
+    const providerDetails = {
+      google: {
+        model: 'gemini-4-carbon', hint: 'Gemini 4 Carbon, a strong reasoning option.',
+        key: 'Google AI Studio', url: 'https://aistudio.google.com/apikey'
+      },
+      openai: {
+        model: 'gpt-6-astra', hint: 'Change the model name if your account uses a different model.',
+        key: 'OpenAI platform', url: 'https://platform.openai.com/api-keys'
+      },
+      anthropic: {
+        model: 'claude-sonnet-5', hint: 'Change the model name if your account uses a different model.',
+        key: 'Anthropic Console', url: 'https://console.anthropic.com/settings/keys'
+      }
+    };
+    let selectedProvider = 'google';
+    providerButtons.forEach(button => button.addEventListener('click', () => {
+      selectedProvider = button.dataset.provider;
+      providerButtons.forEach(other => {
+        const active = other === button;
+        other.classList.toggle('active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+      const detail = providerDetails[selectedProvider];
+      modelField.value = detail.model;
+      modelHint.textContent = detail.hint;
+      keyHint.innerHTML = `Create or copy a key in <a href="${detail.url}" target="_blank" rel="noreferrer">${detail.key}</a>.`;
+    }));
+    document.querySelector('#reveal-key').addEventListener('click', event => {
+      const reveal = keyField.type === 'password';
+      keyField.type = reveal ? 'text' : 'password';
+      event.currentTarget.textContent = reveal ? 'Hide' : 'Show';
+    });
+    document.querySelector('#generation-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      statusBox.className = 'status show loading';
+      statusBox.textContent = 'Building your deck. Research, writing, rendering, and file review can take a few minutes.';
+      submitButton.disabled = true;
+      submitButton.querySelector('span').textContent = 'Working on your deck…';
+      try {
+        const response = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt: document.querySelector('#prompt').value,
+            provider: selectedProvider,
+            model: modelField.value,
+            api_key: keyField.value
+          })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || 'Generation failed.');
+        statusBox.className = 'status show success';
+        statusBox.innerHTML = `Your ${result.review.slide_count}-slide PowerPoint is ready. The file passed package review with ${result.review.chart_part_count} native chart and ${result.review.table_slide_count} slide with a table.<br><a href="${result.download_url}">Download PowerPoint</a>`;
+      } catch (error) {
+        statusBox.className = 'status show error';
+        statusBox.textContent = error.message;
+      } finally {
+        keyField.value = '';
+        submitButton.disabled = false;
+        submitButton.querySelector('span').textContent = 'Create my PowerPoint';
+      }
+    });
+  </script>
+</body>
+</html>

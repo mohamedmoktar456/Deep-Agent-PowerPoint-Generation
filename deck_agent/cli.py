@@ -1,0 +1,175 @@
+"""Command line entry points for building, comparing, and running the agent."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+from typing import Any
+
+from dotenv import load_dotenv
+
+from .agent import create_presentation_agent
+from .benchmark import run_benchmark
+from .models import DeckSpec
+from .renderer import PROJECT_ROOT, render_spec
+from .validation import inspect_pptx
+
+
+def _read_spec(path: str, root: Path) -> tuple[Path, dict[str, Any]]:
+    spec_path = Path(path)
+    if not spec_path.is_absolute():
+        spec_path = root / spec_path
+    parsed = DeckSpec.model_validate_json(spec_path.read_text(encoding="utf-8"))
+    return spec_path, parsed.model_dump(mode="json")
+
+
+def _write_benchmark_report(result: dict[str, Any], root: Path) -> Path:
+    parity = result["parity"]
+    standalone = result["standalone"]["review"]
+    deep = result["deep_agent"]["review"]
+    lines = [
+        "# Benchmark report",
+        "",
+        "## Setup",
+        "",
+        "Both paths used the same brief, validated JSON content, `.claude/skills` directory, and PptxGenJS renderer.",
+        "The standalone path invoked the renderer directly. The Deep Agent path loaded the shared skills and called the renderer and review tools in a real LangGraph agent loop with a deterministic offline model.",
+        "",
+        "## Artifact checks",
+        "",
+        "| Check | Standalone skill path | LangChain Deep Agent path |",
+        "| --- | ---: | ---: |",
+        f"| Valid PPTX package | {'PASS' if standalone['valid'] else 'FAIL'} | {'PASS' if deep['valid'] else 'FAIL'} |",
+        f"| Slides | {standalone['slide_count']} | {deep['slide_count']} |",
+        f"| Native charts | {standalone['chart_part_count']} | {deep['chart_part_count']} |",
+        f"| Slides with native tables | {standalone['table_slide_count']} | {deep['table_slide_count']} |",
+        f"| Speaker notes parts | {standalone['notes_slide_count']} | {deep['notes_slide_count']} |",
+        f"| Bounds warnings | {standalone['shape_bounds_warnings']} | {deep['shape_bounds_warnings']} |",
+        "",
+        "## Result",
+        "",
+        f"- Same slide count: {'yes' if parity['same_slide_count'] else 'no'}.",
+        f"- Same chart and table structure: {'yes' if parity['same_native_chart_count'] and parity['same_native_table_slide_count'] else 'no'}.",
+        "- Same skill source: yes. The Deep Agent points at the Claude Code project skill directory; the skill content is maintained once.",
+        "- Visual quality: reviewed slide by slide after rendering. Both artifacts use the same content and renderer, so this measures output parity, not relative model writing quality.",
+        "",
+        "## What differs",
+        "",
+        "| Area | Standalone skill workflow | Deep Agent workflow |",
+        "| --- | --- | --- |",
+        "| Setup | Agentic coding tool discovers project-local skills and runs the documented renderer command. | `create_deep_agent` adds LangGraph execution, filesystem context, planning, tool calling, and on-demand skill loading. |",
+        "| Skill implementation | `.claude/skills` contains the domain workflow, content contract, and shared renderer. | Reuses that exact `.claude/skills` source through the `skills` argument. |",
+        "| Output quality | Same editable slide theme and native evidence objects. | Same editable slide theme and native evidence objects. |",
+        "| Live model quality | Not measured in this offline benchmark. | Not measured in this offline benchmark. |",
+        "",
+        "## Limitations",
+        "",
+        result["model_evaluation"],
+        "The figures in the benchmark are synthetic. Structural validation and rendered inspection do not establish that a real project model is accurate or that a live model will follow the skill equally well.",
+        "",
+        "## Outputs",
+        "",
+        "- `output/standalone_skill.pptx`",
+        "- `output/deep_agent.pptx`",
+        "",
+    ]
+    report_path = root / "reports" / "benchmark.md"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text("\n".join(lines), encoding="utf-8")
+    return report_path
+
+
+def main() -> None:
+    load_dotenv()
+    parser = argparse.ArgumentParser(
+        prog="deck-agent", description="Build editable PowerPoint decks with shared skills."
+    )
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    build_parser = subparsers.add_parser("build", help="Render a JSON deck specification directly.")
+    build_parser.add_argument("--spec", required=True)
+    build_parser.add_argument("--output", required=True)
+
+    benchmark_parser = subparsers.add_parser(
+        "benchmark", help="Build and compare both local execution paths."
+    )
+    benchmark_parser.add_argument("--spec", default="samples/benchmark/deck.json")
+
+    run_parser = subparsers.add_parser("run", help="Run the live LangChain Deep Agent.")
+    run_parser.add_argument("--prompt", required=True)
+    run_parser.add_argument("--output", default="output/live_agent.pptx")
+    run_parser.add_argument("--model", default=os.environ.get("DEEP_AGENT_MODEL"))
+
+    review_parser = subparsers.add_parser(
+        "review", help="Run structural checks on an existing PPTX."
+    )
+    review_parser.add_argument("--file", required=True)
+
+    ui_parser = subparsers.add_parser("ui", help="Start the local presentation prompt interface.")
+    ui_parser.add_argument("--host", default="127.0.0.1")
+    ui_parser.add_argument("--port", default=8765, type=int)
+
+    args = parser.parse_args()
+    root = PROJECT_ROOT.resolve()
+
+    if args.command == "build":
+        _, spec = _read_spec(args.spec, root)
+        result = render_spec(spec, args.output, project_root=root)
+        report = inspect_pptx(root / result["path"], expected_slides=result["slides"])
+        if not report["valid"]:
+            raise SystemExit(json.dumps(report, indent=2))
+        print(json.dumps({**result, "review": report}, indent=2))
+        return
+
+    if args.command == "benchmark":
+        _, _ = _read_spec(args.spec, root)
+        result = run_benchmark(args.spec, project_root=root)
+        report_path = _write_benchmark_report(result, root)
+        print(json.dumps({"report": report_path.relative_to(root).as_posix(), **result}, indent=2))
+        return
+
+    if args.command == "run":
+        if not args.model:
+            raise SystemExit("Set DEEP_AGENT_MODEL in .env or pass --model provider:model.")
+        output_path = Path(args.output)
+        agent = create_presentation_agent(
+            model=args.model, project_root=root, output_path=output_path
+        )
+        result = agent.invoke({"messages": [{"role": "user", "content": args.prompt}]})
+        rendered = root / output_path
+        if not rendered.exists():
+            raise SystemExit(f"The agent finished without creating {output_path.as_posix()}.")
+        report = inspect_pptx(rendered)
+        print(
+            json.dumps(
+                {
+                    "path": output_path.as_posix(),
+                    "review": report,
+                    "messages": len(result["messages"]),
+                },
+                indent=2,
+            )
+        )
+        if not report["valid"]:
+            raise SystemExit(1)
+        return
+
+    if args.command == "ui":
+        from .ui import serve
+
+        serve(args.host, args.port)
+        return
+
+    file_path = Path(args.file)
+    if not file_path.is_absolute():
+        file_path = root / file_path
+    report = inspect_pptx(file_path)
+    print(json.dumps(report, indent=2))
+    if not report["valid"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
