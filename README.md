@@ -8,7 +8,7 @@ A reproducible comparison of a skill-driven coding agent and a LangChain Deep Ag
 - `powerpoint-generation`, the main skill, with a structured content contract, a reusable JavaScript renderer, and a checklist for a final visual review.
 - `source-research` and `visual-review` companion skills for traceable claims and slide-by-slide quality checks.
 - A self-hosted LangChain Deep Agent that can invoke the renderer and inspect the resulting PPTX.
-- A local browser interface for entering a brief, choosing Gemini/OpenAI/Anthropic, supplying a key, and downloading the generated deck.
+- A local browser interface for entering a brief and saving a Google AI Studio generated deck to `output/`.
 - A six-slide benchmark brief and two real `.pptx` files built from the same content and renderer, one for each execution path.
 - Offline integration tests for the Deep Agent graph, skills configuration, OOXML package, editable chart/table, and output review.
 
@@ -18,16 +18,16 @@ The benchmark holds the brief, content payload, skill files, renderer, and visua
 
 The skill files and scripts were drafted and refined in this Codex agentic coding session. Claude Code is installed on the machine but was logged out during this build; the project uses its standard `.claude/skills/` location so Claude Code can use the same maintained skill tree after sign-in.
 
-This workspace had no logged-in Claude Code session or provider API key during the build. The local end-to-end comparison uses a deterministic tool-calling model in the Deep Agent integration test, so it tests real agent assembly, skill loading, tool execution, and PPTX generation without pretending to measure model reasoning. To compare live model output, configure a provider key and run the optional live command below.
+The local end-to-end comparison uses a deterministic tool-calling model in the Deep Agent integration test, so it tests real agent assembly, skill loading, tool execution, and PPTX generation without pretending to measure model reasoning. The live interface and CLI now use the Google AI Studio key configured in `.env`.
 
-The UI supports live provider API calls. Gemini is the default and uses `gemini-4-carbon`; you can get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). OpenAI and Anthropic providers are also available. The key is passed to the local server for one request, held in memory, and not written to `.env` or browser storage. A provider may charge for model usage.
+The app uses `gemini-3.5-flash-lite` through Google AI Studio. The API key is read from the local `.env` file and never sent through the browser. Model availability and pricing can change; check [Google AI Studio](https://aistudio.google.com/) before use.
 
 ## Requirements
 
 - Python 3.11 or newer
 - Node.js 20 or newer
 - `uv` and `npm`
-- An LLM provider key only for live model runs
+- A Google AI Studio API key for live model runs
 
 ## Install
 
@@ -37,14 +37,14 @@ npm install
 Copy-Item .env.example .env
 ```
 
-Edit `.env` and set a model supported by LangChain plus its provider key. For example:
+Set `GOOGLE_API_KEY` in `.env`. The project already has a local `.env` configured from the key you supplied:
 
 ```dotenv
-DEEP_AGENT_MODEL=google:gemini-4-carbon
+DEEP_AGENT_MODEL=google:gemini-3.5-flash-lite
 GOOGLE_API_KEY=your-key
 ```
 
-Use the model identifier and credentials for your chosen LangChain provider. `DEEP_AGENT_MODEL` accepts the documented `provider:model` format.
+Keep `.env` private; it is excluded from Git. The project uses only Google AI Studio.
 
 ## Prompt interface
 
@@ -54,9 +54,9 @@ Start the local UI:
 uv run python -m deck_agent.cli ui
 ```
 
-Open `http://127.0.0.1:8765`. Enter a presentation brief, select Gemini, OpenAI, or Anthropic, choose a model, and provide the matching API key. The server binds to localhost only. Keys are not saved; generated files are written to `output/`.
+Open `http://127.0.0.1:8765` and enter a presentation brief. Click **Use example** to fill in a sample brief, then edit it as needed. The server binds to localhost only, reads the key from `.env`, and saves generated files to `output/`.
 
-For Gemini, create a key in [Google AI Studio](https://aistudio.google.com/apikey), then paste it into the UI. No key is needed to run the offline benchmark and test suite, but live prompt generation requires a provider API key.
+If you need to replace the key, create one in [Google AI Studio](https://aistudio.google.com/apikey) and update the `GOOGLE_API_KEY` value in `.env`. No key is needed to run the offline benchmark and test suite.
 
 ## Build and compare the benchmark
 
@@ -70,7 +70,7 @@ uv run python -m deck_agent.cli benchmark --spec samples/benchmark/deck.json
 For a live model run after setting `.env`:
 
 ```powershell
-uv run python -m deck_agent.cli run --model google:gemini-4-carbon --prompt "Create a board-ready deck from samples/benchmark/brief.md" --output output/live_agent.pptx
+uv run python -m deck_agent.cli run --prompt "Create a board-ready deck from samples/benchmark/brief.md" --output output/live_agent.pptx
 ```
 
 For the standalone Claude Code path, open this repository with Claude Code and invoke `/powerpoint-generation` with the brief. The project skill uses the Python validation wrapper and the same JavaScript renderer.
@@ -84,7 +84,7 @@ uv run pytest -q
 npm test
 ```
 
-The tests check real generated PowerPoint packages. They do not replace opening the deck in PowerPoint or visually reviewing every rendered slide. The benchmark report separates automated checks from the visual inspection. A live model API call remains untested until you provide or enter a provider key.
+The tests check real generated PowerPoint packages. They do not replace opening the deck in PowerPoint or visually reviewing every rendered slide. The benchmark report separates automated checks from the visual inspection. See `reports/live-google-check.md` for the real Google AI Studio and UI integration run.
 
 ## Skill locations
 

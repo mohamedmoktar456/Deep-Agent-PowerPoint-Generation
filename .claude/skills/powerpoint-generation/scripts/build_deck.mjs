@@ -108,7 +108,7 @@ function addCover(pptx, spec) {
     x: 11.88, y: 4.58, w: 0.46, h: 0.78,
     fill: { color: C.teal },
   });
-  addText(slide, spec.source_note ?? "Illustrative benchmark", {
+  addText(slide, spec.source_note || "Source: User-provided brief; no external data.", {
     x: 0.76, y: 6.95, w: 8.8, h: 0.24,
     color: "B9C9CA", fontSize: 9,
   });
@@ -139,7 +139,7 @@ function addChrome(slide, spec, item, index) {
     x: 0.68, y: 0.31, w: 5.0, h: 0.34,
     color: C.teal, fontSize: 9.5, bold: true, charSpacing: 1.0,
   });
-  const source = item.source_note || spec.source_note || "Source: Verify figures and assumptions before external use.";
+  const source = item.source_note || spec.source_note || "Source: User-provided brief; no external data.";
   addText(slide, source, {
     x: 0.7, y: 6.95, w: 11.5, h: 0.3,
     color: C.muted, fontSize: 9.5, fit: "shrink",

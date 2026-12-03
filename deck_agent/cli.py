@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 from .agent import create_presentation_agent
 from .benchmark import run_benchmark
 from .models import DeckSpec
+from .providers import create_chat_model, resolve_api_key
 from .renderer import PROJECT_ROOT, render_spec
 from .validation import inspect_pptx
 
@@ -82,7 +83,7 @@ def _write_benchmark_report(result: dict[str, Any], root: Path) -> Path:
 
 
 def main() -> None:
-    load_dotenv()
+    load_dotenv(PROJECT_ROOT / ".env", override=False)
     parser = argparse.ArgumentParser(
         prog="deck-agent", description="Build editable PowerPoint decks with shared skills."
     )
@@ -100,7 +101,9 @@ def main() -> None:
     run_parser = subparsers.add_parser("run", help="Run the live LangChain Deep Agent.")
     run_parser.add_argument("--prompt", required=True)
     run_parser.add_argument("--output", default="output/live_agent.pptx")
-    run_parser.add_argument("--model", default=os.environ.get("DEEP_AGENT_MODEL"))
+    run_parser.add_argument(
+        "--model", default=os.environ.get("DEEP_AGENT_MODEL", "google:gemini-3.5-flash-lite")
+    )
 
     review_parser = subparsers.add_parser(
         "review", help="Run structural checks on an existing PPTX."
@@ -131,11 +134,18 @@ def main() -> None:
         return
 
     if args.command == "run":
-        if not args.model:
-            raise SystemExit("Set DEEP_AGENT_MODEL in .env or pass --model provider:model.")
+        model_spec = args.model.strip()
+        provider, separator, model_name = model_spec.partition(":")
+        if separator and provider != "google":
+            raise SystemExit("This project is configured for Google AI Studio only.")
+        if not separator:
+            model_name = model_spec
+        live_model = create_chat_model(
+            "google", model_name, resolve_api_key("google", submitted_key=None)
+        )
         output_path = Path(args.output)
         agent = create_presentation_agent(
-            model=args.model, project_root=root, output_path=output_path
+            model=live_model, project_root=root, output_path=output_path
         )
         result = agent.invoke({"messages": [{"role": "user", "content": args.prompt}]})
         rendered = root / output_path

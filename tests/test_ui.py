@@ -1,13 +1,16 @@
 import json
 import threading
 from http.server import ThreadingHTTPServer
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+
+import pytest
 
 from deck_agent.renderer import PROJECT_ROOT, render_spec
 from deck_agent.ui import make_handler
 
 
-def test_local_ui_loads_and_reports_provider_defaults():
+def test_local_ui_loads_google_configuration():
     server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler())
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
@@ -18,32 +21,45 @@ def test_local_ui_loads_and_reports_provider_defaults():
         with urlopen(f"{base}/api/status") as response:
             status = json.loads(response.read())
         assert "Describe your presentation" in html
-        assert "gemini-4-carbon" in html
-        assert {provider["id"] for provider in status["providers"]} == {
-            "google",
-            "openai",
-            "anthropic",
-        }
+        assert "Generate both &amp; compare" in html
+        assert "Use example" in html
+        assert "example-prompt" in html
+        assert 'id="model"' not in html
+        assert "Download PowerPoint" not in html
+        assert "download_url" not in html
+        assert "Your API key stays in the local .env file" not in html
+        assert status["provider"] == "google"
+        assert status["model"] == "gemini-3.5-flash-lite"
+        assert isinstance(status["configured"], bool)
+        assert "openai" not in status
+        assert "anthropic" not in status
+        assert 'name="api_key"' not in html
     finally:
         server.shutdown()
         server.server_close()
         thread.join(timeout=2)
 
 
-def test_ui_generation_endpoint_and_powerpoint_download(monkeypatch):
+def test_ui_comparison_endpoint_saves_both_decks_and_report(monkeypatch):
     target = PROJECT_ROOT / "output" / "presentation_112233aabb.pptx"
     spec = json.loads((PROJECT_ROOT / "samples/benchmark/deck.json").read_text(encoding="utf-8"))
 
     def fake_generate_from_prompt(*, prompt, provider, model_name, api_key, project_root):
         assert prompt == "Create a concise investor update."
         assert provider == "google"
-        assert model_name == "gemini-4-carbon"
-        assert api_key == "temporary-key"
+        assert model_name == "gemini-3.5-flash-lite"
+        assert api_key == ""
         render_spec(spec, target, project_root=project_root)
         return {
-            "filename": target.name,
-            "download_url": f"/output/{target.name}",
-            "review": {"slide_count": 6, "chart_part_count": 1, "table_slide_count": 1},
+            "standalone": {
+                "path": "output/standalone.pptx",
+                "review": {"valid": True, "slide_count": 6},
+            },
+            "deep_agent": {
+                "path": "output/deep_agent.pptx",
+                "review": {"valid": True, "slide_count": 6},
+            },
+            "comparison_path": "output/comparison.md",
         }
 
     monkeypatch.setattr("deck_agent.ui.generate_from_prompt", fake_generate_from_prompt)
@@ -57,8 +73,7 @@ def test_ui_generation_endpoint_and_powerpoint_download(monkeypatch):
             data=json.dumps({
                 "prompt": "Create a concise investor update.",
                 "provider": "google",
-                "model": "gemini-4-carbon",
-                "api_key": "temporary-key",
+                "model": "gemini-3.5-flash-lite",
             }).encode("utf-8"),
             headers={"Content-Type": "application/json"},
             method="POST",
@@ -66,10 +81,15 @@ def test_ui_generation_endpoint_and_powerpoint_download(monkeypatch):
         with urlopen(request) as response:
             result = json.loads(response.read())
         assert result["ok"] is True
-        assert "temporary-key" not in json.dumps(result)
-        with urlopen(f"{base}{result['download_url']}") as response:
-            downloaded = response.read()
-        assert downloaded[:2] == b"PK"
+        assert result["standalone"]["review"]["valid"] is True
+        assert result["deep_agent"]["review"]["valid"] is True
+        assert result["comparison_path"] == "output/comparison.md"
+        assert "download_url" not in result
+        assert "api_key" not in json.dumps(result)
+        assert target.read_bytes()[:2] == b"PK"
+        with pytest.raises(HTTPError) as error:
+            urlopen(f"{base}/output/{target.name}")
+        assert error.value.code == 404
     finally:
         target.unlink(missing_ok=True)
         server.shutdown()

@@ -8,10 +8,8 @@ version = "0.1.0"
 description = "A skill-driven PowerPoint generator and LangChain Deep Agent comparison"
 requires-python = ">=3.11"
 dependencies = [
-  "langchain-anthropic>=1.0.0",
   "langchain-google-genai>=4.0.0",
   "deepagents>=0.3.0",
-  "langchain-openai>=0.3.0",
   "pydantic>=2.7",
   "python-dotenv>=1.0.1",
 ]

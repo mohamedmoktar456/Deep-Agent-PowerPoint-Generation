@@ -1,0 +1,25 @@
+# Live Google AI Studio check
+
+Date: 2026-12-03
+
+## Setup
+
+- Provider: Google AI Studio
+- Model: `gemini-3.5-flash-lite`
+- Credential: loaded from the ignored project `.env`; only `GOOGLE_API_KEY` was copied from the supplied environment file. No credential value is recorded here.
+
+The first test against `gemini-3.8-flash` returned a temporary HTTP 503 for high demand. A short request to `gemini-3.5-flash-lite` succeeded, so that model is the configured default.
+
+## Results
+
+- A real `generateContent` request to Google AI Studio succeeded.
+- A real LangChain Deep Agent CLI run created `output/live_google_verified.pptx`. Structural review passed with 6 slides, 6 notes pages, 1 native table, and 0 bounds warnings. The deck was rendered and each slide was visually inspected.
+- A separate live request through the local UI completed the UI → Gemini → Deep Agent → PPTX generation path. The local status and generation endpoints returned HTTP 200, and the generated file passed PPTX package inspection. The temporary UI-generated file was removed after the check.
+- After the UI stopped offering downloads, another live request returned a saved `output/` path with no `download_url`; the generated 7-slide file passed review, and the download route returned HTTP 404 as intended. The temporary file was removed.
+- The Python suite passed (14 tests), Ruff passed, and both JavaScript tests passed, including the example-prompt behavior check.
+
+## Limits
+
+This confirms the supplied key, Google model, Deep Agent tool loop, renderer, and local UI work together. The UI previously offered a download route; it now saves the deck to `output/` without a download control. It does not compare live Claude Code reasoning with live Deep Agent reasoning. The existing benchmark holds the content and renderer constant and tests output parity offline; it is not a live model quality comparison.
+
+The sample deck uses a text and table format, so the validator reports that it contains no native chart. This is an informational warning, not a package or layout failure.

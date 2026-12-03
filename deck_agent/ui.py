@@ -4,11 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
-import mimetypes
-import re
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import urlparse
 
 from .providers import DEFAULT_MODELS
 from .renderer import PROJECT_ROOT
@@ -16,7 +15,6 @@ from .service import generate_from_prompt
 
 UI_DIR = PROJECT_ROOT / "ui"
 MAX_BODY_BYTES = 40_000
-FILENAME_RE = re.compile(r"^presentation_[a-f0-9]{10}\.pptx$")
 
 
 def make_handler(project_root: Path = PROJECT_ROOT):
@@ -56,28 +54,10 @@ def make_handler(project_root: Path = PROJECT_ROOT):
                     200,
                     {
                         "ready": True,
-                        "providers": [
-                            {"id": key, "default_model": value}
-                            for key, value in DEFAULT_MODELS.items()
-                        ],
+                        "provider": "google",
+                        "model": DEFAULT_MODELS["google"],
+                        "configured": bool(os.getenv("GOOGLE_API_KEY", "").strip()),
                     },
-                )
-                return
-            if parsed.path.startswith("/output/"):
-                filename = unquote(parsed.path.removeprefix("/output/"))
-                if not FILENAME_RE.fullmatch(filename):
-                    self._send_json(404, {"error": "Presentation not found."})
-                    return
-                target = (project_root / "output" / filename).resolve()
-                if not target.is_relative_to((project_root / "output").resolve()) or not target.is_file():
-                    self._send_json(404, {"error": "Presentation not found."})
-                    return
-                mime = mimetypes.guess_type(filename)[0] or "application/octet-stream"
-                self._send(
-                    200,
-                    target.read_bytes(),
-                    mime,
-                    {"Content-Disposition": f'attachment; filename="{filename}"'},
                 )
                 return
             self._send_json(404, {"error": "Not found."})
@@ -101,9 +81,9 @@ def make_handler(project_root: Path = PROJECT_ROOT):
                     raise ValueError("Request must be a JSON object.")
                 result = generate_from_prompt(
                     prompt=str(payload.get("prompt", "")),
-                    provider=str(payload.get("provider", "google")),
-                    model_name=str(payload.get("model", DEFAULT_MODELS["google"])),
-                    api_key=str(payload.get("api_key", "")),
+                    provider="google",
+                    model_name=DEFAULT_MODELS["google"],
+                    api_key="",
                     project_root=project_root,
                 )
                 self._send_json(200, {"ok": True, **result})

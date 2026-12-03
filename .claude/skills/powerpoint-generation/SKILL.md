@@ -11,6 +11,9 @@ Turn the brief into a concise, evidence-led presentation. Use the same workflow 
 
 1. Read the brief and any supplied files. Identify audience, purpose, decision, constraints, requested slide count, and source material.
 2. Resolve factual claims from user material or traceable sources. Keep assumptions visibly labeled. If a missing fact would change the recommendation or chart, ask before presenting it as fact.
+   - Never invent a presentation date, numeric target, milestone, benchmark, or source name. Leave the date blank unless the user supplied it.
+   - Mark any added operational recommendation as `Proposed`; do not describe it as user-provided or sourced. Do not add numeric thresholds or dates unless the brief provides them or research supports them.
+   - When the brief is the only source, use `Source: User-provided brief; no external data.` Do not create generic source names such as “planning assumptions” or “risk assessment.”
 3. Write a one-sentence takeaway for the deck and an evidence-backed action title for each content slide. Use a cover for a new deck unless the brief asks to omit it or requests a one- or two-slide one-off.
 4. Plan a varied sequence. Prefer editable text, PowerPoint shapes, tables, and charts. A chart needs units, period, labeled categories, and a source. Keep data and claims consistent.
 5. Create a JSON deck specification that follows `references/content_contract.md`. Keep sources and assumptions in `source_note` and slide `speaker_notes`.

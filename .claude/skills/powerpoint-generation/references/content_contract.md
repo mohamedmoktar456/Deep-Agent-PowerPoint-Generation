@@ -7,8 +7,8 @@ The renderer accepts one UTF-8 JSON object with this shape:
   "title": "Decision-focused deck title",
   "subtitle": "Short context for the audience",
   "audience": "Decision makers",
-  "date": "December 2026",
-  "source_note": "Source: report name, date, and link. Assumptions are identified.",
+  "date": "",
+  "source_note": "Source: User-provided brief; no external data.",
   "slides": [
     {
       "title": "Evidence-backed action title",
@@ -23,7 +23,7 @@ The renderer accepts one UTF-8 JSON object with this shape:
 }
 ```
 
-Required deck fields: `title`, `subtitle`, and `slides`. The renderer always creates a cover. Provide 1–12 content slides. Supported layouts are:
+Required deck fields: `title`, `subtitle`, and `slides`. The renderer always creates a cover. Provide 1–12 content slides. Leave `date` blank unless the user supplied a date. Never invent citation names or numeric assumptions. Supported layouts are:
 
 - `metrics`: `metrics` array of 1–4 `{label, value, context?}` objects.
 - `chart`: `chart` object with `title`, `categories`, and `series` (each series has `name` and numeric `values`). Optional fields: `value_prefix`, `value_suffix`, `max_value`; use the `bar` chart type for comparisons. Optional slide fields `chart_callout_value` and `chart_callout_label` add a quantified takeaway when the data supports it.
