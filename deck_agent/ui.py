@@ -11,10 +11,11 @@ from urllib.parse import urlparse
 
 from .providers import DEFAULT_MODELS
 from .renderer import PROJECT_ROOT
-from .service import generate_from_prompt
+from .service import compare_from_prompt
 
 UI_DIR = PROJECT_ROOT / "ui"
 MAX_BODY_BYTES = 40_000
+UI_API_VERSION = 2
 
 
 def make_handler(project_root: Path = PROJECT_ROOT):
@@ -54,6 +55,7 @@ def make_handler(project_root: Path = PROJECT_ROOT):
                     200,
                     {
                         "ready": True,
+                        "api_version": UI_API_VERSION,
                         "provider": "google",
                         "model": DEFAULT_MODELS["google"],
                         "configured": bool(os.getenv("GOOGLE_API_KEY", "").strip()),
@@ -79,7 +81,7 @@ def make_handler(project_root: Path = PROJECT_ROOT):
                 payload = json.loads(self.rfile.read(content_length))
                 if not isinstance(payload, dict):
                     raise ValueError("Request must be a JSON object.")
-                result = generate_from_prompt(
+                result = compare_from_prompt(
                     prompt=str(payload.get("prompt", "")),
                     provider="google",
                     model_name=DEFAULT_MODELS["google"],
@@ -105,7 +107,7 @@ def serve(host: str = "127.0.0.1", port: int = 8765):
         raise SystemExit("The UI binds to localhost only so API keys are not exposed over the network.")
     server = ThreadingHTTPServer((host, port), make_handler())
     print(f"PowerPoint Studio is running at http://{host}:{server.server_port}")
-    print("API keys are handled per request and are not written to disk.")
+    print("Google AI Studio key is loaded from the local .env and never sent through the browser.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

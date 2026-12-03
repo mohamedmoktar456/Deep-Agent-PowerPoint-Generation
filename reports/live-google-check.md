@@ -16,6 +16,7 @@ The first test against `gemini-3.8-flash` returned a temporary HTTP 503 for high
 - A real LangChain Deep Agent CLI run created `output/live_google_verified.pptx`. Structural review passed with 6 slides, 6 notes pages, 1 native table, and 0 bounds warnings. The deck was rendered and each slide was visually inspected.
 - A separate live request through the local UI completed the UI → Gemini → Deep Agent → PPTX generation path. The local status and generation endpoints returned HTTP 200, and the generated file passed PPTX package inspection. The temporary UI-generated file was removed after the check.
 - After the UI stopped offering downloads, another live request returned a saved `output/` path with no `download_url`; the generated 7-slide file passed review, and the download route returned HTTP 404 as intended. The temporary file was removed.
+- The user-driven comparison path was exercised live: one prompt produced two independent 7-slide decks, both passed structural review, and the comparison Markdown was generated. Temporary comparison files were removed after verification.
 - The Python suite passed (14 tests), Ruff passed, and both JavaScript tests passed, including the example-prompt behavior check.
 
 ## Limits

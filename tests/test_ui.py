@@ -29,6 +29,7 @@ def test_local_ui_loads_google_configuration():
         assert "download_url" not in html
         assert "Your API key stays in the local .env file" not in html
         assert status["provider"] == "google"
+        assert status["api_version"] == 2
         assert status["model"] == "gemini-3.5-flash-lite"
         assert isinstance(status["configured"], bool)
         assert "openai" not in status
@@ -44,7 +45,7 @@ def test_ui_comparison_endpoint_saves_both_decks_and_report(monkeypatch):
     target = PROJECT_ROOT / "output" / "presentation_112233aabb.pptx"
     spec = json.loads((PROJECT_ROOT / "samples/benchmark/deck.json").read_text(encoding="utf-8"))
 
-    def fake_generate_from_prompt(*, prompt, provider, model_name, api_key, project_root):
+    def fake_compare_from_prompt(*, prompt, provider, model_name, api_key, project_root):
         assert prompt == "Create a concise investor update."
         assert provider == "google"
         assert model_name == "gemini-3.5-flash-lite"
@@ -62,7 +63,7 @@ def test_ui_comparison_endpoint_saves_both_decks_and_report(monkeypatch):
             "comparison_path": "output/comparison.md",
         }
 
-    monkeypatch.setattr("deck_agent.ui.generate_from_prompt", fake_generate_from_prompt)
+    monkeypatch.setattr("deck_agent.ui.compare_from_prompt", fake_compare_from_prompt)
     server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler())
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()

@@ -8,13 +8,13 @@ A reproducible comparison of a skill-driven coding agent and a LangChain Deep Ag
 - `powerpoint-generation`, the main skill, with a structured content contract, a reusable JavaScript renderer, and a checklist for a final visual review.
 - `source-research` and `visual-review` companion skills for traceable claims and slide-by-slide quality checks.
 - A self-hosted LangChain Deep Agent that can invoke the renderer and inspect the resulting PPTX.
-- A local browser interface for entering a brief and saving a Google AI Studio generated deck to `output/`.
+- A local browser interface that runs the user's brief through both the standalone skill path and the LangChain Deep Agent, then saves two decks and a comparison report to `output/`.
 - A six-slide benchmark brief and two real `.pptx` files built from the same content and renderer, one for each execution path.
 - Offline integration tests for the Deep Agent graph, skills configuration, OOXML package, editable chart/table, and output review.
 
 ## Comparison design
 
-The benchmark holds the brief, content payload, skill files, renderer, and visual rubric constant. That isolates how the agent is assembled and how the shared skill is loaded. The two sample decks should therefore have the same slide content and visual system. The comparison report records that parity and calls out architecture differences.
+The offline benchmark holds the brief, content payload, skill files, and renderer constant to test integration and structural parity. The prompt UI also supports a live user-driven comparison: it independently generates each deck from the same prompt and model, using the shared skill and renderer, then writes a side-by-side structural report. This live mode compares each user's own brief instead of only the sample fixture.
 
 The skill files and scripts were drafted and refined in this Codex agentic coding session. Claude Code is installed on the machine but was logged out during this build; the project uses its standard `.claude/skills/` location so Claude Code can use the same maintained skill tree after sign-in.
 
@@ -54,7 +54,7 @@ Start the local UI:
 uv run python -m deck_agent.cli ui
 ```
 
-Open `http://127.0.0.1:8765` and enter a presentation brief. Click **Use example** to fill in a sample brief, then edit it as needed. The server binds to localhost only, reads the key from `.env`, and saves generated files to `output/`.
+Open `http://127.0.0.1:8765` and enter a presentation brief. Click **Use example** to fill in a sample brief, then edit it as needed. Click **Generate both & compare** to create a standalone-skill deck, a Deep Agent deck, and a Markdown report in `output/`. The report compares file structure and clearly states that it does not replace a visual or human writing-quality review. The server binds to localhost only and reads the key from `.env`.
 
 If you need to replace the key, create one in [Google AI Studio](https://aistudio.google.com/apikey) and update the `GOOGLE_API_KEY` value in `.env`. No key is needed to run the offline benchmark and test suite.
 

@@ -46,7 +46,18 @@ def _comparison_report(prompt: str, standalone: dict[str, Any], deep: dict[str, 
             "",
             "The same renderer holds visual styling constant. Structural checks are automated; "
             "they do not score writing quality or replace opening and visually reviewing both decks. "
-            "Read both decks and use the same quality rubric before choosing a winner.",
+            "Use the same rubric below to score both decks after opening them. Scores are left "
+            "blank instead of pretending an automated package check judged visual quality.",
+            "",
+            "## Human quality scorecard (1 = weak, 5 = strong)",
+            "",
+            "| Category | Standalone skill | Deep Agent | Review criteria |",
+            "| --- | ---: | ---: | --- |",
+            "| Narrative | — | — | Clear sequence from opening to decision |",
+            "| Evidence | — | — | Brief fidelity, units, and labeled assumptions |",
+            "| Visual hierarchy | — | — | Readable titles, exhibits, spacing, and consistency |",
+            "| Editability | — | — | Native editable text, charts, and tables |",
+            "| Technical integrity | — | — | Valid package, expected slides, sources, and notes |",
             "",
             "## Saved files",
             "",
@@ -68,6 +79,8 @@ def compare_prompt(
         for name in (
             "powerpoint-generation/SKILL.md",
             "powerpoint-generation/references/content_contract.md",
+            "source-research/SKILL.md",
+            "visual-review/SKILL.md",
         )
     )
     instructions = (

@@ -13,7 +13,7 @@ from .renderer import PROJECT_ROOT
 MODEL_RE = re.compile(r"^[A-Za-z0-9._:/-]{2,120}$")
 
 
-def generate_from_prompt(
+def compare_from_prompt(
     *,
     prompt: str,
     provider: str,

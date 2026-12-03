@@ -169,7 +169,7 @@
         <div class="note"><strong>Evidence matters.</strong> Supply the numbers and source documents you want the deck to rely on. The agent will label assumptions and won’t treat the sample benchmark as real project data.</div>
       </aside>
     </section>
-    <footer><span>Deep Agent PowerPoint Studio</span><span>Local interface · API keys are not stored</span></footer>
+    <footer><span>Deep Agent PowerPoint Studio</span><span>Local interface · API key stays on this computer</span></footer>
   </main>
   <script>
     const statusBox = document.querySelector('#status');
@@ -181,6 +181,12 @@
       promptField.setSelectionRange(promptField.value.length, promptField.value.length);
     });
     fetch('/api/status').then(response => response.json()).then(status => {
+      if (status.api_version !== 2) {
+        statusBox.className = 'status show error';
+        statusBox.textContent = 'This page is newer than the running server. Stop the server with Ctrl+C, restart it with `uv run python -m deck_agent.cli ui`, then refresh this page.';
+        submitButton.disabled = true;
+        return;
+      }
       if (!status.configured) {
         statusBox.className = 'status show error';
         statusBox.innerHTML = 'Google AI Studio API key is missing from the project .env file. Add <code>GOOGLE_API_KEY=your-key</code>, save the file, and restart the app. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Get a key</a>';
@@ -203,6 +209,9 @@
         });
         const result = await response.json();
         if (!response.ok || !result.ok) throw new Error(result.error || 'Generation failed.');
+        if (!result.standalone?.path || !result.deep_agent?.path || !result.comparison_path) {
+          throw new Error('The running server returned an older single-deck response. Stop it with Ctrl+C, restart it with `uv run python -m deck_agent.cli ui`, then try again.');
+        }
         statusBox.className = 'status show success';
         statusBox.textContent = `Comparison is ready. Standalone deck: ${result.standalone.path} (${result.standalone.review.slide_count} slides). Deep Agent deck: ${result.deep_agent.path} (${result.deep_agent.review.slide_count} slides). Report: ${result.comparison_path}. Both decks passed structural review.`;
       } catch (error) {
