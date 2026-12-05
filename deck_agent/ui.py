@@ -9,13 +9,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-from .providers import DEFAULT_MODELS
+from .model import DEFAULT_MODEL
 from .renderer import PROJECT_ROOT
-from .service import compare_from_prompt
+from .service import generate_both_from_prompt
 
 UI_DIR = PROJECT_ROOT / "ui"
 MAX_BODY_BYTES = 40_000
-UI_API_VERSION = 6
+UI_API_VERSION = 11
 
 
 def make_handler(project_root: Path = PROJECT_ROOT):
@@ -56,8 +56,7 @@ def make_handler(project_root: Path = PROJECT_ROOT):
                     {
                         "ready": True,
                         "api_version": UI_API_VERSION,
-                        "provider": "google",
-                        "model": DEFAULT_MODELS["google"],
+                        "model": DEFAULT_MODEL,
                         "configured": bool(os.getenv("GOOGLE_API_KEY", "").strip()),
                     },
                 )
@@ -81,11 +80,8 @@ def make_handler(project_root: Path = PROJECT_ROOT):
                 payload = json.loads(self.rfile.read(content_length))
                 if not isinstance(payload, dict):
                     raise ValueError("Request must be a JSON object.")
-                result = compare_from_prompt(
+                result = generate_both_from_prompt(
                     prompt=str(payload.get("prompt", "")),
-                    provider="google",
-                    model_name=DEFAULT_MODELS["google"],
-                    api_key="",
                     project_root=project_root,
                 )
                 self._send_json(200, {"ok": True, **result})
@@ -94,8 +90,8 @@ def make_handler(project_root: Path = PROJECT_ROOT):
             except ValueError as exc:
                 self._send_json(400, {"error": str(exc)})
             except Exception as exc:
-                # Provider errors are returned without ever echoing the submitted credential.
-                key = str(payload.get("api_key", "")) if "payload" in locals() else ""
+                # Keep the environment API key out of returned model errors.
+                key = os.getenv("GOOGLE_API_KEY", "").strip()
                 message = str(exc).replace(key, "[redacted API key]") if key else str(exc)
                 self._send_json(502, {"error": message or "Generation failed."})
 

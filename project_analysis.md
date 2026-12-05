@@ -9,11 +9,11 @@ The harness makes existing tools available; the model chooses and calls tools fr
 ## System path
 
 1. The local UI sends a brief to `/api/generate`; the server reads the Google key from local configuration and constructs one model instance for both runs.
-2. `compare_prompt` creates separate paths and invokes Standalone and Deep Agent against the same brief/model.
+2. `generate_both` creates separate paths and invokes Standalone and Deep Agent against the same brief/model.
 3. Standalone receives the shared skill text and fixed `render_presentation` / `review_presentation` tools.
 4. Deep Agent points its skill middleware at the maintained `.claude/skills` folder, reads the shared PowerPoint skill and any chosen specialists, and writes a DeckSpec using harness filesystem tools.
 5. The host app parses, renders, and inspects the Deep Agent's DeckSpec. On validation failure it returns feedback and retries up to three render attempts.
-6. The app saves two PPTX files; the interface displays paths, slide counts, tools used, and the Deep Agent skill-selection summary.
+6. The app saves two PPTX files and displays their paths and slide counts. It does not compare the generated results. LangSmith traces show model, tool, and skill activity.
 
 ## Skill inventory and selection
 
@@ -27,7 +27,7 @@ The harness makes existing tools available; the model chooses and calls tools fr
 | `evidence-auditor` | — | Model selects 1–3 specialists | Verify claims, values, assumptions, calculations |
 | `visual-storyteller` | — | Model selects 1–3 specialists | Improve visual sequence and layout variety |
 
-The interface distinguishes skills supplied to Standalone from skill files actually read by Deep Agent. A read proves the instruction was loaded, not that the model followed every instruction.
+LangSmith traces distinguish model calls, tool calls, and skill-file reads. A skill read proves the instruction was loaded, not that the model followed every instruction.
 
 ## Tool and permission boundary
 
@@ -39,81 +39,71 @@ The interface distinguishes skills supplied to Standalone from skill files actua
 
 Deep Agent filesystem access is rooted in the project with virtual paths. `.env` reads and writes are denied, and writes are restricted to the run-specific DeckSpec path. The two generated PPTX files are written by the host into `output/`.
 
-## Comparison and quality limits
+## Separate outputs
 
-Both live paths share the user prompt, model instance, main skill, content contract, renderer, and PPTX inspector. Their DeckSpecs are generated independently. The UI summary records actual tool-call names and specialist skill reads; the quality rubric compares narrative, evidence, visual hierarchy, creativity, editability, and technical integrity.
+Both live paths receive the same user prompt and Gemini model instance. They generate separate DeckSpecs and PowerPoint files. The UI shows the two outputs and checks each file individually; it does not score or compare the decks. LangSmith shows model calls, tool calls, and skill files read.
 
-The renderer standardizes the visual system and native PowerPoint objects, but it cannot establish that the Deep Agent produces better reasoning or prettier slides. Use the human 1–5 quality rubric to compare narrative, evidence, visual hierarchy, creativity, editability, and technical integrity after opening both decks.
+The renderer standardizes the visual system and native PowerPoint objects. Any later review of narrative, evidence, visual hierarchy, creativity, editability, or technical integrity is left to the user.
 
 ## Function-level map
 
-The architecture SVG lists **53 named application functions**: Python runtime functions and named functions in the shared PptxGenJS renderer. Anonymous browser callbacks are shown in the UI notes but are not counted as named functions. Calls/callers below are statically resolved from source and therefore omit framework dispatch, decorators, dynamic `tool_calls`, and indirect callback invocation.
+The architecture SVG lists **43 named application functions** across the Python runtime. Anonymous browser callbacks are shown in the UI notes but are not counted as named functions. Calls/callers below are statically resolved from source and therefore omit framework dispatch, decorators, dynamic `tool_calls`, and indirect callback invocation.
 
 | Function | Source | Inputs | Output | Direct calls | Direct callers |
 | --- | --- | --- | --- | --- | --- |
-| `deck_agent/agent.make_render_tool` | `deck_agent/agent`:55 | `project_root: Path, output_path: Path` | `returns render_presentation, json.dumps({'ok': True, **result})` | `—` | `create_standalone_agent` |
-| `deck_agent/agent.make_render_tool.render_presentation` | `deck_agent/agent`:59 | `deck_spec_json: str` | `returns str` | `parse_deck_spec_json, render_spec` | `—` |
-| `deck_agent/agent.make_review_tool` | `deck_agent/agent`:71 | `project_root: Path, output_path: Path` | `returns review_presentation, json.dumps(inspect_pptx(target), ensure_ascii=False)` | `—` | `create_standalone_agent` |
-| `deck_agent/agent.make_review_tool.review_presentation` | `deck_agent/agent`:75 | `none` | `returns str` | `inspect_pptx` | `—` |
-| `deck_agent/agent.create_standalone_agent` | `deck_agent/agent`:83 | `model: Any, project_root: Path, output_path: Path, skill_prompt: str` | `returns create_agent(model=model, tools=[make_render_tool(project_root, output_path), make_review_tool(proje…` | `make_render_tool, make_review_tool` | `compare_prompt` |
-| `deck_agent/agent.create_presentation_agent` | `deck_agent/agent`:102 | `model: Any, project_root: Path, spec_path: str \| Path` | `returns create_deep_agent(model=model, system_prompt=task_prompt, skills=[skill_source], backend=backend, pe…` | `—` | `main, compare_prompt` |
-| `deck_agent/cli._read_spec` | `deck_agent/cli`:20 | `path: str, root: Path` | `returns tuple[Path, dict[str, Any]]` | `parse_deck_spec_json` | `main` |
-| `deck_agent/cli.main` | `deck_agent/cli`:28 | `none` | `returns None` | `_read_spec, render_spec, inspect_pptx, create_chat_model, resolve_api_key, create_presentation_agent, parse_deck_spec_json, serve` | `—` |
-| `deck_agent/comparison.discover_skill_catalog` | `deck_agent/comparison`:28 | `project_root: Path` | `returns dict[str, dict[str, str]]` | `metadata_value` | `compare_prompt` |
-| `deck_agent/comparison.discover_skill_catalog.metadata_value` | `deck_agent/comparison`:36 | `key: str, source: str` | `returns str` | `—` | `discover_skill_catalog` |
-| `deck_agent/comparison._named_run` | `deck_agent/comparison`:51 | `runnable: Any, name: str, tags: list[str]` | `returns Any` | `—` | `compare_prompt` |
-| `deck_agent/comparison._trace_inputs` | `deck_agent/comparison`:58 | `inputs: dict[str, Any]` | `returns dict[str, str]` | `—` | `—` |
-| `deck_agent/comparison._message_tool_calls` | `deck_agent/comparison`:63 | `result: dict[str, Any]` | `returns list[dict[str, Any]]` | `—` | `_run_deep_agent, compare_prompt` |
-| `deck_agent/comparison._read_paths` | `deck_agent/comparison`:87 | `calls: list[dict[str, Any]]` | `returns list[str]` | `—` | `_skills_read_by_agent` |
-| `deck_agent/comparison._skills_read_by_agent` | `deck_agent/comparison`:99 | `calls: list[dict[str, Any]]` | `returns list[str]` | `_read_paths` | `_run_deep_agent` |
-| `deck_agent/comparison._final_response` | `deck_agent/comparison`:112 | `result: dict[str, Any]` | `returns str` | `—` | `compare_prompt` |
-| `deck_agent/comparison._specialist_skill_records` | `deck_agent/comparison`:131 | `skills_read: list[str], skill_catalog: dict[str, dict[str, str]]` | `returns list[dict[str, str]]` | `—` | `compare_prompt` |
-| `deck_agent/comparison._run_deep_agent` | `deck_agent/comparison`:141 | `agent: Any, prompt: str, root: Path, spec_path: Path, output_path: Path` | `returns tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]], list[str]]` | `parse_deck_spec_json, render_spec, inspect_pptx, _message_tool_calls, _skills_read_by_agent` | `compare_prompt` |
-| `deck_agent/comparison.compare_prompt` | `deck_agent/comparison`:191 | `prompt: str, model: Any, project_root: Path` | `returns dict[str, Any]` | `discover_skill_catalog, create_standalone_agent, _named_run, _message_tool_calls, inspect_pptx, create_presentation_agent, _run_deep_agent, _final_response, _specialist_skill_records` | `compare_from_prompt` |
+| `deck_agent/agent.make_render_tool` | `deck_agent/agent`:53 | `project_root: Path, output_path: Path` | `returns render_presentation, json.dumps({'ok': True, **result})` | `—` | `create_standalone_agent` |
+| `deck_agent/agent.make_render_tool.render_presentation` | `deck_agent/agent`:57 | `deck_spec_json: str` | `returns str` | `parse_deck_spec_json, render_spec` | `—` |
+| `deck_agent/agent.make_review_tool` | `deck_agent/agent`:69 | `project_root: Path, output_path: Path` | `returns review_presentation, json.dumps(inspect_pptx(target), ensure_ascii=False)` | `—` | `create_standalone_agent` |
+| `deck_agent/agent.make_review_tool.review_presentation` | `deck_agent/agent`:73 | `none` | `returns str` | `inspect_pptx` | `—` |
+| `deck_agent/agent.create_standalone_agent` | `deck_agent/agent`:81 | `model: Any, project_root: Path, output_path: Path, skill_prompt: str` | `returns create_agent(model=model, tools=[make_render_tool(project_root, output_path), make_review_tool(proje…` | `make_render_tool, make_review_tool` | `generate_both` |
+| `deck_agent/agent.create_presentation_agent` | `deck_agent/agent`:100 | `model: Any, project_root: Path, spec_path: str \| Path` | `returns create_deep_agent(model=model, system_prompt=task_prompt, skills=[skill_source], backend=backend, pe…` | `—` | `generate_both` |
+| `deck_agent/generation._named_run` | `deck_agent/generation`:25 | `runnable: Any, name: str, tags: list[str]` | `returns Any` | `—` | `generate_both` |
+| `deck_agent/generation._trace_inputs` | `deck_agent/generation`:32 | `inputs: dict[str, Any]` | `returns dict[str, str]` | `—` | `—` |
+| `deck_agent/generation._run_deep_agent` | `deck_agent/generation`:37 | `agent: Any, prompt: str, root: Path, spec_path: Path, output_path: Path` | `returns dict[str, Any]` | `parse_deck_spec_json, render_spec, inspect_pptx` | `generate_both` |
+| `deck_agent/generation.generate_both` | `deck_agent/generation`:82 | `prompt: str, model: Any, project_root: Path` | `returns dict[str, Any]` | `create_standalone_agent, _named_run, inspect_pptx, create_presentation_agent, _run_deep_agent` | `generate_both_from_prompt` |
+| `deck_agent/model.resolve_google_api_key` | `deck_agent/model`:11 | `none` | `returns str` | `—` | `generate_both_from_prompt` |
+| `deck_agent/model.create_chat_model` | `deck_agent/model`:18 | `api_key: str` | `returns Any` | `—` | `generate_both_from_prompt` |
 | `deck_agent/models.ChartData.validate_series` | `deck_agent/models`:36 | `self` | `returns ChartData` | `—` | `—` |
 | `deck_agent/models.TableData.validate_rows` | `deck_agent/models`:50 | `self` | `returns TableData` | `—` | `—` |
 | `deck_agent/models.ContentSlide.validate_layout_content` | `deck_agent/models`:81 | `self` | `returns ContentSlide` | `—` | `—` |
 | `deck_agent/models._sanitize_json_text` | `deck_agent/models`:108 | `value: Any` | `returns Any` | `—` | `parse_deck_spec_json` |
-| `deck_agent/models.parse_deck_spec_json` | `deck_agent/models`:128 | `raw_json: str` | `returns DeckSpec` | `_sanitize_json_text` | `render_presentation, _read_spec, main, _run_deep_agent` |
-| `deck_agent/providers.resolve_api_key` | `deck_agent/providers`:17 | `provider: str, submitted_key: str \| None` | `returns str` | `—` | `main, compare_from_prompt` |
-| `deck_agent/providers.create_chat_model` | `deck_agent/providers`:27 | `provider: str, model_name: str, api_key: str` | `returns Any` | `—` | `main, compare_from_prompt` |
-| `deck_agent/renderer.project_path` | `deck_agent/renderer`:19 | `path: str \| Path, root: Path` | `returns Path` | `—` | `render_spec` |
-| `deck_agent/renderer.render_spec` | `deck_agent/renderer`:26 | `spec: dict[str, Any], output_path: str \| Path, project_root: Path` | `returns dict[str, Any]` | `project_path` | `render_presentation, main, _run_deep_agent` |
-| `deck_agent/service.compare_from_prompt` | `deck_agent/service`:17 | `prompt: str, provider: str, model_name: str, api_key: str, project_root: Path` | `returns dict[str, Any]` | `resolve_api_key, create_chat_model, compare_prompt` | `do_POST` |
+| `deck_agent/models.parse_deck_spec_json` | `deck_agent/models`:128 | `raw_json: str` | `returns DeckSpec` | `_sanitize_json_text` | `render_presentation, _run_deep_agent` |
+| `deck_agent/renderer.project_path` | `deck_agent/renderer`:35 | `path: str \| Path, root: Path` | `returns Path` | `—` | `render_spec` |
+| `deck_agent/renderer._color` | `deck_agent/renderer`:42 | `hex_value: str` | `returns RGBColor` | `—` | `_text, _shape, _line, _cover, _header, _chart, _table` |
+| `deck_agent/renderer._text` | `deck_agent/renderer`:47 | `slide: Any, text: Any, x: float, y: float, w: float, h: float, color: str, size: float, bold: bool, align: PP_ALIGN, valign: MSO_ANCHOR` | `returns Any` | `_color` | `_cover, _header, _chrome, _metrics, _chart, _table, _columns, _timeline, _insight` |
+| `deck_agent/renderer._shape` | `deck_agent/renderer`:81 | `slide: Any, kind: MSO_SHAPE, x: float, y: float, w: float, h: float, fill: str \| None, line: str \| None, line_width: float` | `returns Any` | `_color` | `_cover, _timeline, _insight` |
+| `deck_agent/renderer._line` | `deck_agent/renderer`:107 | `slide: Any, x1: float, y1: float, x2: float, y2: float, color: str, width: float` | `returns None` | `_color` | `_cover, _header, _metrics, _columns, _timeline` |
+| `deck_agent/renderer._notes` | `deck_agent/renderer`:115 | `slide: Any, text: str` | `returns None` | `—` | `_cover, _chrome` |
+| `deck_agent/renderer._cover` | `deck_agent/renderer`:119 | `prs: Presentation, spec: DeckSpec` | `returns None` | `_color, _text, _line, _shape, _notes` | `render_spec` |
+| `deck_agent/renderer._header` | `deck_agent/renderer`:151 | `slide: Any, spec: DeckSpec, item: Any` | `returns None` | `_color, _text, _line` | `render_spec` |
+| `deck_agent/renderer._chrome` | `deck_agent/renderer`:163 | `slide: Any, spec: DeckSpec, item: Any, index: int` | `returns None` | `_text, _notes` | `render_spec` |
+| `deck_agent/renderer._metrics` | `deck_agent/renderer`:171 | `slide: Any, item: Any` | `returns None` | `_line, _text` | `render_spec` |
+| `deck_agent/renderer._chart` | `deck_agent/renderer`:187 | `slide: Any, item: Any` | `returns None` | `_color, _text` | `render_spec` |
+| `deck_agent/renderer._table` | `deck_agent/renderer`:233 | `slide: Any, item: Any` | `returns None` | `_color, _text` | `render_spec` |
+| `deck_agent/renderer._columns` | `deck_agent/renderer`:268 | `slide: Any, item: Any` | `returns None` | `_line, _text` | `render_spec` |
+| `deck_agent/renderer._timeline` | `deck_agent/renderer`:281 | `slide: Any, item: Any` | `returns None` | `_line, _shape, _text` | `render_spec` |
+| `deck_agent/renderer._insight` | `deck_agent/renderer`:295 | `slide: Any, item: Any` | `returns None` | `_shape, _text` | `render_spec` |
+| `deck_agent/renderer.render_spec` | `deck_agent/renderer`:304 | `spec: dict[str, Any], output_path: str \| Path, project_root: Path` | `returns dict[str, Any]` | `project_path, _cover, _header, _metrics, _chart, _table, _columns, _timeline, _insight, _chrome` | `render_presentation, _run_deep_agent` |
+| `deck_agent/service.generate_both_from_prompt` | `deck_agent/service`:14 | `prompt: str, project_root: Path` | `returns dict[str, Any]` | `resolve_google_api_key, create_chat_model, generate_both` | `do_POST` |
 | `deck_agent/ui.make_handler` | `deck_agent/ui`:21 | `project_root: Path` | `returns Handler` | `—` | `serve` |
 | `deck_agent/ui.make_handler.Handler.log_message` | `deck_agent/ui`:25 | `self, format_string, *args` | `side effects / completion` | `—` | `—` |
 | `deck_agent/ui.make_handler.Handler._send` | `deck_agent/ui`:29 | `self, status: int, body: bytes, content_type: str, extra_headers` | `side effects / completion` | `—` | `_send_json, do_GET` |
 | `deck_agent/ui.make_handler.Handler._send_json` | `deck_agent/ui`:40 | `self, status: int, data: dict` | `side effects / completion` | `_send` | `do_GET, do_POST` |
 | `deck_agent/ui.make_handler.Handler.do_GET` | `deck_agent/ui`:44 | `self` | `side effects / completion` | `_send, _send_json` | `—` |
-| `deck_agent/ui.make_handler.Handler.do_POST` | `deck_agent/ui`:67 | `self` | `side effects / completion` | `_send_json, compare_from_prompt` | `—` |
-| `deck_agent/ui.serve` | `deck_agent/ui`:105 | `host: str, port: int` | `side effects / completion` | `make_handler` | `main, main` |
-| `deck_agent/ui.main` | `deck_agent/ui`:119 | `none` | `side effects / completion` | `serve` | `—` |
-| `deck_agent/validation.inspect_pptx` | `deck_agent/validation`:19 | `path: str \| Path, expected_slides: int \| None` | `returns dict[str, Any]` | `—` | `review_presentation, main, _run_deep_agent, compare_prompt` |
-| `build_deck.mjs.argsFrom` | `build_deck.mjs`:21 | `argv` | `slide element / render helper` | `—` | `main` |
-| `build_deck.mjs.addText` | `build_deck.mjs`:32 | `slide, text, options` | `slide element / render helper` | `—` | `addCover, addHeader, addChrome, addMetrics, addChart, addTable, addColumns, addTimeline, addInsight` |
-| `build_deck.mjs.addShape` | `build_deck.mjs`:42 | `slide, pptx, type, options` | `slide element / render helper` | `—` | `addCover, addHeader, addMetrics, addColumns, addTimeline, addInsight` |
-| `build_deck.mjs.addCover` | `build_deck.mjs`:46 | `pptx, spec` | `slide element / render helper` | `addText, addShape` | `main` |
-| `build_deck.mjs.addHeader` | `build_deck.mjs`:119 | `slide, pptx, spec, item, index` | `slide element / render helper` | `addText, addShape` | `addBodySlide` |
-| `build_deck.mjs.addChrome` | `build_deck.mjs`:137 | `slide, spec, item, index` | `slide element / render helper` | `addText` | `addBodySlide` |
-| `build_deck.mjs.addMetrics` | `build_deck.mjs`:155 | `slide, pptx, item` | `slide element / render helper` | `addText, addShape` | `addBodySlide` |
-| `build_deck.mjs.addChart` | `build_deck.mjs`:184 | `slide, pptx, item` | `slide element / render helper` | `addText` | `addBodySlide` |
-| `build_deck.mjs.addTable` | `build_deck.mjs`:242 | `slide, pptx, item` | `slide element / render helper` | `addText` | `addBodySlide` |
-| `build_deck.mjs.addColumns` | `build_deck.mjs`:281 | `slide, pptx, item` | `slide element / render helper` | `addText, addShape` | `addBodySlide` |
-| `build_deck.mjs.addTimeline` | `build_deck.mjs`:309 | `slide, pptx, item` | `slide element / render helper` | `addText, addShape` | `addBodySlide` |
-| `build_deck.mjs.addInsight` | `build_deck.mjs`:341 | `slide, pptx, item` | `slide element / render helper` | `addText, addShape` | `addBodySlide` |
-| `build_deck.mjs.addBodySlide` | `build_deck.mjs`:356 | `pptx, spec, item, index` | `slide element / render helper` | `addHeader, addChrome, addMetrics, addChart, addTable, addColumns, addTimeline, addInsight` | `main` |
-| `build_deck.mjs.assertSpec` | `build_deck.mjs`:372 | `spec` | `slide element / render helper` | `—` | `main` |
-| `build_deck.mjs.main` | `build_deck.mjs`:384 | `none` | `writes editable PPTX via PptxGenJS` | `argsFrom, addCover, addBodySlide, assertSpec` | `—` |
+| `deck_agent/ui.make_handler.Handler.do_POST` | `deck_agent/ui`:66 | `self` | `side effects / completion` | `_send_json, generate_both_from_prompt` | `—` |
+| `deck_agent/ui.serve` | `deck_agent/ui`:101 | `host: str, port: int` | `side effects / completion` | `make_handler` | `main` |
+| `deck_agent/ui.main` | `deck_agent/ui`:115 | `none` | `side effects / completion` | `serve` | `—` |
+| `deck_agent/validation.inspect_pptx` | `deck_agent/validation`:19 | `path: str \| Path, expected_slides: int \| None` | `returns dict[str, Any]` | `—` | `review_presentation, _run_deep_agent, generate_both` |
 
 ## Visual files
 
 - `project_maps.html` — self-contained interactive viewer with search, hover details, zoom controls, and drag-to-pan.
 - `project_architecture.svg` — system overview, skill/tool boundaries, and all named function nodes.
 - `execution_workflow.svg` — corrected solid/dashed/dotted legend and explicit Standalone/Deep Agent retry loops.
-- `agent_comparison.svg` — A vs B comparison table covering setup, skills, tools, rendering, outputs, and quality limits.
+- `dual_generation.svg` — one user brief branching into two independent deck-generation paths.
 
 All three SVG files are self-contained XML with text and vector shapes; they do not embed raster images.
 
 ## Repository evidence
 
-Primary implementation: `deck_agent/ui.py`, `deck_agent/service.py`, `deck_agent/providers.py`, `deck_agent/comparison.py`, `deck_agent/agent.py`, `deck_agent/renderer.py`, `deck_agent/validation.py`, and `.claude/skills/powerpoint-generation/scripts/build_deck.mjs`.
+Primary implementation: `deck_agent/ui.py`, `deck_agent/service.py`, `deck_agent/model.py`, `deck_agent/generation.py`, `deck_agent/agent.py`, `deck_agent/renderer.py`, and `deck_agent/validation.py`.

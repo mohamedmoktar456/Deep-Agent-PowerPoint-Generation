@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import ast
 import html
-import re
 import textwrap
 from collections import defaultdict
 from pathlib import Path
@@ -19,7 +18,7 @@ MUTED = "#a4b8c2"
 PALETTE = {
     "ui": "#53d6bd",
     "service": "#72b5ff",
-    "comparison": "#5dd5e8",
+    "deep_agent": "#5dd5e8",
     "agent": "#c0a0ff",
     "skills": "#f1c46d",
     "models": "#86c8ff",
@@ -132,31 +131,6 @@ def _direct_python_calls(record: dict[str, object]) -> list[str]:
     return found
 
 
-def _js_functions() -> list[dict[str, object]]:
-    source = ROOT / ".claude/skills/powerpoint-generation/scripts/build_deck.mjs"
-    content = source.read_text(encoding="utf-8")
-    pattern = re.compile(r"^(?:export\s+)?(?:async\s+)?function\s+([\w$]+)\s*\(([^)]*)\)", re.M)
-    matches = list(pattern.finditer(content))
-    names = [match.group(1) for match in matches]
-    rows = []
-    for index, match in enumerate(matches):
-        end = matches[index + 1].start() if index + 1 < len(matches) else len(content)
-        body = content[match.start():end]
-        calls = [name for name in names if name != match.group(1) and re.search(rf"\b{re.escape(name)}\s*\(", body)]
-        args = [arg.strip().split("=")[0].strip() for arg in match.group(2).split(",") if arg.strip()]
-        rows.append({
-            "id": f"build_deck.mjs.{match.group(1)}",
-            "module": "build_deck.mjs",
-            "name": match.group(1),
-            "line": content.count("\n", 0, match.start()) + 1,
-            "args": args,
-            "calls": calls,
-            "callers": [],
-            "is_js": True,
-        })
-    return rows
-
-
 def _return_summary(node: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
     if node.returns is not None:
         return f"returns {ast.unparse(node.returns)}"
@@ -175,8 +149,6 @@ def _return_summary(node: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
 
 
 def _signature(record: dict[str, object]) -> str:
-    if record.get("is_js"):
-        return ", ".join(record.get("args", [])) or "none"
     node = record["node"]
     args = node.args
     rows = []
@@ -196,8 +168,7 @@ def _signature(record: dict[str, object]) -> str:
 
 def inventory() -> list[dict[str, object]]:
     python_rows = _qualified_functions()
-    js_rows = _js_functions()
-    rows = [*python_rows, *js_rows]
+    rows = python_rows
     by_name: dict[str, list[dict[str, object]]] = defaultdict(list)
     for row in rows:
         by_name[str(row["name"])].append(row)
@@ -211,21 +182,14 @@ def inventory() -> list[dict[str, object]]:
             if target and target["id"] != row["id"] and target["id"] not in calls:
                 calls.append(str(target["id"]))
         row["calls"] = calls
-    for row in js_rows:
-        module = str(row["module"])
-        row["calls"] = [f"{module}.{name}" for name in row["calls"]]
     by_id = {str(row["id"]): row for row in rows}
     for row in rows:
         for target in row["calls"]:
             if target in by_id:
                 by_id[target]["callers"].append(str(row["id"]))
     for row in rows:
-        if not row.get("is_js"):
-            row["signature"] = _signature(row)
-            row["output"] = _return_summary(row["node"])
-        else:
-            row["signature"] = _signature(row)
-            row["output"] = "writes editable PPTX via PptxGenJS" if row["name"] == "main" else "slide element / render helper"
+        row["signature"] = _signature(row)
+        row["output"] = _return_summary(row["node"])
     return rows
 
 
@@ -267,9 +231,9 @@ def _function_card(row: dict[str, object], x: int, y: int, width: int, height: i
 
 def generate_architecture(rows: list[dict[str, object]]) -> str:
     lanes = [
-        ("REQUEST + COMPARISON", [r for r in rows if r["module"] in {"deck_agent/ui", "deck_agent/service", "deck_agent/providers", "deck_agent/comparison"}]),
+        ("REQUEST + DUAL GENERATION", [r for r in rows if r["module"] in {"deck_agent/ui", "deck_agent/service", "deck_agent/model", "deck_agent/generation"}]),
         ("AGENT SETUP", [r for r in rows if r["module"] == "deck_agent/agent"]),
-        ("DECK SPEC + RENDER + OPERATIONS", [r for r in rows if r["module"] in {"deck_agent/models", "deck_agent/renderer", "deck_agent/validation", "deck_agent/cli", "build_deck.mjs"}]),
+        ("DECK SPEC + RENDER + OPERATIONS", [r for r in rows if r["module"] in {"deck_agent/models", "deck_agent/renderer", "deck_agent/validation", "deck_agent/cli"}]),
     ]
     width, height = 10000, 6400
     parts = svg_start("Project architecture and function map", "Architecture, two execution paths, skills, host services, and every named runtime function", width, height)
@@ -277,10 +241,10 @@ def generate_architecture(rows: list[dict[str, object]]) -> str:
     parts.extend([text(80, 195, f"{len(rows)} named runtime functions · larger labels · compact canvas · hover any function for its full call summary", 18, MUTED, 450)])
     # Flow overview with an explicit fork and merge; paths are not drawn as sequential.
     overview = [
-        (80, 325, 2380, 170, "01  REQUEST + ORCHESTRATOR", "UI → Google model → compare_prompt", PALETTE["ui"]),
+        (80, 325, 2380, 170, "01  REQUEST + ORCHESTRATOR", "UI → Gemini model → generate_both", PALETTE["ui"]),
         (2740, 280, 2980, 170, "02A  STANDALONE", "Shared PowerPoint skill + fixed render/review tools", PALETTE["agent"]),
-        (2740, 490, 2980, 170, "02B  DEEP AGENT", "Same skill + harness tools + agent-picked specialists", PALETTE["comparison"]),
-        (6020, 325, 3880, 380, "03  COMPARE + SAVE", "Standalone PPTX + Deep Agent PPTX\nInline summary of skills and tools used", PALETTE["skills"]),
+        (2740, 490, 2980, 170, "02B  DEEP AGENT", "Same skill + harness tools + agent-picked specialists", PALETTE["deep_agent"]),
+        (6020, 325, 3880, 380, "03  SAVE BOTH FILES", "Two PPTX files; LangSmith captures each agent trace", PALETTE["skills"]),
     ]
     for x, y, w, h, title, subtitle, accent in overview:
         parts.append(box(x, y, w, h, PANEL, accent, 17, 2))
@@ -295,7 +259,7 @@ def generate_architecture(rows: list[dict[str, object]]) -> str:
     parts.append(text(240, 720, "powerpoint-generation in both paths · Standalone also receives contract/research/review guidance", 17, MUTED, 500))
     parts.append(text(80, 755, "Deep Agent chooses 1–3 specialists: decision-deck-architect · evidence-auditor · visual-storyteller", 17, MUTED, 500))
     parts.append(text(80, 790, "BOUNDARY  ·  project-root virtual filesystem · .env reads denied · writes limited to run DeckSpec · no shell/execute backend", 16, "#f4b9a1", 500))
-    for i, (label, color) in enumerate([("request + comparison", "#53d6bd"), ("agents + skills", "#c0a0ff"), ("spec + renderer + operations", "#8de3a8")]):
+    for i, (label, color) in enumerate([("request + dual generation", "#53d6bd"), ("agents + skills", "#c0a0ff"), ("spec + renderer + operations", "#8de3a8")]):
         lx = 90 + i * 2550
         parts.append(f'<circle cx="{lx}" cy="835" r="6" fill="{color}"/>')
         parts.append(text(lx + 16, 840, label, 13, MUTED, 600))
@@ -304,11 +268,10 @@ def generate_architecture(rows: list[dict[str, object]]) -> str:
     lane_y, card_h, card_gap = 865, 154, 10
     module_colors = {
         "deck_agent/ui": PALETTE["ui"], "deck_agent/service": PALETTE["service"],
-        "deck_agent/providers": PALETTE["service"], "deck_agent/comparison": PALETTE["comparison"],
+        "deck_agent/model": PALETTE["service"], "deck_agent/generation": PALETTE["deep_agent"],
         "deck_agent/agent": PALETTE["agent"],
         "deck_agent/models": PALETTE["models"], "deck_agent/renderer": PALETTE["renderer"],
         "deck_agent/validation": PALETTE["renderer"], "deck_agent/cli": PALETTE["operations"],
-        "build_deck.mjs": PALETTE["renderer"],
     }
     for index, (lane_name, lane_rows) in enumerate(lanes):
         label = f"{lane_name}  \u00b7  {len(lane_rows)} functions"
@@ -353,9 +316,9 @@ def generate_workflow() -> str:
     parts.append('<path d="M980 230 H1075" stroke="#f1c46d" stroke-width="3" stroke-dasharray="2 8" marker-end="url(#arrow-teal)"/>')
     parts.append(text(1090, 236, "dotted: conditional retry", 14, MUTED, 500))
     parts.append(text(90, 292, "COMMON INPUT", 15, PALETTE["ui"], 760))
-    parts.extend(_node(90, 315, 2600, 240, "Prompt interface + API", ["index.html → do_POST → compare_from_prompt", "Google key stays server-side"], PALETTE["ui"], "Input"))
+    parts.extend(_node(90, 315, 2600, 240, "Prompt interface + API", ["index.html → do_POST → generate_both_from_prompt", "Google key stays server-side"], PALETTE["ui"], "Input"))
     parts.extend(_node(3520, 315, 2600, 240, "One Google model instance", ["Same brief and model for both paths", "Provider: Google AI Studio"], PALETTE["service"], "Shared"))
-    parts.extend(_node(6950, 315, 2760, 240, "compare_prompt", ["Runs both independently", "Saves two PPTX files; returns inline summary"], PALETTE["comparison"], "Orchestrator"))
+    parts.extend(_node(6950, 315, 2760, 240, "generate_both", ["Runs both paths from the same brief", "Saves two PPTX files"], PALETTE["deep_agent"], "Orchestrator"))
     parts.append(arrow(2705, 435, 3500, 435))
     parts.append(arrow(6135, 435, 6930, 435))
 
@@ -383,7 +346,7 @@ def generate_workflow() -> str:
 
     # Deep Agent row: harness tools are supplied by the framework, not custom PPTX tools.
     parts.append(box(90, 1760, 9620, 1090, "#0b1b25", "#36566b", 24, 2))
-    parts.append(text(125, 1810, "PATH B  ·  LANGCHAIN DEEP AGENT / HARNESS-NATIVE TOOLS", 20, PALETTE["comparison"], 760))
+    parts.append(text(125, 1810, "PATH B  ·  LANGCHAIN DEEP AGENT / HARNESS-NATIVE TOOLS", 20, PALETTE["deep_agent"], 760))
     bx = [150, 2540, 4930, 7320]
     nodes_b = [
         ("Shared skill folder", ["Same PowerPoint skill", "SkillsMiddleware discovers SKILL.md files"], PALETTE["skills"], "Skill middleware"),
@@ -402,10 +365,10 @@ def generate_workflow() -> str:
 
     # Review and outputs.
     parts.append(box(90, 2940, 9620, 900, "#101e26", "#314550", 22, 2))
-    parts.append(text(125, 2990, "COMPARE + SAVE", 17, "#f1c46d", 760))
+    parts.append(text(125, 2990, "TWO DECKS + SAVE", 17, "#f1c46d", 760))
     output_nodes = [
         ("Standalone PPTX", "Shared PowerPoint skill + fixed application tools", PALETTE["agent"]),
-        ("Deep Agent PPTX", "Shared skill + harness-selected specialist skills", PALETTE["comparison"]),
+        ("Deep Agent PPTX", "Shared skill + harness-selected specialist skills", PALETTE["deep_agent"]),
     ]
     for i, (title, subtitle, accent) in enumerate(output_nodes):
         x = 150 + i * 4780
@@ -414,65 +377,29 @@ def generate_workflow() -> str:
         for j, line in enumerate(wrap(subtitle, 58)):
             parts.append(text(x + 22, 3165 + j * 25, line, 15, MUTED, 500))
     parts.append(arrow(4900, 2845, 4900, 2920))
-    parts.append(text(90, 3910, "Structural review checks each PPTX package. Inspect both rendered decks side by side to compare narrative and visual quality.", 15, MUTED, 450))
+    parts.append(text(90, 3910, "The host checks each generated deck separately, then shows both saved files. No side-by-side score or result comparison is produced.", 15, MUTED, 450))
     parts.append("</svg>")
     return "\n".join(parts)
 
 
-def generate_comparison() -> str:
-    width, height = 10200, 2000
-    parts = svg_start("Standalone and Deep Agent comparison", "Side-by-side comparison of shared skill, setup, tool sets, skill selection, host rendering, and measurable quality", width, height)
-    parts.extend([text(80, 90, "APPROACH COMPARISON", 19, "#53d6bd", 760), text(80, 154, "Standalone vs LangChain Deep Agent", 42, INK, 760)])
-    parts.append(text(80, 202, "Controlled inputs for both: same brief · same model instance · same `powerpoint-generation` skill · same renderer", 17, MUTED, 500))
-    table_x, table_y = 80, 255
-    widths = [1750, 4080, 4080]
-    headers = ["COMPARISON", "A  ·  STANDALONE", "B  ·  DEEP AGENT"]
-    x = table_x
-    for i, label in enumerate(headers):
-        accent = "#c0a0ff" if i == 1 else "#5dd5e8" if i == 2 else "#a4b8c2"
-        parts.append(box(x, table_y, widths[i], 72, "#18303b", accent, 10, 2))
-        parts.append(text(x + 18, table_y + 45, label, 18, accent, 760))
-        x += widths[i] + 12
-    rows = [
-        ("Agent setup", "Regular LangChain `create_agent`; the application fixes the agent tool list.", "LangChain `create_deep_agent`; harness middleware and built-in tools; no custom `tools=` passed."),
-        ("Main skill", "Same maintained `powerpoint-generation` SKILL.md, loaded into the system prompt.", "Same maintained skill, exposed through the Deep Agent skills middleware and read with harness tools."),
-        ("Extra skills", "Fixed baseline: content contract, source-research, and visual-review guidance.", "Agent chooses and reads one to three skills from the discovered SKILL.md files; reason is reported."),
-        ("Tools", "Two fixed tools: `render_presentation` and `review_presentation`.", "Harness filesystem tools and task/subagent delegation. No custom tools or extra middleware; no shell/execute backend."),
-        ("DeckSpec flow", "Model calls the supplied renderer with the complete DeckSpec JSON.", "Agent writes DeckSpec via `write_file`; the host app parses the saved specification."),
-        ("Render + review", "Agent calls render/review tools; host also checks the resulting PPTX.", "Host calls the shared renderer and `inspect_pptx`, then can return validation errors for repair."),
-        ("Run summary", "Interface shows output path, slide count, and fixed tools called.", "Interface shows output path, selected skills and rationale, and harness tools called."),
-        ("Quality evidence", "Structural PPTX review plus the same human review rubric.", "Same structural review and human rubric; shared renderer keeps visual styling controlled."),
-        ("Current limit", "Tool calls do not prove the model followed every skill instruction.", "Harness offers existing tools; the model selects them but does not create new executable tools."),
-    ]
-    y = table_y + 84
-    for index, (category, a_text, b_text) in enumerate(rows):
-        wrapped_a, wrapped_b = wrap(a_text, 57), wrap(b_text, 57)
-        line_count = max(len(wrapped_a), len(wrapped_b))
-        row_h = max(84, 26 + line_count * 21)
-        fill = "#10232d" if index % 2 == 0 else "#0d1d26"
-        searchable = esc((category + " " + a_text + " " + b_text).lower())
-        parts.append(f'<g class="comparison-row hover-node" tabindex="0" data-search="{searchable}">')
-        parts.append(f"<title>{esc(category)} | A: {esc(a_text)} | B: {esc(b_text)}</title>")
-        x = table_x
-        cells = [(category, "#b8cad1", 17, 700), ("\n".join(wrapped_a), INK, 16, 500), ("\n".join(wrapped_b), INK, 16, 500)]
-        for col, (value, color, font_size, weight) in enumerate(cells):
-            parts.append(box(x, y, widths[col], row_h, fill, "#29414d", 8, 1))
-            for line_index, line in enumerate(value.split("\n")):
-                parts.append(text(x + 18, y + 29 + line_index * 21, line, font_size, color, weight))
-            x += widths[col] + 12
-        parts.append("</g>")
-        y += row_h + 8
-    y += 22
-    parts.append(box(80, y, 10040, 470, "#101e27", "#d3a95b", 18, 2))
-    parts.append(text(108, y + 42, "WHAT THIS COMPARISON CAN CLAIM", 17, "#f1c46d", 760))
-    summary = [
-        "Deep Agent has autonomous specialist-skill selection and more harness capabilities; these create room for stronger planning and review, not a guarantee of better output.",
-        "Both paths independently create content specifications; the same renderer controls the visual system for a fairer comparison.",
-        "Structural review checks package integrity; a human scorecard captures narrative, evidence, visual hierarchy, and creativity after both decks are reviewed side by side.",
-    ]
-    for i, line in enumerate(summary):
-        parts.append(text(115, y + 92 + i * 29, f"{i+1}.  {line}", 15, INK, 500))
-    parts.append(text(80, height - 25, "Harness tools are built in by LangChain; the model chooses and calls them. It does not invent executable tools from the prompt.", 15, MUTED, 450))
+def generate_paths() -> str:
+    width, height = 9200, 1800
+    parts = svg_start("Dual PowerPoint generation paths", "The same user brief is sent through Standalone and Deep Agent, producing separate PowerPoint files without result scoring", width, height)
+    parts.extend([
+        text(90, 100, "TWO-PATH GENERATION", 19, "#53d6bd", 760),
+        text(90, 170, "One brief in · two independent PowerPoint files out", 42, INK, 760),
+        text(90, 230, "Both agents receive the same user prompt and Gemini model. Each deck is checked individually.", 18, MUTED, 500),
+    ])
+    parts.extend(_node(120, 520, 1900, 470, "User brief", ["One prompt from the UI", "No model or key fields"], PALETTE["ui"], "Input"))
+    parts.extend(_node(3350, 330, 2300, 470, "Standalone", ["Shared PowerPoint skill", "Fixed renderer and review tools"], PALETTE["agent"], "Path A"))
+    parts.extend(_node(3350, 890, 2300, 470, "LangChain Deep Agent", ["Same PowerPoint skill", "Harness tools and selected specialist skills"], PALETTE["deep_agent"], "Path B"))
+    parts.extend(_node(7100, 330, 1900, 470, "Standalone PPTX", ["Saved in output/", "Checked on its own"], PALETTE["renderer"], "File A"))
+    parts.extend(_node(7100, 890, 1900, 470, "Deep Agent PPTX", ["Saved in output/", "Checked on its own"], PALETTE["renderer"], "File B"))
+    parts.append(arrow(2040, 755, 3320, 565, marker="arrow-teal"))
+    parts.append(arrow(2040, 755, 3320, 1125, marker="arrow-teal"))
+    parts.append(arrow(5680, 565, 7070, 565))
+    parts.append(arrow(5680, 1125, 7070, 1125))
+    parts.append(text(90, 1580, "LangSmith records each run's model, tool, and skill activity. The app displays both file paths; it does not score or compare the decks.", 16, MUTED, 500))
     parts.append("</svg>")
     return "\n".join(parts)
 
@@ -485,7 +412,7 @@ def _prefixed_svg_ids(source: str, prefix: str) -> str:
     return source
 
 
-def generate_html(diagrams: dict[str, str]) -> str:
+def generate_html(diagrams: dict[str, str], function_count: int) -> str:
     embedded = {
         key: _prefixed_svg_ids(value, key)
         for key, value in diagrams.items()
@@ -503,23 +430,23 @@ def generate_html(diagrams: dict[str, str]) -> str:
 .toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:12px;border:1px solid #29414d;border-radius:15px;background:rgba(9,24,32,.94);backdrop-filter:blur(12px);box-shadow:0 12px 34px #0005}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button,.control{border:1px solid #35515d;border-radius:9px;background:#122731;color:var(--ink);padding:9px 13px;font:inherit;cursor:pointer}.tabs button[aria-selected=true]{background:#dff2ea;color:#12352f;border-color:#75b39f;font-weight:750}.tabs button:hover,.control:hover{border-color:var(--teal)}
 .search{flex:1 1 280px;min-width:220px;height:40px;border:1px solid #35515d;border-radius:9px;background:#07161e;color:var(--ink);padding:0 13px;font:inherit;outline:none}.search:focus{border-color:var(--teal);box-shadow:0 0 0 3px #53d6bd22}.count{min-width:110px;color:var(--muted);font-size:13px}.zoom{display:flex;gap:6px}.zoom .control{min-width:42px;padding-inline:11px}.downloads{display:flex;gap:8px}.downloads a{color:var(--teal);font-size:12px;text-decoration:none}.downloads a:hover{text-decoration:underline}
-.viewer{margin-top:14px;border:1px solid #29414d;border-radius:16px;background:#08141c;overflow:auto;max-height:calc(100vh - 220px);min-height:440px;touch-action:none}.diagram{display:none;min-width:760px}.diagram.active{display:block}.diagram svg{display:block;width:100%;height:auto;max-height:none}.function-node,.hover-node,.comparison-row{transition:opacity .15s,filter .15s}.function-node:hover rect,.function-node:focus rect,.hover-node:hover rect,.hover-node:focus rect,.comparison-row:hover rect,.comparison-row:focus rect{stroke:#fff!important;stroke-width:4!important;filter:drop-shadow(0 0 10px #53d6bd66)}.dim{opacity:.13!important}.search-hit rect{stroke:var(--gold)!important;stroke-width:5!important;filter:drop-shadow(0 0 11px #f1c46d77)}.search-hit text{fill:#fff!important}.foot{margin-top:11px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.hint{color:#87a0aa}
+.viewer{margin-top:14px;border:1px solid #29414d;border-radius:16px;background:#08141c;overflow:auto;max-height:calc(100vh - 220px);min-height:440px;touch-action:none}.diagram{display:none;min-width:760px}.diagram.active{display:block}.diagram svg{display:block;width:100%;height:auto;max-height:none}.function-node,.hover-node{transition:opacity .15s,filter .15s}.function-node:hover rect,.function-node:focus rect,.hover-node:hover rect,.hover-node:focus rect{stroke:#fff!important;stroke-width:4!important;filter:drop-shadow(0 0 10px #53d6bd66)}.dim{opacity:.13!important}.search-hit rect{stroke:var(--gold)!important;stroke-width:5!important;filter:drop-shadow(0 0 11px #f1c46d77)}.search-hit text{fill:#fff!important}.foot{margin-top:11px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.hint{color:#87a0aa}
 @media(max-width:720px){.page{padding:16px 12px 32px}.head{display:block}.badge{display:inline-block;margin-top:6px}.toolbar{top:0}.viewer{max-height:calc(100vh - 280px);min-height:340px}.diagram{min-width:700px}}
 </style>
 </head>
 <body><main class="page">
-<header class="head"><div><div class="eyebrow">Deep Agent PowerPoint Studio</div><h1>Interactive project maps</h1><div class="sub">Search functions and workflow steps, hover for details, zoom in or out, and drag to pan. The full diagrams are embedded here as editable vector SVG.</div></div><div class="badge">62 named functions · 3 maps</div></header>
+<header class="head"><div><div class="eyebrow">Deep Agent PowerPoint Studio</div><h1>Interactive project maps</h1><div class="sub">Search functions and workflow steps, hover for details, zoom in or out, and drag to pan. The full diagrams are embedded here as editable vector SVG.</div></div><div class="badge">@@FUNCTION_COUNT@@ named functions · 3 maps</div></header>
 <nav class="toolbar" aria-label="Diagram controls">
-<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-target="architecture">Architecture</button><button role="tab" aria-selected="false" data-target="workflow">Execution workflow</button><button role="tab" aria-selected="false" data-target="comparison">A vs B comparison</button></div>
-<input class="search" id="search" type="search" placeholder="Search functions, tools, skills, or steps…" aria-label="Search active diagram"><span class="count" id="count" aria-live="polite">62 functions</span>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-target="architecture">Architecture</button><button role="tab" aria-selected="false" data-target="workflow">Execution workflow</button><button role="tab" aria-selected="false" data-target="paths">Dual generation</button></div>
+<input class="search" id="search" type="search" placeholder="Search functions, tools, skills, or steps…" aria-label="Search active diagram"><span class="count" id="count" aria-live="polite">@@FUNCTION_COUNT@@ functions</span>
 <div class="zoom"><button class="control" id="zoom-out" title="Zoom out">−</button><button class="control" id="zoom-in" title="Zoom in">+</button><button class="control" id="fit" title="Fit diagram">Fit</button><button class="control" id="reset" title="Reset search and zoom">Reset</button></div>
 </nav>
 <section class="viewer" id="viewer" aria-label="Interactive diagram viewport">
 <div class="diagram active" id="architecture">@@ARCHITECTURE@@</div>
 <div class="diagram" id="workflow">@@WORKFLOW@@</div>
-<div class="diagram" id="comparison">@@COMPARISON@@</div>
+<div class="diagram" id="paths">@@PATHS@@</div>
 </section>
-<div class="foot"><span id="help">Hover a function card for its full input, output, caller, and callee details. Use Ctrl+wheel to zoom.</span><span class="downloads"><a href="project_architecture.svg" download>Architecture SVG</a><a href="execution_workflow.svg" download>Workflow SVG</a><a href="agent_comparison.svg" download>Comparison SVG</a></span></div>
+<div class="foot"><span id="help">Hover a function card for its full input, output, caller, and callee details. Use Ctrl+wheel to zoom.</span><span class="downloads"><a href="project_architecture.svg" download>Architecture SVG</a><a href="execution_workflow.svg" download>Workflow SVG</a><a href="dual_generation.svg" download>Dual-generation SVG</a></span></div>
 </main>
 <script>
 const tabs=[...document.querySelectorAll('[role=tab]')],panes=[...document.querySelectorAll('.diagram')],viewer=document.querySelector('#viewer'),search=document.querySelector('#search'),count=document.querySelector('#count');
@@ -529,7 +456,7 @@ function remember(svg){if(svg&&!original.has(svg))original.set(svg,svg.getAttrib
 function setViewBox(svg,x,y,w,h){svg.setAttribute('viewBox',[x,y,w,h].join(' '));}
 function zoom(factor){const svg=current();if(!svg)return;remember(svg);const [x,y,w,h]=svg.getAttribute('viewBox').split(/[ ,]+/).map(Number);const nw=w/factor,nh=h/factor;setViewBox(svg,x+(w-nw)/2,y+(h-nh)/2,nw,nh);}
 function fit(){const svg=current();if(svg){const v=original.get(svg);if(v)setViewBox(svg,...v);}}
-function applySearch(){const svg=current();if(!svg)return;const q=search.value.trim().toLowerCase();const nodes=[...svg.querySelectorAll('[data-search]')];let matched=0,first=null;for(const node of nodes){const hit=!q||node.dataset.search.includes(q);node.classList.toggle('dim',!!q&&!hit);node.classList.toggle('search-hit',!!q&&hit);if(q&&hit){matched++;first??=node;}}for(const t of svg.querySelectorAll('text')){const inNode=t.closest('[data-search]');if(inNode)continue;const hit=!!q&&t.textContent.toLowerCase().includes(q);t.classList.toggle('search-hit',hit);}count.textContent=q?(matched?`${matched} matching nodes`:'No matches'):(svg.closest('#architecture')?'62 functions':'Search ready');if(q&&first){const b=first.getBBox(),pad=Math.max(30,Math.min(b.width,b.height)*.16);setViewBox(svg,b.x-pad,b.y-pad,b.width+2*pad,b.height+2*pad);first.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});}}
+function applySearch(){const svg=current();if(!svg)return;const q=search.value.trim().toLowerCase();const nodes=[...svg.querySelectorAll('[data-search]')];let matched=0,first=null;for(const node of nodes){const hit=!q||node.dataset.search.includes(q);node.classList.toggle('dim',!!q&&!hit);node.classList.toggle('search-hit',!!q&&hit);if(q&&hit){matched++;first??=node;}}for(const t of svg.querySelectorAll('text')){const inNode=t.closest('[data-search]');if(inNode)continue;const hit=!!q&&t.textContent.toLowerCase().includes(q);t.classList.toggle('search-hit',hit);}count.textContent=q?(matched?`${matched} matching nodes`:'No matches'):(svg.closest('#architecture')?'@@FUNCTION_COUNT@@ functions':'Search ready');if(q&&first){const b=first.getBBox(),pad=Math.max(30,Math.min(b.width,b.height)*.16);setViewBox(svg,b.x-pad,b.y-pad,b.width+2*pad,b.height+2*pad);first.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});}}
 for(const pane of panes)remember(pane.querySelector('svg'));
 tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));panes.forEach(p=>p.classList.toggle('active',p.id===tab.dataset.target));applySearch();}));
 search.addEventListener('input',applySearch);document.querySelector('#zoom-in').addEventListener('click',()=>zoom(1.25));document.querySelector('#zoom-out').addEventListener('click',()=>zoom(.8));document.querySelector('#fit').addEventListener('click',fit);document.querySelector('#reset').addEventListener('click',()=>{search.value='';applySearch();fit();});
@@ -538,7 +465,8 @@ viewer.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.altKey)return;e.preventDef
 </script></body></html>'''
     return (page.replace("@@ARCHITECTURE@@", embedded["architecture"])
             .replace("@@WORKFLOW@@", embedded["workflow"])
-            .replace("@@COMPARISON@@", embedded["comparison"]))
+            .replace("@@PATHS@@", embedded["paths"])
+            .replace("@@FUNCTION_COUNT@@", str(function_count)))
 
 
 def _md(value: object) -> str:
@@ -558,11 +486,11 @@ def generate_analysis(rows: list[dict[str, object]]) -> str:
         "## System path",
         "",
         "1. The local UI sends a brief to `/api/generate`; the server reads the Google key from local configuration and constructs one model instance for both runs.",
-        "2. `compare_prompt` creates separate paths and invokes Standalone and Deep Agent against the same brief/model.",
+        "2. `generate_both` creates separate paths and invokes Standalone and Deep Agent against the same brief/model.",
         "3. Standalone receives the shared skill text and fixed `render_presentation` / `review_presentation` tools.",
         "4. Deep Agent points its skill middleware at the maintained `.claude/skills` folder, reads the shared PowerPoint skill and any chosen specialists, and writes a DeckSpec using harness filesystem tools.",
         "5. The host app parses, renders, and inspects the Deep Agent's DeckSpec. On validation failure it returns feedback and retries up to three render attempts.",
-        "6. The app saves two PPTX files; the interface displays paths, slide counts, tools used, and the Deep Agent skill-selection summary.",
+        "6. The app saves two PPTX files and displays their paths and slide counts. It does not compare the generated results. LangSmith traces show model, tool, and skill activity.",
         "",
         "## Skill inventory and selection",
         "",
@@ -576,7 +504,7 @@ def generate_analysis(rows: list[dict[str, object]]) -> str:
         "| `evidence-auditor` | — | Model selects 1–3 specialists | Verify claims, values, assumptions, calculations |",
         "| `visual-storyteller` | — | Model selects 1–3 specialists | Improve visual sequence and layout variety |",
         "",
-        "The interface distinguishes skills supplied to Standalone from skill files actually read by Deep Agent. A read proves the instruction was loaded, not that the model followed every instruction.",
+        "LangSmith traces distinguish model calls, tool calls, and skill-file reads. A skill read proves the instruction was loaded, not that the model followed every instruction.",
         "",
         "## Tool and permission boundary",
         "",
@@ -588,15 +516,15 @@ def generate_analysis(rows: list[dict[str, object]]) -> str:
         "",
         "Deep Agent filesystem access is rooted in the project with virtual paths. `.env` reads and writes are denied, and writes are restricted to the run-specific DeckSpec path. The two generated PPTX files are written by the host into `output/`.",
         "",
-        "## Comparison and quality limits",
+        "## Separate outputs",
         "",
-        "Both live paths share the user prompt, model instance, main skill, content contract, renderer, and PPTX inspector. Their DeckSpecs are generated independently. The UI summary records actual tool-call names and specialist skill reads; the quality rubric compares narrative, evidence, visual hierarchy, creativity, editability, and technical integrity.",
+        "Both live paths receive the same user prompt and Gemini model instance. They generate separate DeckSpecs and PowerPoint files. The UI shows the two outputs and checks each file individually; it does not score or compare the decks. LangSmith shows model calls, tool calls, and skill files read.",
         "",
-        "The renderer standardizes the visual system and native PowerPoint objects, but it cannot establish that the Deep Agent produces better reasoning or prettier slides. Use the human 1–5 quality rubric to compare narrative, evidence, visual hierarchy, creativity, editability, and technical integrity after opening both decks.",
+        "The renderer standardizes the visual system and native PowerPoint objects. Any later review of narrative, evidence, visual hierarchy, creativity, editability, or technical integrity is left to the user.",
         "",
         "## Function-level map",
         "",
-        f"The architecture SVG lists **{len(rows)} named application functions**: Python runtime functions and named functions in the shared PptxGenJS renderer. Anonymous browser callbacks are shown in the UI notes but are not counted as named functions. Calls/callers below are statically resolved from source and therefore omit framework dispatch, decorators, dynamic `tool_calls`, and indirect callback invocation.",
+        f"The architecture SVG lists **{len(rows)} named application functions** across the Python runtime. Anonymous browser callbacks are shown in the UI notes but are not counted as named functions. Calls/callers below are statically resolved from source and therefore omit framework dispatch, decorators, dynamic `tool_calls`, and indirect callback invocation.",
         "",
         "| Function | Source | Inputs | Output | Direct calls | Direct callers |",
         "| --- | --- | --- | --- | --- | --- |",
@@ -613,13 +541,13 @@ def generate_analysis(rows: list[dict[str, object]]) -> str:
         "- `project_maps.html` — self-contained interactive viewer with search, hover details, zoom controls, and drag-to-pan.",
         "- `project_architecture.svg` — system overview, skill/tool boundaries, and all named function nodes.",
         "- `execution_workflow.svg` — corrected solid/dashed/dotted legend and explicit Standalone/Deep Agent retry loops.",
-        "- `agent_comparison.svg` — A vs B comparison table covering setup, skills, tools, rendering, outputs, and quality limits.",
+        "- `dual_generation.svg` — one user brief branching into two independent deck-generation paths.",
         "",
         "All three SVG files are self-contained XML with text and vector shapes; they do not embed raster images.",
         "",
         "## Repository evidence",
         "",
-        "Primary implementation: `deck_agent/ui.py`, `deck_agent/service.py`, `deck_agent/providers.py`, `deck_agent/comparison.py`, `deck_agent/agent.py`, `deck_agent/renderer.py`, `deck_agent/validation.py`, and `.claude/skills/powerpoint-generation/scripts/build_deck.mjs`.",
+        "Primary implementation: `deck_agent/ui.py`, `deck_agent/service.py`, `deck_agent/model.py`, `deck_agent/generation.py`, `deck_agent/agent.py`, `deck_agent/renderer.py`, and `deck_agent/validation.py`.",
         "",
     ])
     return "\n".join(lines)
@@ -630,12 +558,12 @@ def main() -> None:
     diagrams = {
         "architecture": generate_architecture(rows),
         "workflow": generate_workflow(),
-        "comparison": generate_comparison(),
+        "paths": generate_paths(),
     }
     OUT.joinpath("project_architecture.svg").write_text(diagrams["architecture"], encoding="utf-8")
     OUT.joinpath("execution_workflow.svg").write_text(diagrams["workflow"], encoding="utf-8")
-    OUT.joinpath("agent_comparison.svg").write_text(diagrams["comparison"], encoding="utf-8")
-    OUT.joinpath("project_maps.html").write_text(generate_html(diagrams), encoding="utf-8")
+    OUT.joinpath("dual_generation.svg").write_text(diagrams["paths"], encoding="utf-8")
+    OUT.joinpath("project_maps.html").write_text(generate_html(diagrams, len(rows)), encoding="utf-8")
     OUT.joinpath("project_analysis.md").write_text(generate_analysis(rows), encoding="utf-8")
     print(f"Generated 3 vector maps and analysis for {len(rows)} named application functions.")
 

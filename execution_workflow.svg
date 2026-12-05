@@ -16,13 +16,13 @@
 <path d="M980 230 H1075" stroke="#f1c46d" stroke-width="3" stroke-dasharray="2 8" marker-end="url(#arrow-teal)"/>
 <text x="1090" y="236" fill="#a4b8c2" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">dotted: conditional retry</text>
 <text x="90" y="292" fill="#53d6bd" font-size="15" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">COMMON INPUT</text>
-<g class="hover-node" tabindex="0" data-search="prompt interface + api index.html → do_post → compare_from_prompt google key stays server-side input">
-<title>Prompt interface + API — index.html → do_POST → compare_from_prompt; Google key stays server-side</title>
+<g class="hover-node" tabindex="0" data-search="prompt interface + api index.html → do_post → generate_both_from_prompt google key stays server-side input">
+<title>Prompt interface + API — index.html → do_POST → generate_both_from_prompt; Google key stays server-side</title>
 <rect x="90" y="315" width="2600" height="240" rx="20" fill="#10212b" stroke="#53d6bd" stroke-width="3"/>
 <rect x="90" y="315" width="9" height="240" rx="4" fill="#53d6bd"/>
 <text x="116" y="347" fill="#53d6bd" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">INPUT</text>
 <text x="116" y="381" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Prompt interface + API</text>
-<text x="116" y="411" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">index.html → do_POST → compare_from_prompt</text>
+<text x="116" y="411" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">index.html → do_POST → generate_both_from_prompt</text>
 <text x="116" y="474" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Google key stays server-side</text>
 </g>
 <g class="hover-node" tabindex="0" data-search="one google model instance same brief and model for both paths provider: google ai studio shared">
@@ -34,14 +34,14 @@
 <text x="3546" y="411" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Same brief and model for both paths</text>
 <text x="3546" y="474" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Provider: Google AI Studio</text>
 </g>
-<g class="hover-node" tabindex="0" data-search="compare_prompt runs both independently saves two pptx files; returns inline summary orchestrator">
-<title>compare_prompt — Runs both independently; Saves two PPTX files; returns inline summary</title>
+<g class="hover-node" tabindex="0" data-search="generate_both runs both paths from the same brief saves two pptx files orchestrator">
+<title>generate_both — Runs both paths from the same brief; Saves two PPTX files</title>
 <rect x="6950" y="315" width="2760" height="240" rx="20" fill="#10212b" stroke="#5dd5e8" stroke-width="3"/>
 <rect x="6950" y="315" width="9" height="240" rx="4" fill="#5dd5e8"/>
 <text x="6976" y="347" fill="#5dd5e8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">ORCHESTRATOR</text>
-<text x="6976" y="381" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">compare_prompt</text>
-<text x="6976" y="411" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Runs both independently</text>
-<text x="6976" y="474" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Saves two PPTX files; returns inline summary</text>
+<text x="6976" y="381" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">generate_both</text>
+<text x="6976" y="411" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Runs both paths from the same brief</text>
+<text x="6976" y="474" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Saves two PPTX files</text>
 </g>
 <path d="M2705 435 L3500 435" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
 <path d="M6135 435 L6930 435" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
@@ -135,7 +135,7 @@
 <path d="M8430 2335 V2710 H6040 V2335" fill="none" stroke="#f1c46d" stroke-width="4" stroke-dasharray="2 8" marker-end="url(#arrow-teal)"/>
 <text x="6460" y="2693" fill="#f1c46d" font-size="15" font-weight="700" font-family="Inter, Segoe UI, Arial, sans-serif">invalid DeckSpec / PPTX → repair → render again (max 3 attempts)</text>
 <rect x="90" y="2940" width="9620" height="900" rx="22" fill="#101e26" stroke="#314550" stroke-width="2"/>
-<text x="125" y="2990" fill="#f1c46d" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">COMPARE + SAVE</text>
+<text x="125" y="2990" fill="#f1c46d" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">TWO DECKS + SAVE</text>
 <rect x="150" y="3060" width="4550" height="500" rx="15" fill="#132834" stroke="#c0a0ff" stroke-width="2"/>
 <text x="172" y="3115" fill="#c0a0ff" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Standalone PPTX</text>
 <text x="172" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Shared PowerPoint skill + fixed application tools</text>
@@ -143,5 +143,5 @@
 <text x="4952" y="3115" fill="#5dd5e8" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Deep Agent PPTX</text>
 <text x="4952" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Shared skill + harness-selected specialist skills</text>
 <path d="M4900 2845 L4900 2920" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
-<text x="90" y="3910" fill="#a4b8c2" font-size="15" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">Structural review checks each PPTX package. Inspect both rendered decks side by side to compare narrative and visual quality.</text>
+<text x="90" y="3910" fill="#a4b8c2" font-size="15" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">The host checks each generated deck separately, then shows both saved files. No side-by-side score or result comparison is produced.</text>
 </svg>

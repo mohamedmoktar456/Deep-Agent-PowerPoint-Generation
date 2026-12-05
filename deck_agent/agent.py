@@ -6,15 +6,12 @@ import json
 from pathlib import Path
 from typing import Any
 
-from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 
 from .models import parse_deck_spec_json
 from .renderer import PROJECT_ROOT, render_spec
 from .validation import inspect_pptx
-
-load_dotenv()
 
 STANDALONE_SYSTEM_PROMPT = """You are the Standalone PowerPoint skill agent.
 Follow the supplied project skills and content contract. Use only facts and numbers in the

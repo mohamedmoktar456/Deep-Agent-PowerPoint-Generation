@@ -41,4 +41,4 @@ Turn the brief into a concise, evidence-led presentation. Use the same workflow 
 
 ## Shared renderer
 
-The renderer is `scripts/build_deck.mjs` in this skill directory. It produces a cover plus one slide per content item, with editable PowerPoint shapes, text, tables, and charts. The structured input contract is documented in `references/content_contract.md`. Do not invent extra fields and assume the renderer supports them.
+The host application's Python renderer uses `python-pptx` to produce a cover plus one slide per content item, with editable PowerPoint shapes, text, tables, native charts, and speaker notes. The structured input contract is documented in `references/content_contract.md`. Do not invent extra fields and assume the renderer supports them.
