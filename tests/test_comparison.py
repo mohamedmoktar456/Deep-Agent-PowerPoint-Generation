@@ -2,9 +2,13 @@ import json
 
 from langchain_core.messages import AIMessage
 
-from deck_agent.comparison import _message_tool_calls, _trace_inputs, compare_prompt
+from deck_agent.comparison import (
+    _message_tool_calls,
+    _trace_inputs,
+    compare_prompt,
+    discover_skill_catalog,
+)
 from deck_agent.renderer import PROJECT_ROOT, render_spec
-from deck_agent.skill_profiles import build_deep_agent_skill_sources
 from deck_agent.validation import inspect_pptx
 
 
@@ -25,6 +29,18 @@ def test_tool_call_extractor_reads_real_agent_messages():
     result = {"messages": [_call("read_file", {"file_path": "/skills/evidence-auditor/SKILL.md"}, "read")]}
     calls = _message_tool_calls(result)
     assert calls == [{"name": "read_file", "args": {"file_path": "/skills/evidence-auditor/SKILL.md"}}]
+
+
+def test_skill_catalog_discovers_new_skill_from_its_file(tmp_path):
+    skill_file = tmp_path / ".claude/skills/new-specialist/SKILL.md"
+    skill_file.parent.mkdir(parents=True)
+    skill_file.write_text(
+        "---\nname: new-specialist\ndescription: Handles a new project-specific review.\n---\n",
+        encoding="utf-8",
+    )
+    catalog = discover_skill_catalog(tmp_path)
+    assert catalog["new-specialist"]["description"] == "Handles a new project-specific review."
+    assert catalog["new-specialist"]["path"] == ".claude/skills/new-specialist/SKILL.md"
 
 
 def test_prompt_comparison_writes_decks_and_usage_report(monkeypatch):
@@ -93,8 +109,7 @@ def test_prompt_comparison_writes_decks_and_usage_report(monkeypatch):
     def fake_create_deep_agent(*, model, project_root, spec_path):
         assert model is not None
         assert project_root == PROJECT_ROOT
-        staged_path = build_deep_agent_skill_sources(project_root)[0]
-        return FakeDeepAgent(spec_path, staged_path)
+        return FakeDeepAgent(spec_path, "/.claude/skills")
 
     monkeypatch.setattr("deck_agent.comparison.create_standalone_agent", fake_create_standalone)
     monkeypatch.setattr("deck_agent.comparison.create_presentation_agent", fake_create_deep_agent)

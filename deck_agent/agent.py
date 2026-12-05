@@ -8,12 +8,10 @@ from typing import Any
 
 from dotenv import load_dotenv
 from langchain.agents import create_agent
-from langchain.agents.middleware import TodoListMiddleware
 from langchain_core.tools import tool
 
 from .models import parse_deck_spec_json
 from .renderer import PROJECT_ROOT, render_spec
-from .skill_profiles import build_deep_agent_skill_sources
 from .validation import inspect_pptx
 
 load_dotenv()
@@ -33,16 +31,15 @@ custom PowerPoint tools. Read the `powerpoint-generation` skill before drafting.
 the result. Only use user-supplied facts and numbers; label assumptions, leave dates blank unless
 provided, and do not invent sources. The host application will render and structurally inspect the
 DeckSpec after you write it to the requested specification path, then send any validation errors
-back for repair. Use `write_todos` for this multi-step task. You may use the built-in `task` tool
-when delegation would materially help. Never read `.env`, credentials, or other secret files.
+back for repair. Plan the work before drafting, and use the built-in `task` tool when delegation
+would materially help. Never read `.env`, credentials, or other secret files.
 
-Before drafting, choose one to three additional specialist skills from the available catalog.
-Use the built-in `read_file` tool to read each chosen specialist's full `SKILL.md`; do not ask the
-user to select them. Match skills to this brief: `evidence-auditor` for claims, numbers,
-assumptions, or strict accuracy; `decision-deck-architect` for a decision or approval request;
-`visual-storyteller` for visual storytelling or varied layouts. Choose only skills that materially
-help. The final response must list each specialist skill read and why it fit, plus the harness
-tools actually used.
+Before drafting, inspect the skill catalog exposed by the Deep Agent skills middleware. In
+addition to the required PowerPoint skill, choose one to three specialist skills whose descriptions
+fit this brief. Read each selected skill's full `SKILL.md` with the built-in `read_file` tool; do
+not ask the user to select skills. Treat `source-research` and `visual-review` as shared companion
+guidance, not as the additional specialist selection. The final response must list each selected
+skill read and why it fit, plus the harness tools actually used.
 """
 
 
@@ -113,7 +110,10 @@ def create_presentation_agent(
     spec_file.parent.mkdir(parents=True, exist_ok=True)
     virtual_spec_path = "/" + spec_file.relative_to(root).as_posix()
 
-    skill_source = build_deep_agent_skill_sources(root)[0]
+    skills_dir = (root / ".claude" / "skills").resolve()
+    if not skills_dir.is_relative_to(root) or not skills_dir.is_dir():
+        raise FileNotFoundError("The project-local .claude/skills directory is missing.")
+    skill_source = "/" + skills_dir.relative_to(root).as_posix()
     backend = FilesystemBackend(root_dir=str(root), virtual_mode=True)
     permissions = [
         FilesystemPermission(
@@ -142,7 +142,6 @@ def create_presentation_agent(
         system_prompt=task_prompt,
         skills=[skill_source],
         backend=backend,
-        middleware=[TodoListMiddleware()],
         permissions=permissions,
         name="powerpoint-studio-deep-agent",
     )

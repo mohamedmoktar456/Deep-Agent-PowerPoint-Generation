@@ -3,12 +3,10 @@ from pathlib import Path, PurePosixPath
 
 import deepagents
 from deepagents.middleware.skills import _list_skills_with_errors
-from langchain.agents.middleware import TodoListMiddleware
 from langchain_core.messages import AIMessage
 
 from deck_agent.agent import create_presentation_agent, create_standalone_agent
 from deck_agent.renderer import PROJECT_ROOT, render_spec
-from deck_agent.skill_profiles import build_deep_agent_skill_sources
 from deck_agent.testing import ToolCallingFakeModel
 from deck_agent.validation import inspect_pptx
 
@@ -25,8 +23,7 @@ def test_deep_agent_uses_harness_filesystem_and_skill_tools(tmp_path):
     relative_spec = Path(".build/deep-agent-runs/test-harness/deck_spec.json")
     spec_path = PROJECT_ROOT / relative_spec
     spec_path.parent.mkdir(parents=True, exist_ok=True)
-    skills = build_deep_agent_skill_sources(PROJECT_ROOT)[0]
-    virtual_skills = "/" + PurePosixPath(skills).as_posix().lstrip("/")
+    virtual_skills = "/.claude/skills"
     model = ToolCallingFakeModel(
         responses=[
             _tool_call(
@@ -100,7 +97,7 @@ def test_deep_agent_uses_harness_defaults_without_custom_tools(monkeypatch):
     spec_path = PROJECT_ROOT / ".build/deep-agent-runs/test-config/deck_spec.json"
     create_presentation_agent(model=object(), project_root=PROJECT_ROOT, spec_path=spec_path)
 
-    source = PurePosixPath(build_deep_agent_skill_sources(PROJECT_ROOT)[0])
+    source = PurePosixPath("/.claude/skills")
     assert captured["skills"] == [source.as_posix()]
     assert captured["backend"].cwd == PROJECT_ROOT.resolve()
     assert "tools" not in captured
@@ -115,8 +112,8 @@ def test_deep_agent_uses_harness_defaults_without_custom_tools(monkeypatch):
         "visual-storyteller",
     }
     assert "read_file" in captured["system_prompt"]
-    assert "choose one to three additional specialist skills" in captured["system_prompt"]
-    assert any(isinstance(item, TodoListMiddleware) for item in captured["middleware"])
+    assert "choose one to three specialist skills" in captured["system_prompt"]
+    assert not captured.get("middleware")
     assert len(captured["permissions"]) == 3
 
 

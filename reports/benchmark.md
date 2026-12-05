@@ -6,7 +6,7 @@ Both paths used the same brief, validated JSON content, shared skill baseline, a
 
 ## Deep Agent skill selection
 
-- `visual-storyteller` — Visual Storyteller: Plans varied visual layouts and improves clarity, hierarchy, and readability.
+- `visual-storyteller` — Visual Storyteller: Plan visual storytelling for editable PowerPoint decks by assigning each slide one job, varying layouts, and choosing the clearest chart, table, diagram, or text treatment. Use for design-led, data-heavy, or audience-facing presentations.
 - Agent rationale: It fits because the benchmark needs varied layouts and a clear visual sequence.
 The Standalone path was a regular LangChain agent with fixed renderer/review tools. The Deep Agent used the Deep Agents harness filesystem, skill middleware, and a deterministic offline model; the host rendered and inspected its DeckSpec after the agent wrote it.
 

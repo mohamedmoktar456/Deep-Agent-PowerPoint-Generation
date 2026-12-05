@@ -9,9 +9,9 @@ from typing import Any
 from langchain_core.messages import AIMessage
 
 from .agent import STANDALONE_SYSTEM_PROMPT, create_presentation_agent, create_standalone_agent
+from .comparison import discover_skill_catalog
 from .models import parse_deck_spec_json
 from .renderer import PROJECT_ROOT, render_spec
-from .skill_profiles import DEEP_AGENT_SPECIALISTS, build_deep_agent_skill_sources
 from .testing import ToolCallingFakeModel
 from .validation import inspect_pptx
 
@@ -111,9 +111,8 @@ def run_benchmark(
     spec_relative = Path(".build/deep-agent-runs/benchmark/deck_spec.json")
     spec_file = root / spec_relative
     spec_file.parent.mkdir(parents=True, exist_ok=True)
-    skill_source = build_deep_agent_skill_sources(root)[0]
-    skill_id = Path(skill_source).as_posix().lstrip("/")
-    skill_id = "/" + skill_id
+    skill_id = "/" + (root / ".claude" / "skills").relative_to(root).as_posix()
+    skill_catalog = discover_skill_catalog(root)
     agent = create_presentation_agent(
         model=_deep_agent_model(
             spec,
@@ -154,8 +153,8 @@ def run_benchmark(
             "skills": [
                 {
                     "id": "visual-storyteller",
-                    "label": "Visual Storyteller",
-                    "description": DEEP_AGENT_SPECIALISTS["visual-storyteller"]["description"],
+                    "label": skill_catalog["visual-storyteller"]["label"],
+                    "description": skill_catalog["visual-storyteller"]["description"],
                 }
             ],
             "rationale": "It fits because the benchmark needs varied layouts and a clear visual sequence.",

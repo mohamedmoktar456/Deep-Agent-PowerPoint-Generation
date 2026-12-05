@@ -4,10 +4,10 @@ A reproducible comparison of a fixed-tool Standalone LangChain agent and a LangC
 
 ## What is included
 
-- A shared skill tree in `.claude/skills/`. Claude Code can use it directly; the Deep Agent stages its shared base and specialist catalog from the same source tree.
+- A shared skill tree in `.claude/skills/`. Claude Code and the Deep Agent skills middleware read the maintained files directly; no Python specialist registry or staging copy is used.
 - `powerpoint-generation`, the main skill, with a structured content contract, a reusable JavaScript renderer, and a checklist for a final visual review.
 - `source-research` and `visual-review` companion skills for traceable claims and slide-by-slide quality checks.
-- Three additional Deep Agent specialists: `decision-deck-architect`, `evidence-auditor`, and `visual-storyteller`. The Deep Agent must choose one to three for every brief, load their full instructions before drafting, and report the choice and its reason. The user does not select them.
+- The current additional specialist skills are `decision-deck-architect`, `evidence-auditor`, and `visual-storyteller`. The Deep Agent discovers skill folders from `.claude/skills`, chooses one to three based on the brief, reads the full instructions, and reports its choices and reasons. Add another `SKILL.md` folder there to make a new skill available; no Python registry change is needed.
 - A Standalone LangChain agent with a fixed, manually supplied renderer and structural-review toolset.
 - A self-hosted Deep Agent that receives no custom PowerPoint tools. It uses the harness filesystem, progressive skill loading, task planning, and subagent tools; the host application renders and structurally inspects the DeckSpec it writes.
 - A local browser interface that runs the user's brief through both paths, then saves two decks plus comparison and skills/tools usage reports to `output/`.
@@ -81,6 +81,14 @@ For the standalone Claude Code path, open this repository with Claude Code and i
 
 The agent loads skill instructions on demand and writes generated files only under `output/`.
 
+## Interactive project maps
+
+Open `project_maps.html` in a browser for the self-contained interactive diagrams. Search function names, skills, tools, and workflow steps; hover for details; use the zoom controls or drag to pan. The three standalone SVG files are available beside the HTML page. Regenerate all four artifacts with:
+
+```powershell
+uv run python scripts/generate_project_maps.py
+```
+
 ## Run checks
 
 ```powershell
@@ -102,4 +110,4 @@ The tests check real generated PowerPoint packages. They do not replace opening 
   visual-storyteller/SKILL.md
 ```
 
-The `.claude/skills/` files are the single maintained copies. At startup the Deep Agent stages them under `.build/` for LangChain's directory-based skill loader. See `reports/benchmark.md` for the observed comparison and `reports/quality-rubric.md` for the review criteria.
+The `.claude/skills/` files are the single maintained copies. The Deep Agent skills middleware reads this directory directly and discovers each child `SKILL.md`. See `reports/benchmark.md` for the observed comparison and `reports/quality-rubric.md` for the review criteria.

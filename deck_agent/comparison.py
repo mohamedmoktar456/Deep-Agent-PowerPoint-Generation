@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import uuid
 from pathlib import Path
 from typing import Any
@@ -13,16 +14,17 @@ from langsmith import traceable
 from .agent import STANDALONE_SYSTEM_PROMPT, create_presentation_agent, create_standalone_agent
 from .models import parse_deck_spec_json
 from .renderer import PROJECT_ROOT, render_spec
-from .skill_profiles import (
-    DEEP_AGENT_SPECIALISTS,
-    SHARED_DEEP_AGENT_SKILLS,
-    STANDALONE_SKILLS,
-    get_deep_agent_specialist,
-)
 from .validation import inspect_pptx
 
+STANDALONE_SKILLS = (
+    "powerpoint-generation",
+    "powerpoint-generation/references/content_contract.md",
+    "source-research",
+    "visual-review",
+)
+SHARED_DEEP_AGENT_SKILLS = {"powerpoint-generation", "source-research", "visual-review"}
+
 HARNESS_TOOL_DESCRIPTIONS = {
-    "write_todos": "Maintain the agent's multi-step plan.",
     "read_file": "Read a skill, reference, brief, or project file.",
     "write_file": "Write the Deep Agent's DeckSpec file.",
     "edit_file": "Repair the DeckSpec after host validation feedback.",
@@ -31,6 +33,29 @@ HARNESS_TOOL_DESCRIPTIONS = {
     "grep": "Search project files through the harness filesystem.",
     "task": "Delegate a focused subtask to a harness-managed subagent.",
 }
+
+
+def discover_skill_catalog(project_root: Path) -> dict[str, dict[str, str]]:
+    """Read skill names and descriptions from project-local SKILL.md frontmatter."""
+    root = project_root.resolve() / ".claude" / "skills"
+    catalog: dict[str, dict[str, str]] = {}
+    for skill_file in sorted(root.glob("*/SKILL.md")):
+        content = skill_file.read_text(encoding="utf-8")
+        frontmatter = content.split("---", 2)[1] if content.startswith("---") else ""
+
+        def metadata_value(key: str, source: str = frontmatter) -> str:
+            match = re.search(rf"(?m)^{re.escape(key)}:\s*(.*?)\s*$", source)
+            return match.group(1).strip().strip("\"'") if match else ""
+
+        skill_id = metadata_value("name") or skill_file.parent.name
+        description = metadata_value("description")
+        catalog[skill_id] = {
+            "id": skill_id,
+            "label": skill_id.replace("-", " ").title(),
+            "description": description or f"Instructions from {skill_id}/SKILL.md.",
+            "path": skill_file.relative_to(project_root.resolve()).as_posix(),
+        }
+    return catalog
 
 
 def _named_run(runnable: Any, *, name: str, tags: list[str]) -> Any:
@@ -82,18 +107,15 @@ def _read_paths(calls: list[dict[str, Any]]) -> list[str]:
 
 
 def _skills_read_by_agent(calls: list[dict[str, Any]]) -> list[str]:
-    paths = _read_paths(calls)
-    known = (*SHARED_DEEP_AGENT_SKILLS, *DEEP_AGENT_SPECIALISTS)
-    result = []
-    for skill_id in known:
-        marker = f"/{skill_id.lower()}/skill.md"
-        if any(marker in path.lower() for path in paths):
-            result.append(skill_id)
-    if any(
-        "/powerpoint-generation/references/content_contract.md" in path.lower()
-        for path in paths
-    ):
-        result.append("powerpoint-generation/references/content_contract.md")
+    result: list[str] = []
+    for path in _read_paths(calls):
+        match = re.search(r"(?:^|/)skills/([^/]+)/SKILL\.md$", path, re.IGNORECASE)
+        if match and match.group(1) not in result:
+            result.append(match.group(1))
+        if path.lower().endswith("/powerpoint-generation/references/content_contract.md"):
+            resource = "powerpoint-generation/references/content_contract.md"
+            if resource not in result:
+                result.append(resource)
     return result
 
 
@@ -203,6 +225,7 @@ def _skills_and_tools_report(
     selection_summary: str,
     standalone_path: str,
     deep_path: str,
+    skill_catalog: dict[str, dict[str, str]],
 ) -> str:
     safe_prompt = prompt.replace("|", "\\|").replace("\n", " ")
     standalone_skills = [
@@ -211,18 +234,17 @@ def _skills_and_tools_report(
         ("source-research", ".claude/skills/source-research/SKILL.md", "Research and source-handling guidance loaded into the prompt."),
         ("visual-review", ".claude/skills/visual-review/SKILL.md", "Review guidance loaded into the prompt."),
     ]
-    paths = {"powerpoint-generation": ".claude/skills/powerpoint-generation/SKILL.md",
-             "source-research": ".claude/skills/source-research/SKILL.md",
-             "visual-review": ".claude/skills/visual-review/SKILL.md",
-             "decision-deck-architect": ".claude/skills/decision-deck-architect/SKILL.md",
-             "evidence-auditor": ".claude/skills/evidence-auditor/SKILL.md",
-             "visual-storyteller": ".claude/skills/visual-storyteller/SKILL.md",
-             "powerpoint-generation/references/content_contract.md": ".claude/skills/powerpoint-generation/references/content_contract.md"}
-    labels = {**{key: key.replace("-", " ").title() for key in DEEP_AGENT_SPECIALISTS},
-              "powerpoint-generation": "Main PowerPoint generation skill",
-              "source-research": "Research/source skill",
-              "visual-review": "Review skill",
-              "powerpoint-generation/references/content_contract.md": "DeckSpec content contract"}
+    paths = {skill_id: item["path"] for skill_id, item in skill_catalog.items()}
+    paths["powerpoint-generation/references/content_contract.md"] = (
+        ".claude/skills/powerpoint-generation/references/content_contract.md"
+    )
+    labels = {skill_id: item["label"] for skill_id, item in skill_catalog.items()}
+    labels.update({
+        "powerpoint-generation": "Main PowerPoint generation skill",
+        "source-research": "Research/source skill",
+        "visual-review": "Review skill",
+        "powerpoint-generation/references/content_contract.md": "DeckSpec content contract",
+    })
 
     def tool_table(calls: list[dict[str, Any]], *, standalone: bool) -> list[str]:
         rows = _tool_rows(calls, standalone=standalone)
@@ -236,8 +258,8 @@ def _skills_and_tools_report(
     for skill_id in deep_skills:
         if skill_id == "powerpoint-generation/references/content_contract.md":
             description = "Supporting contract read by the Deep Agent through the harness filesystem."
-        elif skill_id in DEEP_AGENT_SPECIALISTS:
-            description = DEEP_AGENT_SPECIALISTS[skill_id]["description"]
+        elif skill_id in skill_catalog:
+            description = skill_catalog[skill_id]["description"]
         else:
             description = "Shared skill instructions read through the harness filesystem."
         deep_skill_rows.append(
@@ -245,9 +267,14 @@ def _skills_and_tools_report(
         )
     if not deep_skill_rows:
         deep_skill_rows.append("| — | — | No SKILL.md read was observed in the tool-call trace. |")
-    specialist_ids = [skill_id for skill_id in deep_skills if skill_id in DEEP_AGENT_SPECIALISTS]
+    specialist_ids = [
+        skill_id for skill_id in deep_skills
+        if skill_id in skill_catalog and skill_id not in SHARED_DEEP_AGENT_SKILLS
+    ]
     safe_summary = selection_summary.replace("|", "\\|").replace("\n", " ")[:1800]
-    specialist_lines = [f"- `{skill_id}` — {DEEP_AGENT_SPECIALISTS[skill_id]['description']}" for skill_id in specialist_ids]
+    specialist_lines = [
+        f"- `{skill_id}` — {skill_catalog[skill_id]['description']}" for skill_id in specialist_ids
+    ]
     if not specialist_lines:
         specialist_lines = ["- No additional specialist skill was read."]
 
@@ -293,7 +320,7 @@ def _skills_and_tools_report(
             "| --- | --- | ---: |",
             *deep_tool_rows,
             "",
-            "The Deep Agent receives the harness's filesystem tools and task delegation; `write_todos` is added by LangChain's `TodoListMiddleware`. No custom PowerPoint tool is passed to `create_deep_agent`. The host application renders the DeckSpec and performs the structural review after the Deep Agent writes it.",
+            "The Deep Agent receives the harness's default filesystem and subagent/task capabilities. No custom PowerPoint tool or optional planning middleware is passed to `create_deep_agent`. The host application renders the DeckSpec and performs the structural review after the Deep Agent writes it.",
             "",
             f"**Standalone deck:** `{standalone_path}`",
             f"**Deep Agent deck:** `{deep_path}`",
@@ -302,14 +329,14 @@ def _skills_and_tools_report(
     )
 
 
-def _specialist_skill_records(skills_read: list[str], summary: str) -> list[dict[str, str]]:
-    records = []
-    for skill_id in skills_read:
-        if skill_id not in DEEP_AGENT_SPECIALISTS:
-            continue
-        profile = get_deep_agent_specialist(skill_id)
-        records.append({"id": skill_id, **profile})
-    return records
+def _specialist_skill_records(
+    skills_read: list[str], skill_catalog: dict[str, dict[str, str]]
+) -> list[dict[str, str]]:
+    return [
+        skill_catalog[skill_id]
+        for skill_id in skills_read
+        if skill_id in skill_catalog and skill_id not in SHARED_DEEP_AGENT_SKILLS
+    ]
 
 
 def _run_deep_agent(
@@ -366,6 +393,10 @@ def compare_prompt(
     *, prompt: str, model: Any, project_root: Path = PROJECT_ROOT
 ) -> dict[str, Any]:
     root = project_root.resolve()
+    skill_catalog = discover_skill_catalog(root)
+    missing_skills = SHARED_DEEP_AGENT_SKILLS - skill_catalog.keys()
+    if missing_skills:
+        raise FileNotFoundError("Missing shared skills: " + ", ".join(sorted(missing_skills)))
     run_id = uuid.uuid4().hex[:10]
     skill_root = root / ".claude" / "skills"
     standalone_skill_text = []
@@ -444,13 +475,16 @@ def compare_prompt(
     )
     if "powerpoint-generation" not in deep_skills:
         raise RuntimeError("Deep Agent did not read the shared powerpoint-generation skill.")
-    specialist_ids = [skill_id for skill_id in deep_skills if skill_id in DEEP_AGENT_SPECIALISTS]
+    specialist_ids = [
+        skill_id for skill_id in deep_skills
+        if skill_id in skill_catalog and skill_id not in SHARED_DEEP_AGENT_SKILLS
+    ]
     if not specialist_ids:
         raise RuntimeError("Deep Agent did not read an additional specialist skill.")
 
     final_text = _final_response(deep_result)
     selection = {
-        "skills": _specialist_skill_records(deep_skills, final_text),
+        "skills": _specialist_skill_records(deep_skills, skill_catalog),
         "rationale": final_text or "The agent did not return a separate skill-selection explanation.",
     }
     standalone = {
@@ -475,6 +509,7 @@ def compare_prompt(
             selection["rationale"],
             standalone_path.as_posix(),
             deep_path.as_posix(),
+            skill_catalog,
         ),
         encoding="utf-8",
     )

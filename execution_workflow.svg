@@ -1,144 +1,150 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9800 4180" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9800 4450" role="img" aria-labelledby="title desc">
 <title id="title">Execution workflow</title>
 <desc id="desc">End-to-end user prompt flow through Standalone and Deep Agent, host rendering, review, and reports</desc>
 <defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8ca8b3"/></marker>
-<marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#53d6bd"/></marker>
+<marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker>
+<marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker>
 </defs>
-<rect width="9800" height="4180" fill="#08141c"/>
+<rect width="9800" height="4450" fill="#08141c"/>
 <path d="M0 0H9800V14H0Z" fill="#53d6bd"/>
 <text x="90" y="92" fill="#53d6bd" font-size="19" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">EXECUTION TRACE</text>
 <text x="90" y="158" fill="#eef6f7" font-size="42" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">One prompt · two agent setups · one shared PowerPoint skill</text>
-<text x="90" y="208" fill="#a4b8c2" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Solid arrows = executed hand-offs  ·  dashed arrows = skill/configuration relationship  ·  dotted arrows = conditional repair path</text>
-<rect x="90" y="270" width="2140" height="245" rx="20" fill="#10212b" stroke="#53d6bd" stroke-width="3"/>
-<rect x="90" y="270" width="9" height="245" rx="4" fill="#53d6bd"/>
-<text x="116" y="302" fill="#53d6bd" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">INPUT</text>
-<text x="116" y="336" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Prompt interface + API</text>
-<text x="116" y="366" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">index.html → do_POST → compare_from_prompt</text>
-<text x="116" y="429" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Read Google key from local environment; key stays server-side</text>
-<rect x="2780" y="270" width="2140" height="245" rx="20" fill="#10212b" stroke="#72b5ff" stroke-width="3"/>
-<rect x="2780" y="270" width="9" height="245" rx="4" fill="#72b5ff"/>
-<text x="2806" y="302" fill="#72b5ff" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">SHARED</text>
-<text x="2806" y="336" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">One model instance</text>
-<text x="2806" y="366" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Google AI Studio chat model</text>
-<text x="2806" y="429" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Same user brief and model passed to both paths</text>
-<rect x="5470" y="270" width="2140" height="245" rx="20" fill="#10212b" stroke="#5dd5e8" stroke-width="3"/>
-<rect x="5470" y="270" width="9" height="245" rx="4" fill="#5dd5e8"/>
-<text x="5496" y="302" fill="#5dd5e8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">ORCHESTRATOR</text>
-<text x="5496" y="336" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">compare_prompt</text>
-<text x="5496" y="366" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Creates separate output paths</text>
-<text x="5496" y="429" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Starts Standalone and Deep Agent runs</text>
-<path d="M2245 390 L2760 390" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
-<path d="M4935 390 L5450 390" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="90" y="660" width="4650" height="1400" rx="24" fill="#0b1b25" stroke="#493c62" stroke-width="2"/>
-<text x="118" y="710" fill="#c0a0ff" font-size="20" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">PATH A  ·  STANDALONE / FIXED TOOLSET</text>
-<rect x="120" y="795" width="1080" height="430" rx="20" fill="#10212b" stroke="#f1c46d" stroke-width="3"/>
-<rect x="120" y="795" width="9" height="430" rx="4" fill="#f1c46d"/>
-<text x="146" y="827" fill="#f1c46d" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">BASELINE</text>
-<text x="146" y="861" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Skill text</text>
-<text x="146" y="891" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Main PowerPoint skill</text>
-<text x="146" y="954" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Content contract + research</text>
-<text x="146" y="1017" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Visual review guidance</text>
-<rect x="1280" y="795" width="1080" height="430" rx="20" fill="#10212b" stroke="#c0a0ff" stroke-width="3"/>
-<rect x="1280" y="795" width="9" height="430" rx="4" fill="#c0a0ff"/>
-<text x="1306" y="827" fill="#c0a0ff" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">ASSEMBLY</text>
-<text x="1306" y="861" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">create_agent</text>
-<text x="1306" y="891" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Regular LangChain agent</text>
-<text x="1306" y="954" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Fixed tools passed explicitly</text>
-<text x="1306" y="1017" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">No harness skill discovery</text>
-<path d="M1210 1010 L1268 1010" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow-teal)"/>
-<rect x="2440" y="795" width="1080" height="430" rx="20" fill="#10212b" stroke="#72b5ff" stroke-width="3"/>
-<rect x="2440" y="795" width="9" height="430" rx="4" fill="#72b5ff"/>
-<text x="2466" y="827" fill="#72b5ff" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">TOOL CALLS</text>
-<text x="2466" y="861" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Fixed PowerPoint tools</text>
-<text x="2466" y="891" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">render_presentation</text>
-<text x="2466" y="954" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">review_presentation</text>
-<text x="2466" y="1017" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Model may repair and call again</text>
-<path d="M2370 1010 L2428 1010" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow-teal)"/>
-<rect x="3600" y="795" width="1080" height="430" rx="20" fill="#10212b" stroke="#8de3a8" stroke-width="3"/>
-<rect x="3600" y="795" width="9" height="430" rx="4" fill="#8de3a8"/>
-<text x="3626" y="827" fill="#8de3a8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">ARTIFACT</text>
-<text x="3626" y="861" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Saved Standalone deck</text>
-<text x="3626" y="891" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Editable PPTX in output/</text>
-<text x="3626" y="954" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Host rechecks package</text>
-<text x="3626" y="1017" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Tool calls recorded in report</text>
-<path d="M3530 1010 L3588 1010" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow-teal)"/>
-<path d="M6600 515 L1800 780" fill="none" stroke="#c0a0ff" stroke-width="3" stroke-dasharray="10 10" marker-end="url(#arrow-teal)"/>
-<rect x="5060" y="660" width="4650" height="1400" rx="24" fill="#0b1b25" stroke="#36566b" stroke-width="2"/>
-<text x="5088" y="710" fill="#5dd5e8" font-size="20" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">PATH B  ·  LANGCHAIN DEEP AGENT / HARNESS-NATIVE TOOLS</text>
-<rect x="5086" y="795" width="1070" height="430" rx="20" fill="#10212b" stroke="#f1c46d" stroke-width="3"/>
-<rect x="5086" y="795" width="9" height="430" rx="4" fill="#f1c46d"/>
-<text x="5112" y="827" fill="#f1c46d" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">SKILLS</text>
-<text x="5112" y="861" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Skill middleware</text>
-<text x="5112" y="891" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Same PowerPoint skill</text>
-<text x="5112" y="954" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Stages shared + specialist catalog</text>
-<text x="5112" y="1017" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Loads full skills on demand</text>
-<rect x="6230" y="795" width="1070" height="430" rx="20" fill="#10212b" stroke="#c0a0ff" stroke-width="3"/>
-<rect x="6230" y="795" width="9" height="430" rx="4" fill="#c0a0ff"/>
-<text x="6256" y="827" fill="#c0a0ff" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">HARNESS</text>
-<text x="6256" y="861" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">create_deep_agent</text>
-<text x="6256" y="891" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">No custom tools= passed</text>
-<text x="6256" y="954" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Filesystem + TodoList middleware</text>
-<text x="6256" y="1017" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">No shell / execute backend</text>
-<path d="M6166 1010 L6218 1010" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow-teal)"/>
-<rect x="7374" y="795" width="1070" height="430" rx="20" fill="#10212b" stroke="#72b5ff" stroke-width="3"/>
-<rect x="7374" y="795" width="9" height="430" rx="4" fill="#72b5ff"/>
-<text x="7400" y="827" fill="#72b5ff" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">AUTONOMOUS</text>
-<text x="7400" y="861" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Agent chooses + writes</text>
-<text x="7400" y="891" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Reads main skill</text>
-<text x="7400" y="954" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Reads one to three specialists</text>
-<text x="7400" y="1017" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">write_todos / task if useful</text>
-<text x="7400" y="1080" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Writes run DeckSpec via write_file</text>
-<path d="M7310 1010 L7362 1010" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow-teal)"/>
-<rect x="8518" y="795" width="1070" height="430" rx="20" fill="#10212b" stroke="#8de3a8" stroke-width="3"/>
-<rect x="8518" y="795" width="9" height="430" rx="4" fill="#8de3a8"/>
-<text x="8544" y="827" fill="#8de3a8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">HOST</text>
-<text x="8544" y="861" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Host renders + reviews</text>
-<text x="8544" y="891" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Reads and parses DeckSpec</text>
-<text x="8544" y="954" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Shared renderer + inspect_pptx</text>
-<text x="8544" y="1017" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Validation feedback can retry ×3</text>
-<path d="M8454 1010 L8506 1010" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow-teal)"/>
-<path d="M6600 515 L6750 780" fill="none" stroke="#c0a0ff" stroke-width="3" stroke-dasharray="10 10" marker-end="url(#arrow-teal)"/>
-<rect x="90" y="2215" width="9620" height="690" rx="22" fill="#101e26" stroke="#314550" stroke-width="2"/>
-<text x="125" y="2270" fill="#f1c46d" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">TWO REVIEW PATHS → ONE COMPARISON</text>
-<rect x="150" y="2320" width="2700" height="440" rx="20" fill="#10212b" stroke="#c0a0ff" stroke-width="3"/>
-<rect x="150" y="2320" width="9" height="440" rx="4" fill="#c0a0ff"/>
-<text x="176" y="2352" fill="#c0a0ff" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">PATH A</text>
-<text x="176" y="2386" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Standalone checks</text>
-<text x="176" y="2416" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Agent calls review_presentation</text>
-<text x="176" y="2479" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Host confirms PPTX package and bounds</text>
-<text x="176" y="2542" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Tool calls return to the agent</text>
-<rect x="3600" y="2320" width="2650" height="440" rx="20" fill="#10212b" stroke="#72b5ff" stroke-width="3"/>
-<rect x="3600" y="2320" width="9" height="440" rx="4" fill="#72b5ff"/>
-<text x="3626" y="2352" fill="#72b5ff" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">REPORT</text>
-<text x="3626" y="2386" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Structural comparison</text>
-<text x="3626" y="2416" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Pass/fail, slide count, notes</text>
-<text x="3626" y="2479" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Native charts/tables, bounds</text>
-<text x="3626" y="2542" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Human quality scores stay blank</text>
-<rect x="7150" y="2320" width="2500" height="440" rx="20" fill="#10212b" stroke="#5dd5e8" stroke-width="3"/>
-<rect x="7150" y="2320" width="9" height="440" rx="4" fill="#5dd5e8"/>
-<text x="7176" y="2352" fill="#5dd5e8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">PATH B</text>
-<text x="7176" y="2386" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Deep Agent checks</text>
-<text x="7176" y="2416" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Host inspects after DeckSpec render</text>
-<text x="7176" y="2479" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Validation feedback can re-invoke agent</text>
-<text x="7176" y="2542" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Up to three render attempts</text>
-<path d="M4140 1230 V2145 H1500 V2305" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
-<path d="M9050 1230 V2145 H8400 V2305" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
-<path d="M2870 2540 L3570 2540" fill="none" stroke="#f1c46d" stroke-width="3" marker-end="url(#arrow-teal)"/>
-<path d="M7130 2540 L6270 2540" fill="none" stroke="#f1c46d" stroke-width="3" marker-end="url(#arrow-teal)"/>
-<rect x="90" y="3040" width="9620" height="820" rx="22" fill="#0b1a22" stroke="#29404b" stroke-width="2"/>
-<text x="125" y="3100" fill="#8de3a8" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">RUN OUTPUTS · SAVED UNDER output/</text>
-<rect x="150" y="3160" width="2250" height="450" rx="15" fill="#132834" stroke="#c0a0ff" stroke-width="2"/>
-<text x="172" y="3210" fill="#c0a0ff" font-size="18" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">standalone.pptx</text>
-<text x="172" y="3260" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Deck from fixed-tool path</text>
-<rect x="2535" y="3160" width="2250" height="450" rx="15" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
-<text x="2557" y="3210" fill="#5dd5e8" font-size="18" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deep_agent.pptx</text>
-<text x="2557" y="3260" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Deck from harness path</text>
-<rect x="4920" y="3160" width="2250" height="450" rx="15" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
-<text x="4942" y="3210" fill="#72b5ff" font-size="18" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">comparison_&lt;id&gt;.md</text>
-<text x="4942" y="3260" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Structural results + honest scorecard</text>
-<rect x="7305" y="3160" width="2250" height="450" rx="15" fill="#132834" stroke="#f1c46d" stroke-width="2"/>
-<text x="7327" y="3210" fill="#f1c46d" font-size="18" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">skills_comparison_&lt;id&gt;.md</text>
-<text x="7327" y="3260" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Skills supplied/read + actual tool calls</text>
-<text x="90" y="3970" fill="#a4b8c2" font-size="15" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">Deep Agent skill report distinguishes `powerpoint-generation` (shared) from the additional specialist SKILL.md files it actually read. Harness tool names are counted from the agent&#x27;s recorded tool calls.</text>
+<path d="M95 230 H190" stroke="#b9cbd3" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="205" y="236" fill="#a4b8c2" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">solid: executed hand-off</text>
+<path d="M470 230 H565" stroke="#c0a0ff" stroke-width="3" stroke-dasharray="10 10" marker-end="url(#arrow-teal)"/>
+<text x="580" y="236" fill="#a4b8c2" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">dashed: skill/config association</text>
+<path d="M980 230 H1075" stroke="#f1c46d" stroke-width="3" stroke-dasharray="2 8" marker-end="url(#arrow-teal)"/>
+<text x="1090" y="236" fill="#a4b8c2" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">dotted: conditional retry</text>
+<text x="90" y="292" fill="#53d6bd" font-size="15" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">COMMON INPUT</text>
+<g class="hover-node" tabindex="0" data-search="prompt interface + api index.html → do_post → compare_from_prompt google key stays server-side input">
+<title>Prompt interface + API — index.html → do_POST → compare_from_prompt; Google key stays server-side</title>
+<rect x="90" y="315" width="2600" height="240" rx="20" fill="#10212b" stroke="#53d6bd" stroke-width="3"/>
+<rect x="90" y="315" width="9" height="240" rx="4" fill="#53d6bd"/>
+<text x="116" y="347" fill="#53d6bd" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">INPUT</text>
+<text x="116" y="381" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Prompt interface + API</text>
+<text x="116" y="411" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">index.html → do_POST → compare_from_prompt</text>
+<text x="116" y="474" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Google key stays server-side</text>
+</g>
+<g class="hover-node" tabindex="0" data-search="one google model instance same brief and model for both paths provider: google ai studio shared">
+<title>One Google model instance — Same brief and model for both paths; Provider: Google AI Studio</title>
+<rect x="3520" y="315" width="2600" height="240" rx="20" fill="#10212b" stroke="#72b5ff" stroke-width="3"/>
+<rect x="3520" y="315" width="9" height="240" rx="4" fill="#72b5ff"/>
+<text x="3546" y="347" fill="#72b5ff" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">SHARED</text>
+<text x="3546" y="381" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">One Google model instance</text>
+<text x="3546" y="411" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Same brief and model for both paths</text>
+<text x="3546" y="474" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Provider: Google AI Studio</text>
+</g>
+<g class="hover-node" tabindex="0" data-search="compare_prompt runs both independently writes separate artifacts and reports orchestrator">
+<title>compare_prompt — Runs both independently; Writes separate artifacts and reports</title>
+<rect x="6950" y="315" width="2760" height="240" rx="20" fill="#10212b" stroke="#5dd5e8" stroke-width="3"/>
+<rect x="6950" y="315" width="9" height="240" rx="4" fill="#5dd5e8"/>
+<text x="6976" y="347" fill="#5dd5e8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">ORCHESTRATOR</text>
+<text x="6976" y="381" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">compare_prompt</text>
+<text x="6976" y="411" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Runs both independently</text>
+<text x="6976" y="474" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Writes separate artifacts and reports</text>
+</g>
+<path d="M2705 435 L3500 435" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M6135 435 L6930 435" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="90" y="650" width="9620" height="1020" rx="24" fill="#0b1b25" stroke="#493c62" stroke-width="2"/>
+<text x="125" y="700" fill="#c0a0ff" font-size="20" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">PATH A  ·  STANDALONE / FIXED TOOLSET</text>
+<g class="hover-node" tabindex="0" data-search="supplied skill set powerpoint-generation contract + research + review same main skill">
+<title>Supplied skill set — powerpoint-generation; Contract + research + review</title>
+<rect x="150" y="785" width="2220" height="430" rx="20" fill="#10212b" stroke="#f1c46d" stroke-width="3"/>
+<rect x="150" y="785" width="9" height="430" rx="4" fill="#f1c46d"/>
+<text x="176" y="817" fill="#f1c46d" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">SAME MAIN SKILL</text>
+<text x="176" y="851" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Supplied skill set</text>
+<text x="176" y="881" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">powerpoint-generation</text>
+<text x="176" y="944" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Contract + research + review</text>
+</g>
+<g class="hover-node" tabindex="0" data-search="create_agent regular langchain agent app passes two fixed tools agent">
+<title>create_agent — Regular LangChain agent; App passes two fixed tools</title>
+<rect x="2540" y="785" width="2220" height="430" rx="20" fill="#10212b" stroke="#c0a0ff" stroke-width="3"/>
+<rect x="2540" y="785" width="9" height="430" rx="4" fill="#c0a0ff"/>
+<text x="2566" y="817" fill="#c0a0ff" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">AGENT</text>
+<text x="2566" y="851" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">create_agent</text>
+<text x="2566" y="881" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Regular LangChain agent</text>
+<text x="2566" y="944" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">App passes two fixed tools</text>
+</g>
+<g class="hover-node" tabindex="0" data-search="agent calls tools render_presentation → review_presentation errors can return for repair tool calls">
+<title>Agent calls tools — render_presentation → review_presentation; Errors can return for repair</title>
+<rect x="4930" y="785" width="2220" height="430" rx="20" fill="#10212b" stroke="#72b5ff" stroke-width="3"/>
+<rect x="4930" y="785" width="9" height="430" rx="4" fill="#72b5ff"/>
+<text x="4956" y="817" fill="#72b5ff" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">TOOL CALLS</text>
+<text x="4956" y="851" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Agent calls tools</text>
+<text x="4956" y="881" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">render_presentation → review_presentation</text>
+<text x="4956" y="944" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Errors can return for repair</text>
+</g>
+<path d="M4772 1000 L4916 1000" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
+<g class="hover-node" tabindex="0" data-search="standalone output editable pptx saved under output/ host inspector records structure saved file">
+<title>Standalone output — Editable PPTX saved under output/; Host inspector records structure</title>
+<rect x="7320" y="785" width="2220" height="430" rx="20" fill="#10212b" stroke="#8de3a8" stroke-width="3"/>
+<rect x="7320" y="785" width="9" height="430" rx="4" fill="#8de3a8"/>
+<text x="7346" y="817" fill="#8de3a8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">SAVED FILE</text>
+<text x="7346" y="851" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Standalone output</text>
+<text x="7346" y="881" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Editable PPTX saved under output/</text>
+<text x="7346" y="944" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Host inspector records structure</text>
+</g>
+<path d="M7162 1000 L7306 1000" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M2382 1000 L2526 1000" fill="none" stroke="#c0a0ff" stroke-width="3" stroke-dasharray="10 10" marker-end="url(#arrow-teal)"/>
+<path d="M8330 555 V610 H3650 V770" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M8330 555 V1710 H3650 V1885" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M6040 1225 V1500 H3650 V1225" fill="none" stroke="#f1c46d" stroke-width="3" stroke-dasharray="2 8" marker-end="url(#arrow-teal)"/>
+<text x="4080" y="1483" fill="#f1c46d" font-size="14" font-weight="650" font-family="Inter, Segoe UI, Arial, sans-serif">tool error → repair → retry</text>
+<rect x="90" y="1760" width="9620" height="1090" rx="24" fill="#0b1b25" stroke="#36566b" stroke-width="2"/>
+<text x="125" y="1810" fill="#5dd5e8" font-size="20" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">PATH B  ·  LANGCHAIN DEEP AGENT / HARNESS-NATIVE TOOLS</text>
+<g class="hover-node" tabindex="0" data-search="shared skill folder same powerpoint skill skillsmiddleware discovers skill.md files skill middleware">
+<title>Shared skill folder — Same PowerPoint skill; SkillsMiddleware discovers SKILL.md files</title>
+<rect x="150" y="1900" width="2220" height="430" rx="20" fill="#10212b" stroke="#f1c46d" stroke-width="3"/>
+<rect x="150" y="1900" width="9" height="430" rx="4" fill="#f1c46d"/>
+<text x="176" y="1932" fill="#f1c46d" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">SKILL MIDDLEWARE</text>
+<text x="176" y="1966" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Shared skill folder</text>
+<text x="176" y="1996" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Same PowerPoint skill</text>
+<text x="176" y="2059" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">SkillsMiddleware discovers SKILL.md files</text>
+</g>
+<g class="hover-node" tabindex="0" data-search="create_deep_agent no custom tools= argument harness default middleware only harness">
+<title>create_deep_agent — No custom tools= argument; Harness default middleware only</title>
+<rect x="2540" y="1900" width="2220" height="430" rx="20" fill="#10212b" stroke="#c0a0ff" stroke-width="3"/>
+<rect x="2540" y="1900" width="9" height="430" rx="4" fill="#c0a0ff"/>
+<text x="2566" y="1932" fill="#c0a0ff" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">HARNESS</text>
+<text x="2566" y="1966" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">create_deep_agent</text>
+<text x="2566" y="1996" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">No custom tools= argument</text>
+<text x="2566" y="2059" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Harness default middleware only</text>
+</g>
+<g class="hover-node" tabindex="0" data-search="model chooses + writes reads 1–3 specialist skills filesystem + task delegation writes deckspec; no shell agent calls">
+<title>Model chooses + writes — Reads 1–3 specialist skills; Filesystem + task delegation; Writes DeckSpec; no shell</title>
+<rect x="4930" y="1900" width="2220" height="430" rx="20" fill="#10212b" stroke="#72b5ff" stroke-width="3"/>
+<rect x="4930" y="1900" width="9" height="430" rx="4" fill="#72b5ff"/>
+<text x="4956" y="1932" fill="#72b5ff" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">AGENT CALLS</text>
+<text x="4956" y="1966" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Model chooses + writes</text>
+<text x="4956" y="1996" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Reads 1–3 specialist skills</text>
+<text x="4956" y="2059" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Filesystem + task delegation</text>
+<text x="4956" y="2122" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Writes DeckSpec; no shell</text>
+</g>
+<path d="M4772 2115 L4916 2115" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
+<g class="hover-node" tabindex="0" data-search="host render + review renderer + inspect_pptx validation feedback can retry ×3 application">
+<title>Host render + review — Renderer + inspect_pptx; Validation feedback can retry ×3</title>
+<rect x="7320" y="1900" width="2220" height="430" rx="20" fill="#10212b" stroke="#8de3a8" stroke-width="3"/>
+<rect x="7320" y="1900" width="9" height="430" rx="4" fill="#8de3a8"/>
+<text x="7346" y="1932" fill="#8de3a8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">APPLICATION</text>
+<text x="7346" y="1966" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Host render + review</text>
+<text x="7346" y="1996" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Renderer + inspect_pptx</text>
+<text x="7346" y="2059" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Validation feedback can retry ×3</text>
+</g>
+<path d="M7162 2115 L7306 2115" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M2382 2115 L2526 2115" fill="none" stroke="#c0a0ff" stroke-width="3" stroke-dasharray="10 10" marker-end="url(#arrow-teal)"/>
+<path d="M8430 2335 V2710 H6040 V2335" fill="none" stroke="#f1c46d" stroke-width="4" stroke-dasharray="2 8" marker-end="url(#arrow-teal)"/>
+<text x="6460" y="2693" fill="#f1c46d" font-size="15" font-weight="700" font-family="Inter, Segoe UI, Arial, sans-serif">invalid DeckSpec / PPTX → repair → render again (max 3 attempts)</text>
+<rect x="90" y="2940" width="9620" height="900" rx="22" fill="#101e26" stroke="#314550" stroke-width="2"/>
+<text x="125" y="2990" fill="#f1c46d" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">COMPARE + SAVE</text>
+<rect x="150" y="3060" width="3000" height="500" rx="15" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<text x="172" y="3115" fill="#8de3a8" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Two PPTX files</text>
+<text x="172" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">One independently generated deck per path</text>
+<rect x="3330" y="3060" width="3000" height="500" rx="15" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
+<text x="3352" y="3115" fill="#72b5ff" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">comparison_&lt;id&gt;.md</text>
+<text x="3352" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Structure metrics + human scorecard left blank</text>
+<rect x="6510" y="3060" width="3000" height="500" rx="15" fill="#132834" stroke="#f1c46d" stroke-width="2"/>
+<text x="6532" y="3115" fill="#f1c46d" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">skills_comparison_&lt;id&gt;.md</text>
+<text x="6532" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Skills supplied/read + actual tools called</text>
+<path d="M4900 2845 L4900 2920" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="90" y="3910" fill="#a4b8c2" font-size="15" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">Automated review checks the PPTX package and structure. A person still needs to inspect both rendered decks side by side to score narrative and visual quality.</text>
 </svg>
