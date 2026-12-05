@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 from typing import Any
@@ -32,13 +33,15 @@ def compare_from_prompt(
         raise ValueError("The prompt is too long. Keep it under 30,000 characters.")
     if not MODEL_RE.fullmatch(model_name):
         raise ValueError("Model name may contain letters, numbers, dots, underscores, slashes, and hyphens.")
-
     secret = resolve_api_key(provider, api_key)
     model = create_chat_model(provider, model_name, secret)
     try:
         result = compare_prompt(prompt=prompt, model=model, project_root=project_root)
     except Exception as exc:
         safe_message = str(exc).replace(secret, "[redacted API key]")
+        langsmith_key = os.getenv("LANGSMITH_API_KEY", "").strip()
+        if langsmith_key:
+            safe_message = safe_message.replace(langsmith_key, "[redacted LangSmith key]")
         raise RuntimeError(safe_message) from None
     return {
         **result,

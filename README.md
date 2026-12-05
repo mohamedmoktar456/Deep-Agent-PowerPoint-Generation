@@ -4,9 +4,10 @@ A reproducible comparison of a skill-driven coding agent and a LangChain Deep Ag
 
 ## What is included
 
-- A shared set of project skills in `.claude/skills/`. Claude Code discovers these as project skills; the Deep Agent loads that same directory through LangChain's `skills` setting.
+- A shared skill tree in `.claude/skills/`. Claude Code can use it directly; the Deep Agent stages its shared base and specialist catalog from the same source tree.
 - `powerpoint-generation`, the main skill, with a structured content contract, a reusable JavaScript renderer, and a checklist for a final visual review.
 - `source-research` and `visual-review` companion skills for traceable claims and slide-by-slide quality checks.
+- Three additional Deep Agent specialists: `decision-deck-architect`, `evidence-auditor`, and `visual-storyteller`. The Deep Agent must choose one to three for every brief, load their full instructions before drafting, and report the choice and its reason. The user does not select them.
 - A self-hosted LangChain Deep Agent that can invoke the renderer and inspect the resulting PPTX.
 - A local browser interface that runs the user's brief through both the standalone skill path and the LangChain Deep Agent, then saves two decks and a comparison report to `output/`.
 - A six-slide benchmark brief and two real `.pptx` files built from the same content and renderer, one for each execution path.
@@ -14,7 +15,7 @@ A reproducible comparison of a skill-driven coding agent and a LangChain Deep Ag
 
 ## Comparison design
 
-The offline benchmark holds the brief, content payload, skill files, and renderer constant to test integration and structural parity. The prompt UI also supports a live user-driven comparison: it independently generates each deck from the same prompt and model, using the shared skill and renderer, then writes a side-by-side structural report. This live mode compares each user's own brief instead of only the sample fixture.
+The offline benchmark holds the brief, content payload, shared skills, and renderer constant to test integration and structural parity, while the Deep Agent autonomously chooses an additional specialist. The prompt UI also supports a live user-driven comparison: it independently generates each deck from the same prompt and model, using the shared baseline and renderer, then writes a side-by-side structural report including the Deep Agent's skill choices and rationale. This live mode compares each user's own brief instead of only the sample fixture.
 
 The skill files and scripts were drafted and refined in this Codex agentic coding session. Claude Code is installed on the machine but was logged out during this build; the project uses its standard `.claude/skills/` location so Claude Code can use the same maintained skill tree after sign-in.
 
@@ -44,7 +45,7 @@ DEEP_AGENT_MODEL=google:gemini-3.5-flash-lite
 GOOGLE_API_KEY=your-key
 ```
 
-Keep `.env` private; it is excluded from Git. The project uses only Google AI Studio.
+Keep `.env` private; it is excluded from Git. Optional LangSmith tracing is configured with `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, and `LANGSMITH_PROJECT=deep-agent-powerpoint`. When tracing is enabled, prompts, model inputs and outputs, and agent tool activity are sent to that LangSmith project. Turn tracing off with `LANGSMITH_TRACING=false` when you do not want those run details uploaded.
 
 ## Prompt interface
 
@@ -54,7 +55,7 @@ Start the local UI:
 uv run python -m deck_agent.cli ui
 ```
 
-Open `http://127.0.0.1:8765` and enter a presentation brief. Click **Use example** to fill in a sample brief, then edit it as needed. Click **Generate both & compare** to create a standalone-skill deck, a Deep Agent deck, and a Markdown report in `output/`. The report compares file structure and clearly states that it does not replace a visual or human writing-quality review. The server binds to localhost only and reads the key from `.env`.
+Open `http://127.0.0.1:8765` and enter a presentation brief. Click **Use example** to fill in a sample brief, then edit it as needed. The Standalone path stays on the fixed shared-skill baseline. Before drafting, the Deep Agent autonomously selects the most relevant additional specialist skills from the brief, using its decision, evidence, and visual-storytelling skill catalog. It does not ask the user to choose. Click **Generate both & compare** to create both decks, a technical comparison report, and a separate `skills_comparison_<run-id>.md` file in `output/`. The skills file lists the skills assigned to Standalone and Deep Agent and records the agent's skill-selection reason. The report does not replace opening and visually reviewing both decks with the same quality rubric. The server binds to localhost only and reads the key from `.env`.
 
 If you need to replace the key, create one in [Google AI Studio](https://aistudio.google.com/apikey) and update the `GOOGLE_API_KEY` value in `.env`. No key is needed to run the offline benchmark and test suite.
 
@@ -93,6 +94,9 @@ The tests check real generated PowerPoint packages. They do not replace opening 
   powerpoint-generation/SKILL.md
   source-research/SKILL.md
   visual-review/SKILL.md
+  decision-deck-architect/SKILL.md
+  evidence-auditor/SKILL.md
+  visual-storyteller/SKILL.md
 ```
 
-The Deep Agent points `skills` at `.claude/skills`, so there is one maintained copy of each skill. See `reports/benchmark.md` for the observed comparison and `reports/quality-rubric.md` for the review criteria.
+The `.claude/skills/` files are the single maintained copies. At startup the Deep Agent stages them under `.build/` for LangChain's directory-based skill loader. See `reports/benchmark.md` for the observed comparison and `reports/quality-rubric.md` for the review criteria.

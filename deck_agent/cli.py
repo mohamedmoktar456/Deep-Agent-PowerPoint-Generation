@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 
 from .agent import create_presentation_agent
 from .benchmark import run_benchmark
-from .models import DeckSpec
+from .models import parse_deck_spec_json
 from .providers import create_chat_model, resolve_api_key
 from .renderer import PROJECT_ROOT, render_spec
 from .validation import inspect_pptx
@@ -22,7 +22,7 @@ def _read_spec(path: str, root: Path) -> tuple[Path, dict[str, Any]]:
     spec_path = Path(path)
     if not spec_path.is_absolute():
         spec_path = root / spec_path
-    parsed = DeckSpec.model_validate_json(spec_path.read_text(encoding="utf-8"))
+    parsed = parse_deck_spec_json(spec_path.read_text(encoding="utf-8"))
     return spec_path, parsed.model_dump(mode="json")
 
 
@@ -35,7 +35,15 @@ def _write_benchmark_report(result: dict[str, Any], root: Path) -> Path:
         "",
         "## Setup",
         "",
-        "Both paths used the same brief, validated JSON content, `.claude/skills` directory, and PptxGenJS renderer.",
+        "Both paths used the same brief, validated JSON content, shared skill baseline, and PptxGenJS renderer.",
+        "",
+        "## Deep Agent skill selection",
+        "",
+        *[
+            f"- `{skill['id']}` — {skill['label']}: {skill['description']}"
+            for skill in result["deep_agent_skill_selection"]["skills"]
+        ],
+        f"- Agent rationale: {result['deep_agent_skill_selection']['rationale']}",
         "The standalone path invoked the renderer directly. The Deep Agent path loaded the shared skills and called the renderer and review tools in a real LangGraph agent loop with a deterministic offline model.",
         "",
         "## Artifact checks",
@@ -53,15 +61,15 @@ def _write_benchmark_report(result: dict[str, Any], root: Path) -> Path:
         "",
         f"- Same slide count: {'yes' if parity['same_slide_count'] else 'no'}.",
         f"- Same chart and table structure: {'yes' if parity['same_native_chart_count'] and parity['same_native_table_slide_count'] else 'no'}.",
-        "- Same skill source: yes. The Deep Agent points at the Claude Code project skill directory; the skill content is maintained once.",
-        "- Visual quality: reviewed slide by slide after rendering. Both artifacts use the same content and renderer, so this measures output parity, not relative model writing quality.",
+        "- Shared skill baseline: yes. The Deep Agent selects one or more additional specialists from the same maintained project skill tree.",
+        "- Visual quality: both decks share a content spec and renderer, so this measures integration parity, not relative model writing quality.",
         "",
         "## What differs",
         "",
         "| Area | Standalone skill workflow | Deep Agent workflow |",
         "| --- | --- | --- |",
         "| Setup | Agentic coding tool discovers project-local skills and runs the documented renderer command. | `create_deep_agent` adds LangGraph execution, filesystem context, planning, tool calling, and on-demand skill loading. |",
-        "| Skill implementation | `.claude/skills` contains the domain workflow, content contract, and shared renderer. | Reuses that exact `.claude/skills` source through the `skills` argument. |",
+        "| Skill implementation | `.claude/skills` contains the domain workflow, content contract, and shared renderer. | Reuses the shared skills and autonomously selects additional specialist skills from that tree. |",
         "| Output quality | Same editable slide theme and native evidence objects. | Same editable slide theme and native evidence objects. |",
         "| Live model quality | Not measured in this offline benchmark. | Not measured in this offline benchmark. |",
         "",

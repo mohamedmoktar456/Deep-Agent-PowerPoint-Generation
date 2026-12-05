@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import math
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -102,3 +103,32 @@ class DeckSpec(StrictModel):
     source_note: str = Field(default="", max_length=220)
     speaker_notes: str = Field(default="", max_length=1600)
     slides: list[ContentSlide] = Field(min_length=1, max_length=12)
+
+
+def _sanitize_json_text(value: Any) -> Any:
+    if isinstance(value, str):
+        return "".join(
+            character
+            if character in "\t\n\r"
+            or (
+                ord(character) >= 0x20
+                and not 0xD800 <= ord(character) <= 0xDFFF
+                and ord(character) not in {0xFFFE, 0xFFFF}
+            )
+            else " "
+            for character in value
+        )
+    if isinstance(value, list):
+        return [_sanitize_json_text(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _sanitize_json_text(item) for key, item in value.items()}
+    return value
+
+
+def parse_deck_spec_json(raw_json: str) -> DeckSpec:
+    """Parse model JSON while tolerating and safely removing literal text controls."""
+    try:
+        payload = json.loads(raw_json, strict=False)
+    except (json.JSONDecodeError, TypeError) as exc:
+        raise ValueError(f"Invalid JSON deck specification: {exc}") from exc
+    return DeckSpec.model_validate(_sanitize_json_text(payload))

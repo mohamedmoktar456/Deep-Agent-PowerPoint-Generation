@@ -3,7 +3,7 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from deck_agent.models import DeckSpec
+from deck_agent.models import DeckSpec, parse_deck_spec_json
 from deck_agent.renderer import PROJECT_ROOT
 
 
@@ -17,6 +17,19 @@ def test_benchmark_deck_matches_content_contract():
     assert len(spec.slides) == 5
     assert spec.slides[1].layout == "chart"
     assert spec.slides[2].layout == "table"
+
+
+def test_model_json_with_raw_line_break_and_control_character_is_sanitized():
+    spec = benchmark_spec()
+    spec["slides"][0]["speaker_notes"] = "First line\nSecond line"
+    spec["source_note"] = "Evidence\x00 boundary"
+    raw_json = json.dumps(spec, ensure_ascii=False)
+    raw_json = raw_json.replace("First line\\nSecond line", "First line\nSecond line")
+
+    parsed = parse_deck_spec_json(raw_json)
+
+    assert parsed.slides[0].speaker_notes == "First line\nSecond line"
+    assert parsed.source_note == "Evidence  boundary"
 
 
 def test_chart_requires_matching_categories_and_values():

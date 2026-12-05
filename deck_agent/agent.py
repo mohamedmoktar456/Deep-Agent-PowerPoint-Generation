@@ -1,4 +1,4 @@
-"""LangChain Deep Agent assembly with shared project skills."""
+"""Standalone fixed-tool agent and harness-native LangChain Deep Agent."""
 
 from __future__ import annotations
 
@@ -7,74 +7,141 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
+from langchain.agents import create_agent
+from langchain.agents.middleware import TodoListMiddleware
 from langchain_core.tools import tool
 
-from .models import DeckSpec
+from .models import parse_deck_spec_json
 from .renderer import PROJECT_ROOT, render_spec
+from .skill_profiles import DEEP_AGENT_SPECIALISTS, build_deep_agent_skill_sources
 from .validation import inspect_pptx
 
 load_dotenv()
 
-SYSTEM_PROMPT = """You create clear, evidence-led, editable PowerPoint presentations.
-Load and follow the powerpoint-generation skill for deck tasks. Use source-research when claims
-need verification and visual-review before you describe a deck as complete. The project skills
-are shared with Claude Code. Treat user-supplied data as the evidence boundary: do not invent
-facts, citations, units, or estimates. Never invent a presentation date; leave it blank unless
-the user supplies one. Do not invent source names or claim that a proposed milestone came from a
-source. Label generated operational suggestions as proposed. Use only user-supplied numbers and
-timing unless the user asks for research. When there are no external sources, cite the user brief
-as the source and state that no external data was used. Label assumptions. Create a concise narrative, use the
-supported JSON contract, call render_presentation, then call review_presentation on the resulting
-file. Save generated files under output/. If a structural review fails, repair the specification
-and render again. Structural checks do not count as visual inspection."""
+STANDALONE_SYSTEM_PROMPT = """You are the Standalone PowerPoint skill agent.
+Follow the supplied project skills and content contract. Use only facts and numbers in the
+brief or verified user-supplied material. Leave dates blank unless supplied, label assumptions,
+and never invent sources. Build a complete DeckSpec JSON object and call render_presentation
+with it. Then call review_presentation. If either tool reports an error, repair the specification
+and try again. Finish with the saved PPTX path and a concise description of the skills supplied.
+"""
+
+DEEP_AGENT_SYSTEM_PROMPT = """Create clear, evidence-led, editable PowerPoint presentations.
+Use the built-in Deep Agent harness capabilities; this agent is intentionally created without
+custom PowerPoint tools. Read the `powerpoint-generation` skill before drafting. Use
+`source-research` when the brief requires external verification and `visual-review` when reviewing
+the result. Only use user-supplied facts and numbers; label assumptions, leave dates blank unless
+provided, and do not invent sources. The host application will render and structurally inspect the
+DeckSpec after you write it to the requested specification path, then send any validation errors
+back for repair. Use `write_todos` for this multi-step task. You may use the built-in `task` tool
+when delegation would materially help. Never read `.env`, credentials, or other secret files.
+
+Before drafting, choose one to three additional specialist skills from the available catalog.
+Use the built-in `read_file` tool to read each chosen specialist's full `SKILL.md`; do not ask the
+user to select them. Match skills to this brief: `evidence-auditor` for claims, numbers,
+assumptions, or strict accuracy; `decision-deck-architect` for a decision or approval request;
+`visual-storyteller` for visual storytelling or varied layouts. Choose only skills that materially
+help. The final response must list each specialist skill read and why it fit, plus the harness
+tools actually used.
+"""
 
 
 def make_render_tool(project_root: Path, output_path: Path):
+    """Create the fixed renderer tool used only by the Standalone agent."""
+
     @tool
     def render_presentation(deck_spec_json: str) -> str:
-        """Build an editable PowerPoint from a JSON deck specification.
-
-        Follow .claude/skills/powerpoint-generation/references/content_contract.md.
-        The generated file is written to the requested output path under output/.
-        """
+        """Render a complete DeckSpec JSON object to an editable PowerPoint file."""
         try:
-            spec = DeckSpec.model_validate_json(deck_spec_json).model_dump(mode="json")
+            spec = parse_deck_spec_json(deck_spec_json).model_dump(mode="json")
             result = render_spec(spec, output_path, project_root=project_root)
             return json.dumps({"ok": True, **result})
-        except Exception as exc:  # Tool errors are returned to the agent for repair.
+        except Exception as exc:  # Errors go back to the model so it can repair the spec.
             return json.dumps({"ok": False, "error": str(exc)})
 
     return render_presentation
 
 
 def make_review_tool(project_root: Path, output_path: Path):
+    """Create the fixed structural review tool used only by the Standalone agent."""
+
     @tool
     def review_presentation() -> str:
-        """Check the generated PowerPoint's OOXML, slide count, chart/table parts, notes, and bounds."""
+        """Check the rendered PPTX package, slides, notes, tables, charts, and bounds."""
         target = output_path if output_path.is_absolute() else project_root / output_path
-        report = inspect_pptx(target)
-        return json.dumps(report, ensure_ascii=False)
+        return json.dumps(inspect_pptx(target), ensure_ascii=False)
 
     return review_presentation
+
+
+def create_standalone_agent(
+    *,
+    model: Any,
+    project_root: Path = PROJECT_ROOT,
+    output_path: Path = Path("output/standalone.pptx"),
+    skill_prompt: str,
+):
+    """Create a regular LangChain agent with the manually supplied fixed toolset."""
+    return create_agent(
+        model=model,
+        tools=[
+            make_render_tool(project_root, output_path),
+            make_review_tool(project_root, output_path),
+        ],
+        system_prompt=skill_prompt,
+        name="standalone-powerpoint-agent",
+    )
 
 
 def create_presentation_agent(
     *,
     model: Any,
     project_root: Path = PROJECT_ROOT,
-    output_path: Path = Path("output/deep_agent.pptx"),
+    spec_path: str | Path,
 ):
-    """Create a self-hosted Deep Agent with the exact skill tree used by Claude Code."""
-    from deepagents import create_deep_agent
+    """Create a Deep Agent with harness-provided filesystem, planning, and delegation tools."""
+    from deepagents import FilesystemPermission, create_deep_agent
     from deepagents.backends.filesystem import FilesystemBackend
 
     root = project_root.resolve()
-    backend = FilesystemBackend(root_dir=str(root))
+    spec_file = Path(spec_path)
+    if not spec_file.is_absolute():
+        spec_file = root / spec_file
+    spec_file = spec_file.resolve()
+    if not spec_file.is_relative_to(root):
+        raise ValueError("The Deep Agent specification file must stay inside the project.")
+    virtual_spec_path = "/" + spec_file.relative_to(root).as_posix()
+
+    skill_source = build_deep_agent_skill_sources(root)[0]
+    backend = FilesystemBackend(root_dir=str(root), virtual_mode=True)
+    permissions = [
+        FilesystemPermission(
+            operations=["read", "write"],
+            paths=["/.env", "/.env.*"],
+            mode="deny",
+        ),
+        FilesystemPermission(
+            operations=["write"],
+            paths=[virtual_spec_path],
+            mode="allow",
+        ),
+        FilesystemPermission(
+            operations=["write"],
+            paths=["/**"],
+            mode="deny",
+        ),
+    ]
+    task_prompt = (
+        DEEP_AGENT_SYSTEM_PROMPT
+        + f"\n\nWrite the complete UTF-8 DeckSpec JSON to `{virtual_spec_path}`. "
+        + "The application will render and inspect the saved specification."
+    )
     return create_deep_agent(
         model=model,
-        tools=[make_render_tool(root, output_path), make_review_tool(root, output_path)],
-        system_prompt=SYSTEM_PROMPT,
-        skills=[".claude/skills"],
+        system_prompt=task_prompt,
+        skills=[skill_source],
         backend=backend,
-        name="powerpoint-studio",
+        middleware=[TodoListMiddleware()],
+        permissions=permissions,
+        name="powerpoint-studio-deep-agent",
     )

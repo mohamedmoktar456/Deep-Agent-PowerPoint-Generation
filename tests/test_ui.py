@@ -20,7 +20,12 @@ def test_local_ui_loads_google_configuration():
             html = response.read().decode("utf-8")
         with urlopen(f"{base}/api/status") as response:
             status = json.loads(response.read())
+        with pytest.raises(HTTPError) as workflow_response:
+            urlopen(f"{base}/workflow.svg")
+        assert workflow_response.value.code == 404
         assert "Describe your presentation" in html
+        assert "Complete project workflow" not in html
+        assert "/workflow.svg" not in html
         assert "Generate both &amp; compare" in html
         assert "Use example" in html
         assert "example-prompt" in html
@@ -29,8 +34,13 @@ def test_local_ui_loads_google_configuration():
         assert "download_url" not in html
         assert "Your API key stays in the local .env file" not in html
         assert status["provider"] == "google"
-        assert status["api_version"] == 2
+        assert status["api_version"] == 5
         assert status["model"] == "gemini-3.5-flash-lite"
+        assert "deep_agent_skills" not in status
+        assert 'id="deep-agent-skill"' not in html
+        assert "The Deep Agent will choose the most useful extra specialist skills" in html
+        assert "Skills used by each approach" in html
+        assert "skills_comparison_path" in html
         assert isinstance(status["configured"], bool)
         assert "openai" not in status
         assert "anthropic" not in status
@@ -60,7 +70,12 @@ def test_ui_comparison_endpoint_saves_both_decks_and_report(monkeypatch):
                 "path": "output/deep_agent.pptx",
                 "review": {"valid": True, "slide_count": 6},
             },
+            "deep_agent_skill_selection": {
+                "skills": [{"id": "visual-storyteller", "label": "Visual Storyteller"}],
+                "rationale": "The brief needs a visual-first slide sequence.",
+            },
             "comparison_path": "output/comparison.md",
+            "skills_comparison_path": "output/skills_comparison.md",
         }
 
     monkeypatch.setattr("deck_agent.ui.compare_from_prompt", fake_compare_from_prompt)
@@ -84,7 +99,10 @@ def test_ui_comparison_endpoint_saves_both_decks_and_report(monkeypatch):
         assert result["ok"] is True
         assert result["standalone"]["review"]["valid"] is True
         assert result["deep_agent"]["review"]["valid"] is True
+        assert result["deep_agent_skill_selection"]["skills"][0]["id"] == "visual-storyteller"
+        assert result["deep_agent_skill_selection"]["rationale"]
         assert result["comparison_path"] == "output/comparison.md"
+        assert result["skills_comparison_path"] == "output/skills_comparison.md"
         assert "download_url" not in result
         assert "api_key" not in json.dumps(result)
         assert target.read_bytes()[:2] == b"PK"

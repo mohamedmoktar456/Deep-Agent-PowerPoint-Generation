@@ -5,6 +5,10 @@ import vm from "node:vm";
 
 test("Use example fills and focuses the presentation prompt", async () => {
   const html = await readFile(new URL("../ui/index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /Complete project workflow|workflow\.svg|workflow-section/);
+  assert.doesNotMatch(html, /id="deep-agent-skill"|name="deep_agent_skill"/);
+  assert.match(html, /Deep Agent will choose the most useful extra specialist skills/);
+  assert.match(html, /skills_comparison_path/);
   const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
   assert.ok(script, "UI script exists");
 
