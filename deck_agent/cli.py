@@ -30,6 +30,8 @@ def _write_benchmark_report(result: dict[str, Any], root: Path) -> Path:
     parity = result["parity"]
     standalone = result["standalone"]["review"]
     deep = result["deep_agent"]["review"]
+    standalone_tools = result["standalone"].get("tool_calls", [])
+    harness_tools = result["deep_agent"].get("tool_calls", [])
     lines = [
         "# Benchmark report",
         "",
@@ -44,7 +46,13 @@ def _write_benchmark_report(result: dict[str, Any], root: Path) -> Path:
             for skill in result["deep_agent_skill_selection"]["skills"]
         ],
         f"- Agent rationale: {result['deep_agent_skill_selection']['rationale']}",
-        "The standalone path invoked the renderer directly. The Deep Agent path loaded the shared skills and called the renderer and review tools in a real LangGraph agent loop with a deterministic offline model.",
+        "The Standalone path was a regular LangChain agent with fixed renderer/review tools. The Deep Agent used the Deep Agents harness filesystem, skill middleware, and a deterministic offline model; the host rendered and inspected its DeckSpec after the agent wrote it.",
+        "",
+        "## Tools used",
+        "",
+        f"- Standalone fixed tools: {', '.join(f'`{name}`' for name in standalone_tools)}.",
+        f"- Deep Agent harness tools: {', '.join(f'`{name}`' for name in harness_tools)}.",
+        "- No custom PowerPoint tools were passed to the Deep Agent.",
         "",
         "## Artifact checks",
         "",
@@ -152,18 +160,36 @@ def main() -> None:
             "google", model_name, resolve_api_key("google", submitted_key=None)
         )
         output_path = Path(args.output)
+        spec_path = root / ".build" / "deep-agent-runs" / "cli" / "deck_spec.json"
+        spec_path.parent.mkdir(parents=True, exist_ok=True)
         agent = create_presentation_agent(
-            model=live_model, project_root=root, output_path=output_path
+            model=live_model, project_root=root, spec_path=spec_path
         )
-        result = agent.invoke({"messages": [{"role": "user", "content": args.prompt}]})
-        rendered = root / output_path
-        if not rendered.exists():
-            raise SystemExit(f"The agent finished without creating {output_path.as_posix()}.")
+        result = agent.invoke(
+            {
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": (
+                            "Create a PowerPoint from this brief. Use the harness filesystem "
+                            f"to save the DeckSpec at `/{spec_path.relative_to(root).as_posix()}`.\n\n"
+                            + args.prompt
+                        ),
+                    }
+                ]
+            }
+        )
+        if not spec_path.is_file():
+            raise SystemExit("The agent finished without writing its DeckSpec file.")
+        deck_spec = parse_deck_spec_json(spec_path.read_text(encoding="utf-8")).model_dump(mode="json")
+        rendered_result = render_spec(deck_spec, output_path, project_root=root)
+        rendered = root / rendered_result["path"]
         report = inspect_pptx(rendered)
         print(
             json.dumps(
                 {
-                    "path": output_path.as_posix(),
+                    "path": rendered_result["path"],
+                    "specification": spec_path.relative_to(root).as_posix(),
                     "review": report,
                     "messages": len(result["messages"]),
                 },

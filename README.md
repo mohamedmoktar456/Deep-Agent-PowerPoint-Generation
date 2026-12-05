@@ -1,6 +1,6 @@
 # Deep Agent PowerPoint Studio
 
-A reproducible comparison of a skill-driven coding agent and a LangChain Deep Agent that create editable PowerPoint decks from the same brief.
+A reproducible comparison of a fixed-tool Standalone LangChain agent and a LangChain Deep Agent harness that create editable PowerPoint decks from the same brief.
 
 ## What is included
 
@@ -8,18 +8,21 @@ A reproducible comparison of a skill-driven coding agent and a LangChain Deep Ag
 - `powerpoint-generation`, the main skill, with a structured content contract, a reusable JavaScript renderer, and a checklist for a final visual review.
 - `source-research` and `visual-review` companion skills for traceable claims and slide-by-slide quality checks.
 - Three additional Deep Agent specialists: `decision-deck-architect`, `evidence-auditor`, and `visual-storyteller`. The Deep Agent must choose one to three for every brief, load their full instructions before drafting, and report the choice and its reason. The user does not select them.
-- A self-hosted LangChain Deep Agent that can invoke the renderer and inspect the resulting PPTX.
-- A local browser interface that runs the user's brief through both the standalone skill path and the LangChain Deep Agent, then saves two decks and a comparison report to `output/`.
+- A Standalone LangChain agent with a fixed, manually supplied renderer and structural-review toolset.
+- A self-hosted Deep Agent that receives no custom PowerPoint tools. It uses the harness filesystem, progressive skill loading, task planning, and subagent tools; the host application renders and structurally inspects the DeckSpec it writes.
+- A local browser interface that runs the user's brief through both paths, then saves two decks plus comparison and skills/tools usage reports to `output/`.
 - A six-slide benchmark brief and two real `.pptx` files built from the same content and renderer, one for each execution path.
 - Offline integration tests for the Deep Agent graph, skills configuration, OOXML package, editable chart/table, and output review.
 
 ## Comparison design
 
-The offline benchmark holds the brief, content payload, shared skills, and renderer constant to test integration and structural parity, while the Deep Agent autonomously chooses an additional specialist. The prompt UI also supports a live user-driven comparison: it independently generates each deck from the same prompt and model, using the shared baseline and renderer, then writes a side-by-side structural report including the Deep Agent's skill choices and rationale. This live mode compares each user's own brief instead of only the sample fixture.
+The offline benchmark holds the brief, content payload, shared skills, and renderer constant to test integration and structural parity. In the live prompt UI, the Standalone path gets the shared PowerPoint skill and its fixed renderer/review tools. The Deep Agent reuses that skill, reads additional specialist skills that it selects for the brief, and uses tools supplied by the Deep Agents harness. The final usage report records the skill files each path received or read, the actual tool calls observed in each run, and the Deep Agent's skill-selection explanation.
+
+The Deep Agent's virtual filesystem is rooted in the project and has write permission only for its run-specific DeckSpec file; reads of `.env` are denied. The host application then runs the shared renderer and structural review. No shell-execution backend or additional sandbox API key is configured.
 
 The skill files and scripts were drafted and refined in this Codex agentic coding session. Claude Code is installed on the machine but was logged out during this build; the project uses its standard `.claude/skills/` location so Claude Code can use the same maintained skill tree after sign-in.
 
-The local end-to-end comparison uses a deterministic tool-calling model in the Deep Agent integration test, so it tests real agent assembly, skill loading, tool execution, and PPTX generation without pretending to measure model reasoning. The live interface and CLI now use the Google AI Studio key configured in `.env`.
+The local end-to-end comparison uses a deterministic tool-calling model in integration tests, so it exercises real agent assembly, skill loading, harness filesystem calls, the fixed Standalone tools, and PPTX rendering without pretending to measure model reasoning. The live interface and CLI use the Google AI Studio key configured in `.env`.
 
 The app uses `gemini-3.5-flash-lite` through Google AI Studio. The API key is read from the local `.env` file and never sent through the browser. Model availability and pricing can change; check [Google AI Studio](https://aistudio.google.com/) before use.
 

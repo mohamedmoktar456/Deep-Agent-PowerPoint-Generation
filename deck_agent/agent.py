@@ -13,7 +13,7 @@ from langchain_core.tools import tool
 
 from .models import parse_deck_spec_json
 from .renderer import PROJECT_ROOT, render_spec
-from .skill_profiles import DEEP_AGENT_SPECIALISTS, build_deep_agent_skill_sources
+from .skill_profiles import build_deep_agent_skill_sources
 from .validation import inspect_pptx
 
 load_dotenv()
@@ -110,6 +110,7 @@ def create_presentation_agent(
     spec_file = spec_file.resolve()
     if not spec_file.is_relative_to(root):
         raise ValueError("The Deep Agent specification file must stay inside the project.")
+    spec_file.parent.mkdir(parents=True, exist_ok=True)
     virtual_spec_path = "/" + spec_file.relative_to(root).as_posix()
 
     skill_source = build_deep_agent_skill_sources(root)[0]

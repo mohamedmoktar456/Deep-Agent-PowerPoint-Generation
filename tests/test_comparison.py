@@ -1,10 +1,18 @@
 import json
-from types import SimpleNamespace
 
-from deck_agent.comparison import _relaxed_deck_schema, _trace_inputs, compare_prompt
-from deck_agent.models import DeckSpec
+from langchain_core.messages import AIMessage
+
+from deck_agent.comparison import _message_tool_calls, _trace_inputs, compare_prompt
 from deck_agent.renderer import PROJECT_ROOT, render_spec
+from deck_agent.skill_profiles import build_deep_agent_skill_sources
 from deck_agent.validation import inspect_pptx
+
+
+def _call(name: str, args: dict, call_id: str) -> AIMessage:
+    return AIMessage(
+        content="",
+        tool_calls=[{"name": name, "args": args, "id": call_id, "type": "tool_call"}],
+    )
 
 
 def test_trace_inputs_exclude_model_and_project_details():
@@ -13,71 +21,86 @@ def test_trace_inputs_exclude_model_and_project_details():
     ) == {"prompt": "Synthetic brief"}
 
 
-def test_gemini_output_schema_drops_generation_limits_but_keeps_types():
-    schema = _relaxed_deck_schema()
-    encoded = json.dumps(schema)
-    assert schema["type"] == "object"
-    assert "DeckSpec" in schema["title"]
-    assert '"type": "string"' in encoded
-    for constraint in (
-        "maxLength",
-        "minLength",
-        "maxItems",
-        "minItems",
-        "maximum",
-        "minimum",
-    ):
-        assert constraint not in encoded
+def test_tool_call_extractor_reads_real_agent_messages():
+    result = {"messages": [_call("read_file", {"file_path": "/skills/evidence-auditor/SKILL.md"}, "read")]}
+    calls = _message_tool_calls(result)
+    assert calls == [{"name": "read_file", "args": {"file_path": "/skills/evidence-auditor/SKILL.md"}}]
 
 
-def test_prompt_comparison_writes_two_valid_decks_and_a_report(monkeypatch):
+def test_prompt_comparison_writes_decks_and_usage_report(monkeypatch):
     spec = json.loads((PROJECT_ROOT / "samples/benchmark/deck.json").read_text(encoding="utf-8"))
-    spec["slides"][0]["speaker_notes"] = "Synthetic note line one\nSynthetic note line two"
-    standalone_json = json.dumps(spec).replace(
-        "Synthetic note line one\\nSynthetic note line two",
-        "Synthetic note line one\nSynthetic note line two",
-    )
 
-    class Model:
-        def invoke(self, messages):
-            assert "powerpoint-generation" in messages[0].content
-            assert messages[1].content == "Create a concise investor update."
-            return SimpleNamespace(content=standalone_json)
-
-    class FakeAgent:
+    class FakeStandalone:
         def __init__(self, output_path):
             self.output_path = output_path
 
         def invoke(self, state):
-            target = (PROJECT_ROOT / self.output_path).resolve()
-            render_spec(spec, target, project_root=PROJECT_ROOT)
-            return {"messages": state["messages"]}
-
-    def fake_create_agent(*, model, project_root, output_path, skill_selection):
-        assert isinstance(model, Model)
-        skill_selection.update(
-            {
-                "skills": [
-                    {
-                        "id": "evidence-auditor",
-                        "label": "Evidence Auditor",
-                        "description": "Checks numbers and assumptions.",
-                    },
-                    {
-                        "id": "decision-deck-architect",
-                        "label": "Decision Deck Architect",
-                        "description": "Builds a decision-focused story.",
-                    },
-                ],
-                "rationale": "The brief needs evidence checks and a decision-focused story.",
+            assert "Create a concise investor update." in state["messages"][0].content
+            render_spec(spec, self.output_path, project_root=PROJECT_ROOT)
+            return {
+                "messages": [
+                    _call(
+                        "render_presentation",
+                        {"deck_spec_json": "[omitted in trace]"},
+                        "render",
+                    ),
+                    _call("review_presentation", {}, "review"),
+                    AIMessage(content="Standalone output rendered and reviewed."),
+                ]
             }
-        )
-        return FakeAgent(output_path)
 
-    monkeypatch.setattr("deck_agent.comparison.create_presentation_agent", fake_create_agent)
+    class FakeDeepAgent:
+        def __init__(self, spec_path, skills_path):
+            self.spec_path = spec_path
+            self.skills_path = skills_path
+
+        def invoke(self, state):
+            assert "Create a concise investor update." in state["messages"][0].content
+            self.spec_path.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+            return {
+                "messages": [
+                    _call(
+                        "read_file",
+                        {"file_path": f"{self.skills_path}/powerpoint-generation/SKILL.md"},
+                        "read-main",
+                    ),
+                    _call(
+                        "read_file",
+                        {"file_path": f"{self.skills_path}/evidence-auditor/SKILL.md"},
+                        "read-specialist",
+                    ),
+                    _call(
+                        "write_file",
+                        {"file_path": str(self.spec_path), "content": "[DeckSpec omitted]"},
+                        "write-spec",
+                    ),
+                    AIMessage(
+                        content=(
+                            "Specialist selected: evidence-auditor, because this brief needs "
+                            "claim and assumption checks. Harness tools used: read_file, write_file."
+                        )
+                    ),
+                ]
+            }
+
+    def fake_create_standalone(*, model, project_root, output_path, skill_prompt):
+        assert model is not None
+        assert project_root == PROJECT_ROOT
+        assert "powerpoint-generation" in skill_prompt
+        assert "content_contract.md" in skill_prompt
+        return FakeStandalone(output_path)
+
+    def fake_create_deep_agent(*, model, project_root, spec_path):
+        assert model is not None
+        assert project_root == PROJECT_ROOT
+        staged_path = build_deep_agent_skill_sources(project_root)[0]
+        return FakeDeepAgent(spec_path, staged_path)
+
+    monkeypatch.setattr("deck_agent.comparison.create_standalone_agent", fake_create_standalone)
+    monkeypatch.setattr("deck_agent.comparison.create_presentation_agent", fake_create_deep_agent)
     result = compare_prompt(
         prompt="Create a concise investor update.",
-        model=Model(),
+        model=object(),
         project_root=PROJECT_ROOT,
     )
     paths = [
@@ -91,88 +114,31 @@ def test_prompt_comparison_writes_two_valid_decks_and_a_report(monkeypatch):
         assert inspect_pptx(paths[0])["valid"]
         assert inspect_pptx(paths[1])["valid"]
         report = paths[2].read_text(encoding="utf-8")
-        assert "Standalone skill" in report
+        assert "Standalone" in report
         assert "LangChain Deep Agent" in report
-        assert "same brief" in report
-        assert "Deep Agent automatic selection" in report
-        assert "`evidence-auditor`" in report
-        assert "`decision-deck-architect`" in report
-        assert "Why the agent chose them" in report
-        assert "evidence checks and a decision-focused story" in report
-        assert "Standalone baseline" in report
-        assert "`visual-review`" in report
-        skills_report = paths[3].read_text(encoding="utf-8")
-        assert "# Skills used by each generation path" in skills_report
-        assert "## Standalone" in skills_report
-        assert "## LangChain Deep Agent" in skills_report
-        assert "`powerpoint-generation`" in skills_report
-        assert "`evidence-auditor`" in skills_report
-        assert "`decision-deck-architect`" in skills_report
-        assert "Selection rationale" in skills_report
+        assert "same user brief" in report
+        assert "regular LangChain agent" in report
+        assert "no custom PowerPoint tools" in report
+        assert "evidence-auditor" in report
+        usage_report = paths[3].read_text(encoding="utf-8")
+        assert "# Skills and tools used by each generation path" in usage_report
+        assert "## Standalone" in usage_report
+        assert "## LangChain Deep Agent" in usage_report
+        assert "`powerpoint-generation`" in usage_report
+        assert "`evidence-auditor`" in usage_report
+        assert "`render_presentation`" in usage_report
+        assert "`review_presentation`" in usage_report
+        assert "`read_file`" in usage_report
+        assert "`write_file`" in usage_report
+        assert "Selection explanation" in usage_report
         assert result["skills_comparison_path"].startswith("output/skills_comparison_")
-        assert [
-            skill["id"] for skill in result["deep_agent_skill_selection"]["skills"]
-        ] == ["evidence-auditor", "decision-deck-architect"]
+        assert [skill["id"] for skill in result["deep_agent_skill_selection"]["skills"]] == [
+            "evidence-auditor"
+        ]
     finally:
         for path in paths:
             path.unlink(missing_ok=True)
-
-
-def test_comparison_uses_native_structured_output_when_model_supports_it(monkeypatch):
-    spec_data = json.loads((PROJECT_ROOT / "samples/benchmark/deck.json").read_text(encoding="utf-8"))
-    spec = DeckSpec.model_validate(spec_data)
-
-    class StructuredModel:
-        def with_structured_output(self, schema, *, method):
-            assert schema == _relaxed_deck_schema()
-            assert method == "json_schema"
-            return self
-
-        def invoke(self, messages):
-            assert "powerpoint-generation" in messages[0].content
-            assert messages[1].content == "Build a six-slide visual explainer."
-            return spec
-
-    class FakeAgent:
-        def __init__(self, output_path):
-            self.output_path = output_path
-
-        def invoke(self, state):
-            render_spec(spec.model_dump(mode="json"), self.output_path, project_root=PROJECT_ROOT)
-            return {"messages": state["messages"]}
-
-    def fake_create_agent(*, model, project_root, output_path, skill_selection):
-        skill_selection.update(
-            {
-                "skills": [
-                    {
-                        "id": "visual-storyteller",
-                        "label": "Visual Storyteller",
-                        "description": "Improves visual sequence.",
-                    }
-                ],
-                "rationale": "The brief is a visual explainer for a broad audience.",
-            }
-        )
-        return FakeAgent(output_path)
-
-    monkeypatch.setattr("deck_agent.comparison.create_presentation_agent", fake_create_agent)
-    result = compare_prompt(
-        prompt="Build a six-slide visual explainer.",
-        model=StructuredModel(),
-        project_root=PROJECT_ROOT,
-    )
-    paths = [
-        PROJECT_ROOT / result["standalone"]["path"],
-        PROJECT_ROOT / result["deep_agent"]["path"],
-        PROJECT_ROOT / result["comparison_path"],
-        PROJECT_ROOT / result["skills_comparison_path"],
-    ]
-    try:
-        assert all(path.is_file() for path in paths)
-        assert all(inspect_pptx(path)["valid"] for path in paths[:2])
-        assert "Why the agent chose them" in paths[2].read_text(encoding="utf-8")
-        assert "Skills used by each generation path" in paths[3].read_text(encoding="utf-8")
-    finally:
-        for path in paths:
+        work_spec = PROJECT_ROOT / ".build/deep-agent-runs"
+        for path in work_spec.glob("*/deck_spec.json"):
             path.unlink(missing_ok=True)
+

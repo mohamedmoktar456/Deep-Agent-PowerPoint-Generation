@@ -7,8 +7,14 @@ Both paths used the same brief, validated JSON content, shared skill baseline, a
 ## Deep Agent skill selection
 
 - `visual-storyteller` — Visual Storyteller: Plans varied visual layouts and improves clarity, hierarchy, and readability.
-- Agent rationale: The benchmark benefits from varied layouts and a clear visual sequence.
-The standalone path invoked the renderer directly. The Deep Agent path loaded the shared skills and called the renderer and review tools in a real LangGraph agent loop with a deterministic offline model.
+- Agent rationale: It fits because the benchmark needs varied layouts and a clear visual sequence.
+The Standalone path was a regular LangChain agent with fixed renderer/review tools. The Deep Agent used the Deep Agents harness filesystem, skill middleware, and a deterministic offline model; the host rendered and inspected its DeckSpec after the agent wrote it.
+
+## Tools used
+
+- Standalone fixed tools: `render_presentation`, `review_presentation`.
+- Deep Agent harness tools: `read_file`, `write_file`.
+- No custom PowerPoint tools were passed to the Deep Agent.
 
 ## Artifact checks
 

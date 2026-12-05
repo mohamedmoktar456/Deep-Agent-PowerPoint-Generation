@@ -1,6 +1,8 @@
 ---
 name: powerpoint-generation
 description: Create or revise an editable PowerPoint from a brief. Use for slide outlines, narrative flow, source-backed claims, native charts and tables, PPTX generation, and deck repair.
+metadata:
+  include_tools: read_file write_file edit_file
 ---
 
 # PowerPoint generation
@@ -17,11 +19,13 @@ Turn the brief into a concise, evidence-led presentation. Use the same workflow 
 3. Write a one-sentence takeaway for the deck and an evidence-backed action title for each content slide. Use a cover for a new deck unless the brief asks to omit it or requests a one- or two-slide one-off.
 4. Plan a varied sequence. Prefer editable text, PowerPoint shapes, tables, and charts. A chart needs units, period, labeled categories, and a source. Keep data and claims consistent.
 5. Create a JSON deck specification that follows `references/content_contract.md`. Keep sources and assumptions in `source_note` and slide `speaker_notes`.
-6. Generate the PPTX through the shared renderer. If the `render_presentation` tool is available, call it with the complete JSON object serialized as `deck_spec_json`. Otherwise save the JSON and run:
+6. Complete the handoff supported by the current agent. If a fixed `render_presentation` tool is available, call it with the complete JSON object serialized as `deck_spec_json`. If a shell or `execute` tool is available, save the JSON and run:
 
    ```powershell
    uv run python -m deck_agent.cli build --spec <spec.json> --output <output.pptx>
    ```
+
+   If the agent has harness filesystem tools but no shell or renderer tool, write the complete JSON to the specification path supplied in the task with `write_file`. The host application will render and validate it, then return any errors for repair.
 
 7. Run the structural review tool if available. Read `../visual-review/SKILL.md`, render or open the final deck, and inspect every slide at presentation size. Repair clipping, crowded titles, overlaps, tiny labels, missing sources, weak contrast, and chart/data mismatches; regenerate and inspect again.
 8. Report the final path and any material caveat. Do not claim that a deck was visually inspected unless you actually inspected rendered slides.

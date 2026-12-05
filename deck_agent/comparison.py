@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import re
 import uuid
 from pathlib import Path
 from typing import Any
@@ -11,7 +10,7 @@ from typing import Any
 from langchain_core.messages import HumanMessage
 from langsmith import traceable
 
-from .agent import create_presentation_agent, create_standalone_agent
+from .agent import STANDALONE_SYSTEM_PROMPT, create_presentation_agent, create_standalone_agent
 from .models import parse_deck_spec_json
 from .renderer import PROJECT_ROOT, render_spec
 from .skill_profiles import (
@@ -329,7 +328,6 @@ def _run_deep_agent(
     review: dict[str, Any] | None = None
     for attempt in range(3):
         calls = _message_tool_calls(result)
-        skills_read = _skills_read_by_agent(calls)
         try:
             spec = parse_deck_spec_json(spec_path.read_text(encoding="utf-8"))
             render_result = render_spec(
@@ -417,6 +415,8 @@ def compare_prompt(
     standalone_calls = _message_tool_calls(standalone_result)
     if not standalone_path.is_file():
         raise RuntimeError("Standalone agent finished without calling render_presentation successfully.")
+    if not any(call["name"] == "render_presentation" for call in standalone_calls):
+        raise RuntimeError("Standalone agent did not call its supplied render_presentation tool.")
     standalone_review = inspect_pptx(
         root / standalone_path,
         expected_slides=None,
@@ -457,12 +457,10 @@ def compare_prompt(
     standalone = {
         "path": standalone_path.as_posix(),
         "review": standalone_review,
-        "tool_calls": standalone_calls,
     }
     deep = {
         "path": deep_path.as_posix(),
         "review": deep_render["review"],
-        "tool_calls": deep_calls,
         "skills_read": deep_skills,
         "message_count": len(deep_result.get("messages", [])),
     }
@@ -486,8 +484,16 @@ def compare_prompt(
         encoding="utf-8",
     )
     return {
-        "standalone": {**standalone, "bytes": standalone_path.stat().st_size},
-        "deep_agent": {**deep, "bytes": deep_path.stat().st_size},
+        "standalone": {
+            **standalone,
+            "bytes": standalone_path.stat().st_size,
+            "tools_used": list(dict.fromkeys(call["name"] for call in standalone_calls)),
+        },
+        "deep_agent": {
+            **deep,
+            "bytes": deep_path.stat().st_size,
+            "tools_used": list(dict.fromkeys(call["name"] for call in deep_calls)),
+        },
         "deep_agent_skill_selection": selection,
         "comparison_path": comparison_path.as_posix(),
         "skills_comparison_path": usage_path.as_posix(),

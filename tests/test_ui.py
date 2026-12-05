@@ -34,12 +34,12 @@ def test_local_ui_loads_google_configuration():
         assert "download_url" not in html
         assert "Your API key stays in the local .env file" not in html
         assert status["provider"] == "google"
-        assert status["api_version"] == 5
+        assert status["api_version"] == 6
         assert status["model"] == "gemini-3.5-flash-lite"
         assert "deep_agent_skills" not in status
         assert 'id="deep-agent-skill"' not in html
         assert "The Deep Agent will choose the most useful extra specialist skills" in html
-        assert "Skills used by each approach" in html
+        assert "Skills and tools used by each approach" in html
         assert "skills_comparison_path" in html
         assert isinstance(status["configured"], bool)
         assert "openai" not in status

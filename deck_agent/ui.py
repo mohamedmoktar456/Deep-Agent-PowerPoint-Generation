@@ -15,7 +15,7 @@ from .service import compare_from_prompt
 
 UI_DIR = PROJECT_ROOT / "ui"
 MAX_BODY_BYTES = 40_000
-UI_API_VERSION = 5
+UI_API_VERSION = 6
 
 
 def make_handler(project_root: Path = PROJECT_ROOT):

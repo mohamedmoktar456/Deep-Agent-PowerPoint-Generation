@@ -181,7 +181,7 @@
       promptField.setSelectionRange(promptField.value.length, promptField.value.length);
     });
     fetch('/api/status').then(response => response.json()).then(status => {
-      if (status.api_version !== 5) {
+      if (status.api_version !== 6) {
         statusBox.className = 'status show error';
         statusBox.textContent = 'This page is newer than the running server. Stop the server with Ctrl+C, restart it with `uv run python -m deck_agent.cli ui`, then refresh this page.';
         submitButton.disabled = true;
@@ -196,7 +196,7 @@
     document.querySelector('#generation-form').addEventListener('submit', async event => {
       event.preventDefault();
       statusBox.className = 'status show loading';
-      statusBox.textContent = 'Generating the standalone baseline and the Deep Agent draft with the specialist skills chosen for this brief, then checking both files. This may take a few minutes.';
+      statusBox.textContent = 'Generating the Standalone deck with its fixed tools and the Deep Agent deck with its harness tools and selected skills, then checking both files. This may take a few minutes.';
       submitButton.disabled = true;
       submitButton.querySelector('span').textContent = 'Generating both…';
       try {
@@ -210,12 +210,14 @@
         const result = await response.json();
         if (!response.ok || !result.ok) throw new Error(result.error || 'Generation failed.');
         const selectedSkills = result.deep_agent_skill_selection?.skills || [];
-        if (!result.standalone?.path || !result.deep_agent?.path || !result.comparison_path || !result.skills_comparison_path || !selectedSkills.length) {
+        if (!result.standalone?.path || !result.deep_agent?.path || !result.comparison_path || !result.skills_comparison_path || !selectedSkills.length || !Array.isArray(result.deep_agent.tools_used)) {
           throw new Error('The running server returned an older single-deck response. Stop it with Ctrl+C, restart it with `uv run python -m deck_agent.cli ui`, then try again.');
         }
         statusBox.className = 'status show success';
         const skillNames = selectedSkills.map(skill => skill.label).join(', ');
-        statusBox.textContent = `Comparison is ready. Standalone baseline: ${result.standalone.path} (${result.standalone.review.slide_count} slides). Deep Agent chose ${skillNames}: ${result.deep_agent.path} (${result.deep_agent.review.slide_count} slides). Skills used by each approach: ${result.skills_comparison_path}. Full comparison: ${result.comparison_path}. Reason: ${result.deep_agent_skill_selection.rationale} Both decks passed structural review.`;
+        const standaloneTools = (result.standalone.tools_used || []).join(', ') || 'none recorded';
+        const harnessTools = result.deep_agent.tools_used.join(', ') || 'none recorded';
+        statusBox.textContent = `Comparison is ready. Standalone: ${result.standalone.path} (${result.standalone.review.slide_count} slides; tools: ${standaloneTools}). Deep Agent: ${result.deep_agent.path} (${result.deep_agent.review.slide_count} slides). It read ${skillNames} and called harness tools: ${harnessTools}. Skills and tools used by each approach: ${result.skills_comparison_path}. Full comparison: ${result.comparison_path}. Selection details: ${result.deep_agent_skill_selection.rationale} Both decks passed structural review.`;
       } catch (error) {
         statusBox.className = 'status show error';
         statusBox.textContent = error.message;
