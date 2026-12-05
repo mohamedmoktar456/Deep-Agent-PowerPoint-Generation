@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10400 4000" role="img" aria-labelledby="title desc">
+<title id="title">Standalone and Deep Agent comparison</title>
+<desc id="desc">Side-by-side comparison of shared skill, setup, tool sets, skill selection, host rendering, and measurable quality</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8ca8b3"/></marker>
+<marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#53d6bd"/></marker>
+</defs>
+<rect width="10400" height="4000" fill="#08141c"/>
+<path d="M0 0H10400V14H0Z" fill="#53d6bd"/>
+<text x="90" y="92" fill="#53d6bd" font-size="19" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">APPROACH COMPARISON</text>
+<text x="90" y="158" fill="#eef6f7" font-size="42" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">Same PowerPoint skill · different agent harness</text>
+<text x="90" y="208" fill="#a4b8c2" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Controlled inputs: same brief · same Google model instance · same main skill · same renderer · independently generated DeckSpecs</text>
+<rect x="90" y="270" width="10220" height="430" rx="22" fill="#10212b" stroke="#45616d" stroke-width="2"/>
+<circle cx="155" cy="385" r="8" fill="#53d6bd"/>
+<text x="177" y="392" fill="#eef6f7" font-size="17" font-weight="720" font-family="Inter, Segoe UI, Arial, sans-serif">SAME BRIEF</text>
+<circle cx="2655" cy="385" r="8" fill="#53d6bd"/>
+<text x="2677" y="392" fill="#eef6f7" font-size="17" font-weight="720" font-family="Inter, Segoe UI, Arial, sans-serif">SAME MODEL</text>
+<circle cx="5155" cy="385" r="8" fill="#53d6bd"/>
+<text x="5177" y="392" fill="#eef6f7" font-size="17" font-weight="720" font-family="Inter, Segoe UI, Arial, sans-serif">SAME `powerpoint-generation`</text>
+<circle cx="7655" cy="385" r="8" fill="#53d6bd"/>
+<text x="7677" y="392" fill="#eef6f7" font-size="17" font-weight="720" font-family="Inter, Segoe UI, Arial, sans-serif">SAME PPTX RENDERER</text>
+<rect x="90" y="790" width="5050" height="2360" rx="24" fill="#0d1b26" stroke="#8d75bd" stroke-width="3"/>
+<rect x="5260" y="790" width="5050" height="2360" rx="24" fill="#0d1b26" stroke="#4eafbb" stroke-width="3"/>
+<text x="124" y="848" fill="#c0a0ff" font-size="23" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">A  ·  STANDALONE</text>
+<text x="5294" y="848" fill="#5dd5e8" font-size="23" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">B  ·  LANGCHAIN DEEP AGENT</text>
+<rect x="125" y="900" width="950" height="1910" rx="16" fill="#142731" stroke="#3c4c57" stroke-width="2"/>
+<text x="145" y="943" fill="#c0a0ff" font-size="15" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">AGENT SETUP</text>
+<text x="145" y="995" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• langchain.agents.create_agent</text>
+<text x="145" y="1115" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Regular tool-calling loop</text>
+<text x="145" y="1235" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Fixed tool list passed by</text>
+<text x="145" y="1256" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">application</text>
+<rect x="1115" y="900" width="950" height="1910" rx="16" fill="#142731" stroke="#3c4c57" stroke-width="2"/>
+<text x="1135" y="943" fill="#c0a0ff" font-size="15" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">SKILLS</text>
+<text x="1135" y="995" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Same PowerPoint skill text</text>
+<text x="1135" y="1115" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Content contract + source</text>
+<text x="1135" y="1136" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">research</text>
+<text x="1135" y="1235" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Visual review baseline</text>
+<text x="1135" y="1355" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• No auto-selected specialists</text>
+<rect x="2105" y="900" width="950" height="1910" rx="16" fill="#142731" stroke="#3c4c57" stroke-width="2"/>
+<text x="2125" y="943" fill="#c0a0ff" font-size="15" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">TOOLS</text>
+<text x="2125" y="995" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• render_presentation</text>
+<text x="2125" y="1115" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• review_presentation</text>
+<text x="2125" y="1235" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Application directly supplies</text>
+<text x="2125" y="1256" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">both</text>
+<rect x="3095" y="900" width="950" height="1910" rx="16" fill="#142731" stroke="#3c4c57" stroke-width="2"/>
+<text x="3115" y="943" fill="#c0a0ff" font-size="15" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">GENERATION</text>
+<text x="3115" y="995" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Model returns DeckSpec</text>
+<text x="3115" y="1016" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">through render tool</text>
+<text x="3115" y="1115" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Tool reports render/review</text>
+<text x="3115" y="1136" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">errors</text>
+<text x="3115" y="1235" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Agent can repair and retry</text>
+<rect x="4085" y="900" width="950" height="1910" rx="16" fill="#142731" stroke="#3c4c57" stroke-width="2"/>
+<text x="4105" y="943" fill="#c0a0ff" font-size="15" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">OUTPUT / RECORD</text>
+<text x="4105" y="995" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Editable PPTX</text>
+<text x="4105" y="1115" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Actual tools logged</text>
+<text x="4105" y="1235" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Skills accurately labeled</text>
+<text x="4105" y="1256" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">‘supplied’</text>
+<rect x="5295" y="900" width="950" height="1910" rx="16" fill="#142731" stroke="#3c4c57" stroke-width="2"/>
+<text x="5315" y="943" fill="#5dd5e8" font-size="15" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">AGENT SETUP</text>
+<text x="5315" y="995" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• deepagents.create_deep_agent</text>
+<text x="5315" y="1115" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Harness-managed state +</text>
+<text x="5315" y="1136" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">middleware</text>
+<text x="5315" y="1235" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• No custom PowerPoint tools</text>
+<text x="5315" y="1256" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">passed</text>
+<rect x="6285" y="900" width="950" height="1910" rx="16" fill="#142731" stroke="#3c4c57" stroke-width="2"/>
+<text x="6305" y="943" fill="#5dd5e8" font-size="15" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">SKILLS</text>
+<text x="6305" y="995" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Same PowerPoint skill</text>
+<text x="6305" y="1115" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Shared research/review</text>
+<text x="6305" y="1136" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">guidance</text>
+<text x="6305" y="1235" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Agent reads 1–3 chosen</text>
+<text x="6305" y="1256" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">specialists</text>
+<text x="6305" y="1355" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Choice + reason included in</text>
+<text x="6305" y="1376" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">report</text>
+<rect x="7275" y="900" width="950" height="1910" rx="16" fill="#142731" stroke="#3c4c57" stroke-width="2"/>
+<text x="7295" y="943" fill="#5dd5e8" font-size="15" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">TOOLS</text>
+<text x="7295" y="995" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Harness filesystem tools</text>
+<text x="7295" y="1115" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• write_todos planning</text>
+<text x="7295" y="1136" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">middleware</text>
+<text x="7295" y="1235" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• task delegation when useful</text>
+<text x="7295" y="1355" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• No shell/execute backend</text>
+<rect x="8265" y="900" width="950" height="1910" rx="16" fill="#142731" stroke="#3c4c57" stroke-width="2"/>
+<text x="8285" y="943" fill="#5dd5e8" font-size="15" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">GENERATION</text>
+<text x="8285" y="995" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Reads skills through</text>
+<text x="8285" y="1016" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">read_file</text>
+<text x="8285" y="1115" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Writes DeckSpec through</text>
+<text x="8285" y="1136" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">write_file</text>
+<text x="8285" y="1235" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Host renders, inspects,</text>
+<text x="8285" y="1256" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">returns errors</text>
+<rect x="9255" y="900" width="950" height="1910" rx="16" fill="#142731" stroke="#3c4c57" stroke-width="2"/>
+<text x="9275" y="943" fill="#5dd5e8" font-size="15" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">OUTPUT / RECORD</text>
+<text x="9275" y="995" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Editable PPTX</text>
+<text x="9275" y="1115" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Observed tool calls counted</text>
+<text x="9275" y="1235" fill="#eef6f7" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">• Skills marked ‘actually read’</text>
+<rect x="90" y="3240" width="10220" height="620" rx="21" fill="#101e27" stroke="#d3a95b" stroke-width="2"/>
+<text x="125" y="3292" fill="#f1c46d" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">WHAT THE CURRENT COMPARISON CAN CLAIM</text>
+<text x="135" y="3350" fill="#eef6f7" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">1.  The Deep Agent has a wider harness workflow and autonomously reads brief-specific specialist skills; this can improve planning and review coverage.</text>
+<text x="135" y="3381" fill="#eef6f7" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">2.  The fixed renderer makes the visual system comparable, while each agent still creates its own content specification.</text>
+<text x="135" y="3412" fill="#eef6f7" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">3.  Automated checks cover PPTX structure, slides, notes, charts/tables, and bounds. They do not score visual appeal or prove the Deep Agent is always better.</text>
+<text x="135" y="3443" fill="#eef6f7" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">4.  The Markdown scorecard leaves human ratings blank until both saved decks are reviewed side by side with the same rubric.</text>
+<text x="90" y="3940" fill="#a4b8c2" font-size="15" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">The harness exposes existing capabilities; the model selects and calls them. It does not invent new executable tools from a prompt. `task` can delegate work to a harness-managed subagent.</text>
+</svg>

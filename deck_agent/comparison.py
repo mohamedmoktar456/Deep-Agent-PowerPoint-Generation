@@ -327,7 +327,6 @@ def _run_deep_agent(
     render_result: dict[str, Any] | None = None
     review: dict[str, Any] | None = None
     for attempt in range(3):
-        calls = _message_tool_calls(result)
         try:
             spec = parse_deck_spec_json(spec_path.read_text(encoding="utf-8"))
             render_result = render_spec(

@@ -9,7 +9,7 @@ description = "A skill-driven PowerPoint generator and LangChain Deep Agent comp
 requires-python = ">=3.11"
 dependencies = [
   "langchain-google-genai>=4.0.0",
-  "deepagents>=0.3.0",
+  "deepagents>=0.7.22",
   "langsmith>=0.3.45",
   "pydantic>=2.7",
   "python-dotenv>=1.0.1",
