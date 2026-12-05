@@ -10,19 +10,16 @@ A reproducible comparison of a fixed-tool Standalone LangChain agent and a LangC
 - The current additional specialist skills are `decision-deck-architect`, `evidence-auditor`, and `visual-storyteller`. The Deep Agent discovers skill folders from `.claude/skills`, chooses one to three based on the brief, reads the full instructions, and reports its choices and reasons. Add another `SKILL.md` folder there to make a new skill available; no Python registry change is needed.
 - A Standalone LangChain agent with a fixed, manually supplied renderer and structural-review toolset.
 - A self-hosted Deep Agent that receives no custom PowerPoint tools. It uses the harness filesystem, progressive skill loading, task planning, and subagent tools; the host application renders and structurally inspects the DeckSpec it writes.
-- A local browser interface that runs the user's brief through both paths, then saves two decks plus comparison and skills/tools usage reports to `output/`.
-- A six-slide benchmark brief and two real `.pptx` files built from the same content and renderer, one for each execution path.
-- Offline integration tests for the Deep Agent graph, skills configuration, OOXML package, editable chart/table, and output review.
+- A local browser interface that runs the user's brief through both paths and saves the two generated PowerPoint decks to `output/`.
+- A sample brief and DeckSpec for trying the renderer or the live agent.
 
 ## Comparison design
 
-The offline benchmark holds the brief, content payload, shared skills, and renderer constant to test integration and structural parity. In the live prompt UI, the Standalone path gets the shared PowerPoint skill and its fixed renderer/review tools. The Deep Agent reuses that skill, reads additional specialist skills that it selects for the brief, and uses tools supplied by the Deep Agents harness. The final usage report records the skill files each path received or read, the actual tool calls observed in each run, and the Deep Agent's skill-selection explanation.
+The live prompt UI sends the same user brief to both paths. The Standalone path gets the shared PowerPoint skill and its fixed renderer/review tools. The Deep Agent reuses that skill, emphasizes original visual storytelling, selects additional specialist skills for the brief, and uses tools supplied by the Deep Agents harness. After generation, the interface summarizes the saved deck paths, actual tool calls, skills read by the Deep Agent, and its selection explanation.
 
 The Deep Agent's virtual filesystem is rooted in the project and has write permission only for its run-specific DeckSpec file; reads of `.env` are denied. The host application then runs the shared renderer and structural review. No shell-execution backend or additional sandbox API key is configured.
 
 The skill files and scripts were drafted and refined in this Codex agentic coding session. Claude Code is installed on the machine but was logged out during this build; the project uses its standard `.claude/skills/` location so Claude Code can use the same maintained skill tree after sign-in.
-
-The local end-to-end comparison uses a deterministic tool-calling model in integration tests, so it exercises real agent assembly, skill loading, harness filesystem calls, the fixed Standalone tools, and PPTX rendering without pretending to measure model reasoning. The live interface and CLI use the Google AI Studio key configured in `.env`.
 
 The app uses `gemini-3.5-flash-lite` through Google AI Studio. The API key is read from the local `.env` file and never sent through the browser. Model availability and pricing can change; check [Google AI Studio](https://aistudio.google.com/) before use.
 
@@ -58,23 +55,22 @@ Start the local UI:
 uv run python -m deck_agent.cli ui
 ```
 
-Open `http://127.0.0.1:8765` and enter a presentation brief. Click **Use example** to fill in a sample brief, then edit it as needed. The Standalone path stays on the fixed shared-skill baseline. Before drafting, the Deep Agent autonomously selects the most relevant additional specialist skills from the brief, using its decision, evidence, and visual-storytelling skill catalog. It does not ask the user to choose. Click **Generate both & compare** to create both decks, a technical comparison report, and a separate `skills_comparison_<run-id>.md` file in `output/`. The skills file lists the skills assigned to Standalone and Deep Agent and records the agent's skill-selection reason. The report does not replace opening and visually reviewing both decks with the same quality rubric. The server binds to localhost only and reads the key from `.env`.
+Open `http://127.0.0.1:8765` and enter a presentation brief. Click **Use example** to fill in a sample brief, then edit it as needed. The Standalone path stays on the fixed shared-skill baseline. Before drafting, the Deep Agent autonomously selects the most relevant additional specialist skills from the brief, using its decision, evidence, and visual-storytelling skill catalog. It does not ask the user to choose. Click **Generate both & compare** to generate one deck through each path. The interface shows both saved PowerPoint paths, slide counts, tools used, and the Deep Agent's selected skills and reason. Only the two `.pptx` files are saved for each run. The server binds to localhost only and reads the key from `.env`.
 
-If you need to replace the key, create one in [Google AI Studio](https://aistudio.google.com/apikey) and update the `GOOGLE_API_KEY` value in `.env`. No key is needed to run the offline benchmark and test suite.
+If you need to replace the key, create one in [Google AI Studio](https://aistudio.google.com/apikey) and update the `GOOGLE_API_KEY` value in `.env`. A key is required for live generation and comparison.
 
-## Build and compare the benchmark
+## Build a sample deck
 
 ```powershell
-uv run python -m deck_agent.cli build --spec samples/benchmark/deck.json --output output/standalone_skill.pptx
-uv run python -m deck_agent.cli benchmark --spec samples/benchmark/deck.json
+uv run python -m deck_agent.cli build --spec samples/example/deck.json --output output/sample.pptx
 ```
 
-`benchmark` builds the standalone deck, invokes the configured Deep Agent graph with a deterministic fake model that calls the same rendering tool, validates both files, and writes `reports/benchmark.md`. This exercises the full local pipeline without a paid model call.
+This command renders the included sample DeckSpec. Use the local prompt interface to compare the two live agent paths on a brief of your choice.
 
 For a live model run after setting `.env`:
 
 ```powershell
-uv run python -m deck_agent.cli run --prompt "Create a board-ready deck from samples/benchmark/brief.md" --output output/live_agent.pptx
+uv run python -m deck_agent.cli run --prompt "Create a board-ready deck from samples/example/brief.md" --output output/live_agent.pptx
 ```
 
 For the standalone Claude Code path, open this repository with Claude Code and invoke `/powerpoint-generation` with the brief. The project skill uses the Python validation wrapper and the same JavaScript renderer.
@@ -89,15 +85,6 @@ Open `project_maps.html` in a browser for the self-contained interactive diagram
 uv run python scripts/generate_project_maps.py
 ```
 
-## Run checks
-
-```powershell
-uv run pytest -q
-npm test
-```
-
-The tests check real generated PowerPoint packages. They do not replace opening the deck in PowerPoint or visually reviewing every rendered slide. The benchmark report separates automated checks from the visual inspection. See `reports/live-google-check.md` for the real Google AI Studio and UI integration run.
-
 ## Skill locations
 
 ```text
@@ -110,4 +97,4 @@ The tests check real generated PowerPoint packages. They do not replace opening 
   visual-storyteller/SKILL.md
 ```
 
-The `.claude/skills/` files are the single maintained copies. The Deep Agent skills middleware reads this directory directly and discovers each child `SKILL.md`. See `reports/benchmark.md` for the observed comparison and `reports/quality-rubric.md` for the review criteria.
+The `.claude/skills/` files are the single maintained copies. The Deep Agent skills middleware reads this directory directly and discovers each child `SKILL.md`. Each live comparison saves only the two generated `.pptx` files in `output/`; the interface shows the run summary. See `reports/quality-rubric.md` for the presentation review criteria.

@@ -100,7 +100,7 @@ def _qualified_functions() -> list[dict[str, object]]:
         visit_AsyncFunctionDef = _function
 
     for source in sorted((ROOT / "deck_agent").glob("*.py")):
-        if source.name in {"__init__.py", "testing.py"}:
+        if source.name == "__init__.py":
             continue
         Collector(f"deck_agent/{source.stem}").visit(ast.parse(source.read_text(encoding="utf-8")))
     return records
@@ -267,20 +267,20 @@ def _function_card(row: dict[str, object], x: int, y: int, width: int, height: i
 
 def generate_architecture(rows: list[dict[str, object]]) -> str:
     lanes = [
-        ("REQUEST + COMPARISON  ·  24 functions", [r for r in rows if r["module"] in {"deck_agent/ui", "deck_agent/service", "deck_agent/providers", "deck_agent/comparison"}]),
-        ("AGENT SETUP  ·  6 functions", [r for r in rows if r["module"] == "deck_agent/agent"]),
-        ("DECK SPEC + RENDER + OPERATIONS  ·  30 functions", [r for r in rows if r["module"] in {"deck_agent/models", "deck_agent/renderer", "deck_agent/validation", "deck_agent/cli", "deck_agent/benchmark", "build_deck.mjs"}]),
+        ("REQUEST + COMPARISON", [r for r in rows if r["module"] in {"deck_agent/ui", "deck_agent/service", "deck_agent/providers", "deck_agent/comparison"}]),
+        ("AGENT SETUP", [r for r in rows if r["module"] == "deck_agent/agent"]),
+        ("DECK SPEC + RENDER + OPERATIONS", [r for r in rows if r["module"] in {"deck_agent/models", "deck_agent/renderer", "deck_agent/validation", "deck_agent/cli", "build_deck.mjs"}]),
     ]
     width, height = 10000, 6400
     parts = svg_start("Project architecture and function map", "Architecture, two execution paths, skills, host services, and every named runtime function", width, height)
     parts.extend([text(80, 85, "NORTHSTAR  /  POWERPOINT STUDIO", 19, "#53d6bd", 760), text(80, 150, "Project architecture · harness boundaries · function map", 42, INK, 760)])
-    parts.extend([text(80, 195, "62 named runtime functions · larger labels · compact canvas · hover any function for its full call summary", 18, MUTED, 450)])
+    parts.extend([text(80, 195, f"{len(rows)} named runtime functions · larger labels · compact canvas · hover any function for its full call summary", 18, MUTED, 450)])
     # Flow overview with an explicit fork and merge; paths are not drawn as sequential.
     overview = [
         (80, 325, 2380, 170, "01  REQUEST + ORCHESTRATOR", "UI → Google model → compare_prompt", PALETTE["ui"]),
         (2740, 280, 2980, 170, "02A  STANDALONE", "Shared PowerPoint skill + fixed render/review tools", PALETTE["agent"]),
         (2740, 490, 2980, 170, "02B  DEEP AGENT", "Same skill + harness tools + agent-picked specialists", PALETTE["comparison"]),
-        (6020, 325, 3880, 380, "03  COMPARE + SAVE", "Standalone PPTX + Deep Agent PPTX\nStructural comparison + skills/tools report", PALETTE["skills"]),
+        (6020, 325, 3880, 380, "03  COMPARE + SAVE", "Standalone PPTX + Deep Agent PPTX\nInline summary of skills and tools used", PALETTE["skills"]),
     ]
     for x, y, w, h, title, subtitle, accent in overview:
         parts.append(box(x, y, w, h, PANEL, accent, 17, 2))
@@ -308,9 +308,10 @@ def generate_architecture(rows: list[dict[str, object]]) -> str:
         "deck_agent/agent": PALETTE["agent"],
         "deck_agent/models": PALETTE["models"], "deck_agent/renderer": PALETTE["renderer"],
         "deck_agent/validation": PALETTE["renderer"], "deck_agent/cli": PALETTE["operations"],
-        "deck_agent/benchmark": PALETTE["operations"], "build_deck.mjs": PALETTE["renderer"],
+        "build_deck.mjs": PALETTE["renderer"],
     }
-    for index, (label, lane_rows) in enumerate(lanes):
+    for index, (lane_name, lane_rows) in enumerate(lanes):
+        label = f"{lane_name}  \u00b7  {len(lane_rows)} functions"
         x = lane_x0 + index * (lane_w + lane_gap)
         max_h = max(700, 65 + len(lane_rows) * (card_h + card_gap) + 28)
         parts.append(box(x, lane_y, lane_w, max_h, "#0d1c25", "#263e49", 17, 2))
@@ -342,7 +343,7 @@ def _node(x: int, y: int, w: int, h: int, title: str, lines: list[str], accent: 
 
 def generate_workflow() -> str:
     width, height = 9800, 4450
-    parts = svg_start("Execution workflow", "End-to-end user prompt flow through Standalone and Deep Agent, host rendering, review, and reports", width, height)
+    parts = svg_start("Execution workflow", "End-to-end user prompt flow through Standalone and Deep Agent, host rendering, review, and result summary", width, height)
     parts.extend([text(90, 92, "EXECUTION TRACE", 19, "#53d6bd", 760), text(90, 158, "One prompt · two agent setups · one shared PowerPoint skill", 42, INK, 760)])
     # Legend: every arrow uses the encoding stated here.
     parts.append('<path d="M95 230 H190" stroke="#b9cbd3" stroke-width="3" marker-end="url(#arrow)"/>')
@@ -354,7 +355,7 @@ def generate_workflow() -> str:
     parts.append(text(90, 292, "COMMON INPUT", 15, PALETTE["ui"], 760))
     parts.extend(_node(90, 315, 2600, 240, "Prompt interface + API", ["index.html → do_POST → compare_from_prompt", "Google key stays server-side"], PALETTE["ui"], "Input"))
     parts.extend(_node(3520, 315, 2600, 240, "One Google model instance", ["Same brief and model for both paths", "Provider: Google AI Studio"], PALETTE["service"], "Shared"))
-    parts.extend(_node(6950, 315, 2760, 240, "compare_prompt", ["Runs both independently", "Writes separate artifacts and reports"], PALETTE["comparison"], "Orchestrator"))
+    parts.extend(_node(6950, 315, 2760, 240, "compare_prompt", ["Runs both independently", "Saves two PPTX files; returns inline summary"], PALETTE["comparison"], "Orchestrator"))
     parts.append(arrow(2705, 435, 3500, 435))
     parts.append(arrow(6135, 435, 6930, 435))
 
@@ -403,18 +404,17 @@ def generate_workflow() -> str:
     parts.append(box(90, 2940, 9620, 900, "#101e26", "#314550", 22, 2))
     parts.append(text(125, 2990, "COMPARE + SAVE", 17, "#f1c46d", 760))
     output_nodes = [
-        ("Two PPTX files", "One independently generated deck per path", PALETTE["renderer"]),
-        ("comparison_<id>.md", "Structure metrics + human scorecard left blank", PALETTE["service"]),
-        ("skills_comparison_<id>.md", "Skills supplied/read + actual tools called", PALETTE["skills"]),
+        ("Standalone PPTX", "Shared PowerPoint skill + fixed application tools", PALETTE["agent"]),
+        ("Deep Agent PPTX", "Shared skill + harness-selected specialist skills", PALETTE["comparison"]),
     ]
     for i, (title, subtitle, accent) in enumerate(output_nodes):
-        x = 150 + i * 3180
-        parts.append(box(x, 3060, 3000, 500, CARD, accent, 15, 2))
+        x = 150 + i * 4780
+        parts.append(box(x, 3060, 4550, 500, CARD, accent, 15, 2))
         parts.append(text(x + 22, 3115, title, 19, accent, 750))
         for j, line in enumerate(wrap(subtitle, 58)):
             parts.append(text(x + 22, 3165 + j * 25, line, 15, MUTED, 500))
     parts.append(arrow(4900, 2845, 4900, 2920))
-    parts.append(text(90, 3910, "Automated review checks the PPTX package and structure. A person still needs to inspect both rendered decks side by side to score narrative and visual quality.", 15, MUTED, 450))
+    parts.append(text(90, 3910, "Structural review checks each PPTX package. Inspect both rendered decks side by side to compare narrative and visual quality.", 15, MUTED, 450))
     parts.append("</svg>")
     return "\n".join(parts)
 
@@ -440,8 +440,8 @@ def generate_comparison() -> str:
         ("Tools", "Two fixed tools: `render_presentation` and `review_presentation`.", "Harness filesystem tools and task/subagent delegation. No custom tools or extra middleware; no shell/execute backend."),
         ("DeckSpec flow", "Model calls the supplied renderer with the complete DeckSpec JSON.", "Agent writes DeckSpec via `write_file`; the host app parses the saved specification."),
         ("Render + review", "Agent calls render/review tools; host also checks the resulting PPTX.", "Host calls the shared renderer and `inspect_pptx`, then can return validation errors for repair."),
-        ("Usage report", "Lists skills supplied to the prompt and the fixed tools actually called.", "Lists skill files actually read, selected specialists and rationale, and harness tools actually called."),
-        ("Quality evidence", "Automated PPTX structure plus the same human review rubric.", "Same automated checks and human rubric; shared renderer keeps visual styling controlled."),
+        ("Run summary", "Interface shows output path, slide count, and fixed tools called.", "Interface shows output path, selected skills and rationale, and harness tools called."),
+        ("Quality evidence", "Structural PPTX review plus the same human review rubric.", "Same structural review and human rubric; shared renderer keeps visual styling controlled."),
         ("Current limit", "Tool calls do not prove the model followed every skill instruction.", "Harness offers existing tools; the model selects them but does not create new executable tools."),
     ]
     y = table_y + 84
@@ -468,7 +468,7 @@ def generate_comparison() -> str:
     summary = [
         "Deep Agent has autonomous specialist-skill selection and more harness capabilities; these create room for stronger planning and review, not a guarantee of better output.",
         "Both paths independently create content specifications; the same renderer controls the visual system for a fairer comparison.",
-        "Automated tests establish package/structure validity, not visual appeal. Human ratings remain blank until both rendered decks are reviewed side by side.",
+        "Structural review checks package integrity; a human scorecard captures narrative, evidence, visual hierarchy, and creativity after both decks are reviewed side by side.",
     ]
     for i, line in enumerate(summary):
         parts.append(text(115, y + 92 + i * 29, f"{i+1}.  {line}", 15, INK, 500))
@@ -562,7 +562,7 @@ def generate_analysis(rows: list[dict[str, object]]) -> str:
         "3. Standalone receives the shared skill text and fixed `render_presentation` / `review_presentation` tools.",
         "4. Deep Agent points its skill middleware at the maintained `.claude/skills` folder, reads the shared PowerPoint skill and any chosen specialists, and writes a DeckSpec using harness filesystem tools.",
         "5. The host app parses, renders, and inspects the Deep Agent's DeckSpec. On validation failure it returns feedback and retries up to three render attempts.",
-        "6. The app writes two PPTX files, a structural comparison, and a separate skills/tools usage report in `output/`.",
+        "6. The app saves two PPTX files; the interface displays paths, slide counts, tools used, and the Deep Agent skill-selection summary.",
         "",
         "## Skill inventory and selection",
         "",
@@ -576,7 +576,7 @@ def generate_analysis(rows: list[dict[str, object]]) -> str:
         "| `evidence-auditor` | — | Model selects 1–3 specialists | Verify claims, values, assumptions, calculations |",
         "| `visual-storyteller` | — | Model selects 1–3 specialists | Improve visual sequence and layout variety |",
         "",
-        "The usage report intentionally distinguishes skills supplied to Standalone from skill files actually read by Deep Agent. A read proves the instruction was loaded, not that the model followed every instruction.",
+        "The interface distinguishes skills supplied to Standalone from skill files actually read by Deep Agent. A read proves the instruction was loaded, not that the model followed every instruction.",
         "",
         "## Tool and permission boundary",
         "",
@@ -586,17 +586,17 @@ def generate_analysis(rows: list[dict[str, object]]) -> str:
         "| Deep Agent | Harness default filesystem tools and task/subagent delegation; no application-supplied tools or extra middleware | Host renders and inspects after DeckSpec write |",
         "| Deep Agent shell | Not configured | No host command execution or shell backend |",
         "",
-        "Deep Agent filesystem access is rooted in the project with virtual paths. `.env` reads and writes are denied, and writes are restricted to the run-specific DeckSpec path. The generated PPTX and reports are written by the host into `output/`.",
+        "Deep Agent filesystem access is rooted in the project with virtual paths. `.env` reads and writes are denied, and writes are restricted to the run-specific DeckSpec path. The two generated PPTX files are written by the host into `output/`.",
         "",
         "## Comparison and quality limits",
         "",
-        "Both paths share the user prompt, model instance, main skill, content contract, renderer, and PPTX inspector. Their DeckSpecs are generated independently. The live report records actual tool-call names and specialist skill reads. The deterministic benchmark tests graph assembly, tool loops, skill loading, rendering, and structural parity; it does not score language-model reasoning.",
+        "Both live paths share the user prompt, model instance, main skill, content contract, renderer, and PPTX inspector. Their DeckSpecs are generated independently. The UI summary records actual tool-call names and specialist skill reads; the quality rubric compares narrative, evidence, visual hierarchy, creativity, editability, and technical integrity.",
         "",
-        "The renderer standardizes the visual system and native PowerPoint objects, but it cannot establish that the Deep Agent produces better reasoning or prettier slides. The comparison report leaves a human 1–5 scorecard for narrative, evidence, visual hierarchy, editability, and technical integrity. Do not mark visual review complete unless both decks were opened/rendered and checked slide by slide.",
+        "The renderer standardizes the visual system and native PowerPoint objects, but it cannot establish that the Deep Agent produces better reasoning or prettier slides. Use the human 1–5 quality rubric to compare narrative, evidence, visual hierarchy, creativity, editability, and technical integrity after opening both decks.",
         "",
         "## Function-level map",
         "",
-        f"The architecture SVG lists **{len(rows)} named application functions**: Python runtime functions (excluding the test-only fake model helper) and named functions in the shared PptxGenJS renderer. Anonymous browser callbacks are shown in the UI notes but are not counted as named functions. Calls/callers below are statically resolved from source and therefore omit framework dispatch, decorators, dynamic `tool_calls`, and indirect callback invocation.",
+        f"The architecture SVG lists **{len(rows)} named application functions**: Python runtime functions and named functions in the shared PptxGenJS renderer. Anonymous browser callbacks are shown in the UI notes but are not counted as named functions. Calls/callers below are statically resolved from source and therefore omit framework dispatch, decorators, dynamic `tool_calls`, and indirect callback invocation.",
         "",
         "| Function | Source | Inputs | Output | Direct calls | Direct callers |",
         "| --- | --- | --- | --- | --- | --- |",
@@ -613,7 +613,7 @@ def generate_analysis(rows: list[dict[str, object]]) -> str:
         "- `project_maps.html` — self-contained interactive viewer with search, hover details, zoom controls, and drag-to-pan.",
         "- `project_architecture.svg` — system overview, skill/tool boundaries, and all named function nodes.",
         "- `execution_workflow.svg` — corrected solid/dashed/dotted legend and explicit Standalone/Deep Agent retry loops.",
-        "- `agent_comparison.svg` — A vs B comparison table covering setup, skills, tools, rendering, reports, and quality limits.",
+        "- `agent_comparison.svg` — A vs B comparison table covering setup, skills, tools, rendering, outputs, and quality limits.",
         "",
         "All three SVG files are self-contained XML with text and vector shapes; they do not embed raster images.",
         "",

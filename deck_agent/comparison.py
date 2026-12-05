@@ -24,16 +24,6 @@ STANDALONE_SKILLS = (
 )
 SHARED_DEEP_AGENT_SKILLS = {"powerpoint-generation", "source-research", "visual-review"}
 
-HARNESS_TOOL_DESCRIPTIONS = {
-    "read_file": "Read a skill, reference, brief, or project file.",
-    "write_file": "Write the Deep Agent's DeckSpec file.",
-    "edit_file": "Repair the DeckSpec after host validation feedback.",
-    "ls": "List files through the harness filesystem.",
-    "glob": "Find files through the harness filesystem.",
-    "grep": "Search project files through the harness filesystem.",
-    "task": "Delegate a focused subtask to a harness-managed subagent.",
-}
-
 
 def discover_skill_catalog(project_root: Path) -> dict[str, dict[str, str]]:
     """Read skill names and descriptions from project-local SKILL.md frontmatter."""
@@ -136,197 +126,6 @@ def _final_response(result: dict[str, Any]) -> str:
                 item.get("text", "") for item in content if isinstance(item, dict)
             ).strip()
     return ""
-
-
-def _tool_rows(calls: list[dict[str, Any]], *, standalone: bool) -> list[tuple[str, str, int]]:
-    counts: dict[str, int] = {}
-    for call in calls:
-        name = call["name"]
-        counts[name] = counts.get(name, 0) + 1
-    descriptions = {
-        "render_presentation": "Manually supplied Standalone tool: render an editable PPTX.",
-        "review_presentation": "Manually supplied Standalone tool: inspect the saved PPTX.",
-        **HARNESS_TOOL_DESCRIPTIONS,
-    }
-    return [
-        (name, descriptions.get(name, "Harness-provided tool called by the Deep Agent."), count)
-        for name, count in counts.items()
-    ]
-
-
-def _comparison_report(
-    prompt: str,
-    standalone: dict[str, Any],
-    deep: dict[str, Any],
-    selection: dict[str, Any],
-    usage_path: str,
-) -> str:
-    left = standalone["review"]
-    right = deep["review"]
-    safe_prompt = prompt.replace("|", "\\|").replace("\n", " ")
-    safe_summary = selection["rationale"].replace("|", "\\|").replace("\n", " ")
-    specialists = ", ".join(f"`{item['id']}`" for item in selection["skills"]) or "none recorded"
-    return "\n".join(
-        [
-            "# Prompt-driven PowerPoint comparison",
-            "",
-            f"**Brief:** {safe_prompt}",
-            "",
-            "## Skill and tool setup",
-            "",
-            "- **Shared skill:** both paths receive the same `powerpoint-generation` skill.",
-            "- **Standalone:** a regular LangChain agent receives a fixed, manually supplied renderer and review tool.",
-            "- **Deep Agent:** uses LangChain Deep Agents' harness tools and skill middleware; no custom PowerPoint tools are passed to `create_deep_agent`.",
-            f"- **Additional Deep Agent skills read:** {specialists}.",
-            f"- **Deep Agent's skill/tool summary:** {safe_summary}",
-            "",
-            "## Structural output comparison",
-            "",
-            "| Check | Standalone | Deep Agent |",
-            "| --- | ---: | ---: |",
-            f"| Valid PPTX package | {'PASS' if left['valid'] else 'FAIL'} | {'PASS' if right['valid'] else 'FAIL'} |",
-            f"| Slides | {left.get('slide_count', 0)} | {right.get('slide_count', 0)} |",
-            f"| Native charts | {left.get('chart_part_count', 0)} | {right.get('chart_part_count', 0)} |",
-            f"| Slides with native tables | {left.get('table_slide_count', 0)} | {right.get('table_slide_count', 0)} |",
-            f"| Speaker notes parts | {left.get('notes_slide_count', 0)} | {right.get('notes_slide_count', 0)} |",
-            f"| Bounds warnings | {left.get('shape_bounds_warnings', 0)} | {right.get('shape_bounds_warnings', 0)} |",
-            "",
-            "## What this comparison measures",
-            "",
-            "Both paths receive the same user brief, Google model instance, main PowerPoint skill, and renderer. Each path creates its own DeckSpec. The Standalone agent uses its fixed renderer/review toolset; the Deep Agent relies on its built-in planning, filesystem, skill-loading, and delegation capabilities, while the application renders and inspects its saved DeckSpec.",
-            "",
-            "These checks establish package and structure parity. They do not score narrative quality or visual appearance. The same renderer holds slide styling constant, and the human scorecard below is intentionally blank until a person inspects both decks.",
-            "",
-            "## Human quality scorecard (1 = weak, 5 = strong)",
-            "",
-            "| Category | Standalone | Deep Agent | Review criteria |",
-            "| --- | ---: | ---: | --- |",
-            "| Narrative | — | — | Clear sequence from opening to decision |",
-            "| Evidence | — | — | Brief fidelity, units, and labeled assumptions |",
-            "| Visual hierarchy | — | — | Readable titles, exhibits, spacing, and consistency |",
-            "| Editability | — | — | Native editable text, charts, and tables |",
-            "| Technical integrity | — | — | Valid package, expected slides, sources, and notes |",
-            "",
-            "## Saved files",
-            "",
-            f"- Standalone: `{standalone['path']}`",
-            f"- Deep Agent: `{deep['path']}`",
-            f"- Skills and tools actually used: `{usage_path}`",
-            "",
-        ]
-    )
-
-
-def _skills_and_tools_report(
-    prompt: str,
-    standalone_calls: list[dict[str, Any]],
-    deep_calls: list[dict[str, Any]],
-    deep_skills: list[str],
-    selection_summary: str,
-    standalone_path: str,
-    deep_path: str,
-    skill_catalog: dict[str, dict[str, str]],
-) -> str:
-    safe_prompt = prompt.replace("|", "\\|").replace("\n", " ")
-    standalone_skills = [
-        ("powerpoint-generation", ".claude/skills/powerpoint-generation/SKILL.md", "Main generation instructions loaded into the Standalone system prompt."),
-        ("content contract", ".claude/skills/powerpoint-generation/references/content_contract.md", "DeckSpec shape and supported slide layouts supplied to the Standalone agent."),
-        ("source-research", ".claude/skills/source-research/SKILL.md", "Research and source-handling guidance loaded into the prompt."),
-        ("visual-review", ".claude/skills/visual-review/SKILL.md", "Review guidance loaded into the prompt."),
-    ]
-    paths = {skill_id: item["path"] for skill_id, item in skill_catalog.items()}
-    paths["powerpoint-generation/references/content_contract.md"] = (
-        ".claude/skills/powerpoint-generation/references/content_contract.md"
-    )
-    labels = {skill_id: item["label"] for skill_id, item in skill_catalog.items()}
-    labels.update({
-        "powerpoint-generation": "Main PowerPoint generation skill",
-        "source-research": "Research/source skill",
-        "visual-review": "Review skill",
-        "powerpoint-generation/references/content_contract.md": "DeckSpec content contract",
-    })
-
-    def tool_table(calls: list[dict[str, Any]], *, standalone: bool) -> list[str]:
-        rows = _tool_rows(calls, standalone=standalone)
-        if not rows:
-            return ["| — | No tool call was recorded. | 0 |"]
-        return [f"| `{name}` | {description} | {count} |" for name, description, count in rows]
-
-    standalone_tool_rows = tool_table(standalone_calls, standalone=True)
-    deep_tool_rows = tool_table(deep_calls, standalone=False)
-    deep_skill_rows = []
-    for skill_id in deep_skills:
-        if skill_id == "powerpoint-generation/references/content_contract.md":
-            description = "Supporting contract read by the Deep Agent through the harness filesystem."
-        elif skill_id in skill_catalog:
-            description = skill_catalog[skill_id]["description"]
-        else:
-            description = "Shared skill instructions read through the harness filesystem."
-        deep_skill_rows.append(
-            f"| `{skill_id}` | `{paths[skill_id]}` | {labels[skill_id]} {description} |"
-        )
-    if not deep_skill_rows:
-        deep_skill_rows.append("| — | — | No SKILL.md read was observed in the tool-call trace. |")
-    specialist_ids = [
-        skill_id for skill_id in deep_skills
-        if skill_id in skill_catalog and skill_id not in SHARED_DEEP_AGENT_SKILLS
-    ]
-    safe_summary = selection_summary.replace("|", "\\|").replace("\n", " ")[:1800]
-    specialist_lines = [
-        f"- `{skill_id}` — {skill_catalog[skill_id]['description']}" for skill_id in specialist_ids
-    ]
-    if not specialist_lines:
-        specialist_lines = ["- No additional specialist skill was read."]
-
-    return "\n".join(
-        [
-            "# Skills and tools used by each generation path",
-            "",
-            f"**Brief:** {safe_prompt}",
-            "",
-            "Tool use below is extracted from each agent's actual tool-call messages. The Deep Agent skill list is based on observed `read_file` calls, so it records which instructions were loaded, not a guarantee that every instruction was followed.",
-            "",
-            "## Standalone",
-            "",
-            "### Skills supplied to the agent",
-            "",
-            "| Skill or reference | Project file | Role |",
-            "| --- | --- | --- |",
-            *[f"| `{name}` | `{path}` | {role} |" for name, path, role in standalone_skills],
-            "",
-            "### Fixed tools actually called",
-            "",
-            "| Tool | Purpose | Calls |",
-            "| --- | --- | ---: |",
-            *standalone_tool_rows,
-            "",
-            "## LangChain Deep Agent",
-            "",
-            "### Skills actually read through the harness",
-            "",
-            "| Skill | Project file | Purpose |",
-            "| --- | --- | --- |",
-            *deep_skill_rows,
-            "",
-            "### Additional specialist skills selected by the Deep Agent",
-            "",
-            *specialist_lines,
-            "",
-            f"**Selection explanation from the agent's final message:** {safe_summary or 'No separate rationale was returned.'}",
-            "",
-            "### Harness tools actually called",
-            "",
-            "| Built-in tool | Purpose | Calls |",
-            "| --- | --- | ---: |",
-            *deep_tool_rows,
-            "",
-            "The Deep Agent receives the harness's default filesystem and subagent/task capabilities. No custom PowerPoint tool or optional planning middleware is passed to `create_deep_agent`. The host application renders the DeckSpec and performs the structural review after the Deep Agent writes it.",
-            "",
-            f"**Standalone deck:** `{standalone_path}`",
-            f"**Deep Agent deck:** `{deep_path}`",
-            "",
-        ]
-    )
 
 
 def _specialist_skill_records(
@@ -498,25 +297,6 @@ def compare_prompt(
         "message_count": len(deep_result.get("messages", [])),
     }
 
-    usage_path = Path("output") / f"skills_comparison_{run_id}.md"
-    comparison_path = Path("output") / f"comparison_{run_id}.md"
-    (root / usage_path).write_text(
-        _skills_and_tools_report(
-            prompt,
-            standalone_calls,
-            deep_calls,
-            deep_skills,
-            selection["rationale"],
-            standalone_path.as_posix(),
-            deep_path.as_posix(),
-            skill_catalog,
-        ),
-        encoding="utf-8",
-    )
-    (root / comparison_path).write_text(
-        _comparison_report(prompt, standalone, deep, selection, usage_path.as_posix()),
-        encoding="utf-8",
-    )
     return {
         "standalone": {
             **standalone,
@@ -529,6 +309,4 @@ def compare_prompt(
             "tools_used": list(dict.fromkeys(call["name"] for call in deep_calls)),
         },
         "deep_agent_skill_selection": selection,
-        "comparison_path": comparison_path.as_posix(),
-        "skills_comparison_path": usage_path.as_posix(),
     }

@@ -17,16 +17,11 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-  "pytest>=8.3",
   "ruff>=0.9",
 ]
 
 [tool.hatch.build.targets.wheel]
 packages = ["deck_agent"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-ra"
 
 [tool.ruff]
 line-length = 100

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9800 4450" role="img" aria-labelledby="title desc">
 <title id="title">Execution workflow</title>
-<desc id="desc">End-to-end user prompt flow through Standalone and Deep Agent, host rendering, review, and reports</desc>
+<desc id="desc">End-to-end user prompt flow through Standalone and Deep Agent, host rendering, review, and result summary</desc>
 <defs>
 <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker>
 <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker>
@@ -34,14 +34,14 @@
 <text x="3546" y="411" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Same brief and model for both paths</text>
 <text x="3546" y="474" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Provider: Google AI Studio</text>
 </g>
-<g class="hover-node" tabindex="0" data-search="compare_prompt runs both independently writes separate artifacts and reports orchestrator">
-<title>compare_prompt — Runs both independently; Writes separate artifacts and reports</title>
+<g class="hover-node" tabindex="0" data-search="compare_prompt runs both independently saves two pptx files; returns inline summary orchestrator">
+<title>compare_prompt — Runs both independently; Saves two PPTX files; returns inline summary</title>
 <rect x="6950" y="315" width="2760" height="240" rx="20" fill="#10212b" stroke="#5dd5e8" stroke-width="3"/>
 <rect x="6950" y="315" width="9" height="240" rx="4" fill="#5dd5e8"/>
 <text x="6976" y="347" fill="#5dd5e8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">ORCHESTRATOR</text>
 <text x="6976" y="381" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">compare_prompt</text>
 <text x="6976" y="411" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Runs both independently</text>
-<text x="6976" y="474" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Writes separate artifacts and reports</text>
+<text x="6976" y="474" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Saves two PPTX files; returns inline summary</text>
 </g>
 <path d="M2705 435 L3500 435" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
 <path d="M6135 435 L6930 435" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
@@ -136,15 +136,12 @@
 <text x="6460" y="2693" fill="#f1c46d" font-size="15" font-weight="700" font-family="Inter, Segoe UI, Arial, sans-serif">invalid DeckSpec / PPTX → repair → render again (max 3 attempts)</text>
 <rect x="90" y="2940" width="9620" height="900" rx="22" fill="#101e26" stroke="#314550" stroke-width="2"/>
 <text x="125" y="2990" fill="#f1c46d" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">COMPARE + SAVE</text>
-<rect x="150" y="3060" width="3000" height="500" rx="15" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<text x="172" y="3115" fill="#8de3a8" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Two PPTX files</text>
-<text x="172" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">One independently generated deck per path</text>
-<rect x="3330" y="3060" width="3000" height="500" rx="15" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
-<text x="3352" y="3115" fill="#72b5ff" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">comparison_&lt;id&gt;.md</text>
-<text x="3352" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Structure metrics + human scorecard left blank</text>
-<rect x="6510" y="3060" width="3000" height="500" rx="15" fill="#132834" stroke="#f1c46d" stroke-width="2"/>
-<text x="6532" y="3115" fill="#f1c46d" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">skills_comparison_&lt;id&gt;.md</text>
-<text x="6532" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Skills supplied/read + actual tools called</text>
+<rect x="150" y="3060" width="4550" height="500" rx="15" fill="#132834" stroke="#c0a0ff" stroke-width="2"/>
+<text x="172" y="3115" fill="#c0a0ff" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Standalone PPTX</text>
+<text x="172" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Shared PowerPoint skill + fixed application tools</text>
+<rect x="4930" y="3060" width="4550" height="500" rx="15" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
+<text x="4952" y="3115" fill="#5dd5e8" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Deep Agent PPTX</text>
+<text x="4952" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Shared skill + harness-selected specialist skills</text>
 <path d="M4900 2845 L4900 2920" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
-<text x="90" y="3910" fill="#a4b8c2" font-size="15" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">Automated review checks the PPTX package and structure. A person still needs to inspect both rendered decks side by side to score narrative and visual quality.</text>
+<text x="90" y="3910" fill="#a4b8c2" font-size="15" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">Structural review checks each PPTX package. Inspect both rendered decks side by side to compare narrative and visual quality.</text>
 </svg>

@@ -3,8 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:benchmark": "node .claude/skills/powerpoint-generation/scripts/build_deck.mjs --spec samples/benchmark/deck.json --output output/standalone_skill.pptx",
-    "test": "node --test tests/renderer.test.mjs tests/ui-example.test.mjs"
+    "build:sample": "node .claude/skills/powerpoint-generation/scripts/build_deck.mjs --spec samples/example/deck.json --output output/sample.pptx"
   },
   "dependencies": {
     "pptxgenjs": "^4.0.1"

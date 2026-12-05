@@ -34,7 +34,7 @@
 <path d="M0 0H10000V14H0Z" fill="#53d6bd"/>
 <text x="80" y="85" fill="#53d6bd" font-size="19" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">NORTHSTAR  /  POWERPOINT STUDIO</text>
 <text x="80" y="150" fill="#eef6f7" font-size="42" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">Project architecture · harness boundaries · function map</text>
-<text x="80" y="195" fill="#a4b8c2" font-size="18" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">62 named runtime functions · larger labels · compact canvas · hover any function for its full call summary</text>
+<text x="80" y="195" fill="#a4b8c2" font-size="18" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">53 named runtime functions · larger labels · compact canvas · hover any function for its full call summary</text>
 <rect x="80" y="325" width="2380" height="170" rx="17" fill="#10212b" stroke="#53d6bd" stroke-width="2"/>
 <text x="100" y="364" fill="#53d6bd" font-size="18" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">01  REQUEST + ORCHESTRATOR</text>
 <text x="100" y="407" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">UI → Google model → compare_prompt</text>
@@ -47,7 +47,7 @@
 <rect x="6020" y="325" width="3880" height="380" rx="17" fill="#10212b" stroke="#f1c46d" stroke-width="2"/>
 <text x="6040" y="364" fill="#f1c46d" font-size="18" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">03  COMPARE + SAVE</text>
 <text x="6040" y="407" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Standalone PPTX + Deep Agent PPTX</text>
-<text x="6040" y="433" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Structural comparison + skills/tools report</text>
+<text x="6040" y="433" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Inline summary of skills and tools used</text>
 <path d="M2470 410 L2710 355" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#architecture-arrow-teal)"/>
 <path d="M2470 430 L2710 575" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#architecture-arrow-teal)"/>
 <path d="M5740 355 L5990 410" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#architecture-arrow-teal)"/>
@@ -62,18 +62,18 @@
 <text x="2656" y="840" fill="#a4b8c2" font-size="13" font-weight="600" font-family="Inter, Segoe UI, Arial, sans-serif">agents + skills</text>
 <circle cx="5190" cy="835" r="6" fill="#8de3a8"/>
 <text x="5206" y="840" fill="#a4b8c2" font-size="13" font-weight="600" font-family="Inter, Segoe UI, Arial, sans-serif">spec + renderer + operations</text>
-<rect x="80" y="865" width="3230" height="4357" rx="17" fill="#0d1c25" stroke="#263e49" stroke-width="2"/>
+<rect x="80" y="865" width="3230" height="3701" rx="17" fill="#0d1c25" stroke="#263e49" stroke-width="2"/>
 <path d="M98 869 H3292" stroke="#53d6bd" stroke-width="5"/>
-<text x="98" y="903" fill="#53d6bd" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">REQUEST + COMPARISON  ·  24 functions</text>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/comparison.discover_skill_catalog project_root: path returns dict[str, dict[str, str]] metadata_value run_benchmark, compare_prompt">
-<title>deck_agent/comparison.discover_skill_catalog | IN: project_root: Path | OUT: returns dict[str, dict[str, str]] | CALLS: metadata_value | CALLED BY: run_benchmark, compare_prompt</title>
+<text x="98" y="903" fill="#53d6bd" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">REQUEST + COMPARISON  ·  22 functions</text>
+<g class="function-node hover-node" tabindex="0" data-search="deck_agent/comparison.discover_skill_catalog project_root: path returns dict[str, dict[str, str]] metadata_value compare_prompt">
+<title>deck_agent/comparison.discover_skill_catalog | IN: project_root: Path | OUT: returns dict[str, dict[str, str]] | CALLS: metadata_value | CALLED BY: compare_prompt</title>
 <rect x="95" y="920" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
 <circle cx="112" cy="940" r="5" fill="#5dd5e8"/>
 <text x="127" y="947" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/comparison.discover_skill_catalog</text>
 <text x="111" y="975" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · project_root: Path</text>
 <text x="111" y="994" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, dict[str, str]]</text>
 <text x="111" y="1013" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · metadata_value</text>
-<text x="111" y="1032" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · run_benchmark, compare_prompt</text>
+<text x="111" y="1032" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · compare_prompt</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/comparison.discover_skill_catalog.metadata_value key: str, source: str returns str — discover_skill_catalog">
 <title>deck_agent/comparison.discover_skill_catalog.metadata_value | IN: key: str, source: str | OUT: returns str | CALLS: — | CALLED BY: discover_skill_catalog</title>
@@ -145,185 +145,145 @@
 <text x="111" y="2161" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
 <text x="111" y="2180" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · compare_prompt</text>
 </g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/comparison._tool_rows calls: list[dict[str, any]], standalone: bool returns list[tuple[str, str, int]] — tool_table">
-<title>deck_agent/comparison._tool_rows | IN: calls: list[dict[str, Any]], standalone: bool | OUT: returns list[tuple[str, str, int]] | CALLS: — | CALLED BY: tool_table</title>
-<rect x="95" y="2232" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
-<circle cx="112" cy="2252" r="5" fill="#5dd5e8"/>
-<text x="127" y="2259" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/comparison._tool_rows</text>
-<text x="111" y="2287" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · calls: list[dict[str, Any]], standalone: bool</text>
-<text x="111" y="2306" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns list[tuple[str, str, int]]</text>
-<text x="111" y="2325" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="2344" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · tool_table</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/comparison._comparison_report prompt: str, standalone: dict[str, any], deep: dict[str, any], selection: dict[str, any], usage_path: str returns str — compare_prompt">
-<title>deck_agent/comparison._comparison_report | IN: prompt: str, standalone: dict[str, Any], deep: dict[str, Any], selection: dict[str, Any], usage_path: str | OUT: returns str | CALLS: — | CALLED BY: compare_prompt</title>
-<rect x="95" y="2396" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
-<circle cx="112" cy="2416" r="5" fill="#5dd5e8"/>
-<text x="127" y="2423" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/comparison._comparison_report</text>
-<text x="111" y="2451" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · prompt: str, standalone: dict[str, Any], deep: dict[str, Any], selection: dict[str, Any], usage_path: str</text>
-<text x="111" y="2470" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns str</text>
-<text x="111" y="2489" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="2508" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · compare_prompt</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/comparison._skills_and_tools_report prompt: str, standalone_calls: list[dict[str, any]], deep_calls: list[dict[str, any]], deep_skills: list[str], selection_summary: str, standalone_path: str, deep_path: str, skill_catalog: dict[str, dict[str, str]] returns str tool_table compare_prompt">
-<title>deck_agent/comparison._skills_and_tools_report | IN: prompt: str, standalone_calls: list[dict[str, Any]], deep_calls: list[dict[str, Any]], deep_skills: list[str], selection_summary: str, standalone_path: str, deep_path: str, skill_catalog: dict[str, dict[str, str]] | OUT: returns str | CALLS: tool_table | CALLED BY: compare_prompt</title>
-<rect x="95" y="2560" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
-<circle cx="112" cy="2580" r="5" fill="#5dd5e8"/>
-<text x="127" y="2587" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/comparison._skills_and_tools_report</text>
-<text x="111" y="2615" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · prompt: str, standalone_calls: list[dict[str, Any]], deep_calls: list[dict[str, Any]], deep_skills: list[str], selection_summary: str, standalone_path: str, deep_path: str, skill_catalog: dict[str, dict[str, str]]</text>
-<text x="111" y="2634" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns str</text>
-<text x="111" y="2653" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · tool_table</text>
-<text x="111" y="2672" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · compare_prompt</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/comparison._skills_and_tools_report.tool_table calls: list[dict[str, any]], standalone: bool returns list[str] _tool_rows _skills_and_tools_report">
-<title>deck_agent/comparison._skills_and_tools_report.tool_table | IN: calls: list[dict[str, Any]], standalone: bool | OUT: returns list[str] | CALLS: _tool_rows | CALLED BY: _skills_and_tools_report</title>
-<rect x="95" y="2724" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
-<circle cx="112" cy="2744" r="5" fill="#5dd5e8"/>
-<text x="127" y="2751" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/comparison._skills_and_tools_report.tool_table</text>
-<text x="111" y="2779" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · calls: list[dict[str, Any]], standalone: bool</text>
-<text x="111" y="2798" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns list[str]</text>
-<text x="111" y="2817" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _tool_rows</text>
-<text x="111" y="2836" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · _skills_and_tools_report</text>
-</g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/comparison._specialist_skill_records skills_read: list[str], skill_catalog: dict[str, dict[str, str]] returns list[dict[str, str]] — compare_prompt">
 <title>deck_agent/comparison._specialist_skill_records | IN: skills_read: list[str], skill_catalog: dict[str, dict[str, str]] | OUT: returns list[dict[str, str]] | CALLS: — | CALLED BY: compare_prompt</title>
-<rect x="95" y="2888" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
-<circle cx="112" cy="2908" r="5" fill="#5dd5e8"/>
-<text x="127" y="2915" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/comparison._specialist_skill_records</text>
-<text x="111" y="2943" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · skills_read: list[str], skill_catalog: dict[str, dict[str, str]]</text>
-<text x="111" y="2962" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns list[dict[str, str]]</text>
-<text x="111" y="2981" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="3000" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · compare_prompt</text>
+<rect x="95" y="2232" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
+<circle cx="112" cy="2252" r="5" fill="#5dd5e8"/>
+<text x="127" y="2259" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/comparison._specialist_skill_records</text>
+<text x="111" y="2287" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · skills_read: list[str], skill_catalog: dict[str, dict[str, str]]</text>
+<text x="111" y="2306" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns list[dict[str, str]]</text>
+<text x="111" y="2325" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="111" y="2344" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · compare_prompt</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/comparison._run_deep_agent agent: any, prompt: str, root: path, spec_path: path, output_path: path returns tuple[dict[str, any], dict[str, any], list[dict[str, any]], list[str]] parse_deck_spec_json, render_spec, inspect_pptx, _message_tool_calls, _skills_read_by_agent compare_prompt">
 <title>deck_agent/comparison._run_deep_agent | IN: agent: Any, prompt: str, root: Path, spec_path: Path, output_path: Path | OUT: returns tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]], list[str]] | CALLS: parse_deck_spec_json, render_spec, inspect_pptx, _message_tool_calls, _skills_read_by_agent | CALLED BY: compare_prompt</title>
-<rect x="95" y="3052" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
-<circle cx="112" cy="3072" r="5" fill="#5dd5e8"/>
-<text x="127" y="3079" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/comparison._run_deep_agent</text>
-<text x="111" y="3107" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · agent: Any, prompt: str, root: Path, spec_path: Path, output_path: Path</text>
-<text x="111" y="3126" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]], list[str]]</text>
-<text x="111" y="3145" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · parse_deck_spec_json, render_spec, inspect_pptx, _message_tool_calls, _skills_read_by_agent</text>
-<text x="111" y="3164" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · compare_prompt</text>
+<rect x="95" y="2396" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
+<circle cx="112" cy="2416" r="5" fill="#5dd5e8"/>
+<text x="127" y="2423" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/comparison._run_deep_agent</text>
+<text x="111" y="2451" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · agent: Any, prompt: str, root: Path, spec_path: Path, output_path: Path</text>
+<text x="111" y="2470" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]], list[str]]</text>
+<text x="111" y="2489" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · parse_deck_spec_json, render_spec, inspect_pptx, _message_tool_calls, _skills_read_by_agent</text>
+<text x="111" y="2508" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · compare_prompt</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/comparison.compare_prompt prompt: str, model: any, project_root: path returns dict[str, any] discover_skill_catalog, create_standalone_agent, _named_run, _message_tool_calls, inspect_pptx, create_presentation_agent, _run_deep_agent, _final_re… compare_from_prompt">
 <title>deck_agent/comparison.compare_prompt | IN: prompt: str, model: Any, project_root: Path | OUT: returns dict[str, Any] | CALLS: discover_skill_catalog, create_standalone_agent, _named_run, _message_tool_calls, inspect_pptx, create_presentation_agent, _run_deep_agent, _final_re… | CALLED BY: compare_from_prompt</title>
-<rect x="95" y="3216" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
-<circle cx="112" cy="3236" r="5" fill="#5dd5e8"/>
-<text x="127" y="3243" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/comparison.compare_prompt</text>
-<text x="111" y="3271" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · prompt: str, model: Any, project_root: Path</text>
-<text x="111" y="3290" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, Any]</text>
-<text x="111" y="3309" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · discover_skill_catalog, create_standalone_agent, _named_run, _message_tool_calls, inspect_pptx, create_presentation_agent, _run_deep_agent, _final_re…</text>
-<text x="111" y="3328" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · compare_from_prompt</text>
+<rect x="95" y="2560" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
+<circle cx="112" cy="2580" r="5" fill="#5dd5e8"/>
+<text x="127" y="2587" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/comparison.compare_prompt</text>
+<text x="111" y="2615" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · prompt: str, model: Any, project_root: Path</text>
+<text x="111" y="2634" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, Any]</text>
+<text x="111" y="2653" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · discover_skill_catalog, create_standalone_agent, _named_run, _message_tool_calls, inspect_pptx, create_presentation_agent, _run_deep_agent, _final_re…</text>
+<text x="111" y="2672" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · compare_from_prompt</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/providers.resolve_api_key provider: str, submitted_key: str / none returns str — main, compare_from_prompt">
 <title>deck_agent/providers.resolve_api_key | IN: provider: str, submitted_key: str / None | OUT: returns str | CALLS: — | CALLED BY: main, compare_from_prompt</title>
-<rect x="95" y="3380" width="3200" height="154" rx="12" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
-<circle cx="112" cy="3400" r="5" fill="#72b5ff"/>
-<text x="127" y="3407" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/providers.resolve_api_key</text>
-<text x="111" y="3435" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · provider: str, submitted_key: str / None</text>
-<text x="111" y="3454" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns str</text>
-<text x="111" y="3473" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="3492" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main, compare_from_prompt</text>
+<rect x="95" y="2724" width="3200" height="154" rx="12" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
+<circle cx="112" cy="2744" r="5" fill="#72b5ff"/>
+<text x="127" y="2751" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/providers.resolve_api_key</text>
+<text x="111" y="2779" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · provider: str, submitted_key: str / None</text>
+<text x="111" y="2798" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns str</text>
+<text x="111" y="2817" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="111" y="2836" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main, compare_from_prompt</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/providers.create_chat_model provider: str, model_name: str, api_key: str returns any — main, compare_from_prompt">
 <title>deck_agent/providers.create_chat_model | IN: provider: str, model_name: str, api_key: str | OUT: returns Any | CALLS: — | CALLED BY: main, compare_from_prompt</title>
-<rect x="95" y="3544" width="3200" height="154" rx="12" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
-<circle cx="112" cy="3564" r="5" fill="#72b5ff"/>
-<text x="127" y="3571" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/providers.create_chat_model</text>
-<text x="111" y="3599" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · provider: str, model_name: str, api_key: str</text>
-<text x="111" y="3618" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns Any</text>
-<text x="111" y="3637" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="3656" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main, compare_from_prompt</text>
+<rect x="95" y="2888" width="3200" height="154" rx="12" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
+<circle cx="112" cy="2908" r="5" fill="#72b5ff"/>
+<text x="127" y="2915" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/providers.create_chat_model</text>
+<text x="111" y="2943" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · provider: str, model_name: str, api_key: str</text>
+<text x="111" y="2962" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns Any</text>
+<text x="111" y="2981" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="111" y="3000" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main, compare_from_prompt</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/service.compare_from_prompt prompt: str, provider: str, model_name: str, api_key: str, project_root: path returns dict[str, any] resolve_api_key, create_chat_model, compare_prompt do_post">
 <title>deck_agent/service.compare_from_prompt | IN: prompt: str, provider: str, model_name: str, api_key: str, project_root: Path | OUT: returns dict[str, Any] | CALLS: resolve_api_key, create_chat_model, compare_prompt | CALLED BY: do_POST</title>
-<rect x="95" y="3708" width="3200" height="154" rx="12" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
-<circle cx="112" cy="3728" r="5" fill="#72b5ff"/>
-<text x="127" y="3735" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/service.compare_from_prompt</text>
-<text x="111" y="3763" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · prompt: str, provider: str, model_name: str, api_key: str, project_root: Path</text>
-<text x="111" y="3782" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, Any]</text>
-<text x="111" y="3801" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · resolve_api_key, create_chat_model, compare_prompt</text>
-<text x="111" y="3820" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · do_POST</text>
+<rect x="95" y="3052" width="3200" height="154" rx="12" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
+<circle cx="112" cy="3072" r="5" fill="#72b5ff"/>
+<text x="127" y="3079" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/service.compare_from_prompt</text>
+<text x="111" y="3107" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · prompt: str, provider: str, model_name: str, api_key: str, project_root: Path</text>
+<text x="111" y="3126" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, Any]</text>
+<text x="111" y="3145" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · resolve_api_key, create_chat_model, compare_prompt</text>
+<text x="111" y="3164" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · do_POST</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.make_handler project_root: path returns handler — serve">
 <title>deck_agent/ui.make_handler | IN: project_root: Path | OUT: returns Handler | CALLS: — | CALLED BY: serve</title>
-<rect x="95" y="3872" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="3892" r="5" fill="#53d6bd"/>
-<text x="127" y="3899" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler</text>
-<text x="111" y="3927" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · project_root: Path</text>
-<text x="111" y="3946" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns Handler</text>
-<text x="111" y="3965" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="3984" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · serve</text>
+<rect x="95" y="3216" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="3236" r="5" fill="#53d6bd"/>
+<text x="127" y="3243" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler</text>
+<text x="111" y="3271" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · project_root: Path</text>
+<text x="111" y="3290" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns Handler</text>
+<text x="111" y="3309" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="111" y="3328" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · serve</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.make_handler.handler.log_message self, format_string, *args side effects / completion — —">
 <title>deck_agent/ui.make_handler.Handler.log_message | IN: self, format_string, *args | OUT: side effects / completion | CALLS: — | CALLED BY: —</title>
-<rect x="95" y="4036" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="4056" r="5" fill="#53d6bd"/>
-<text x="127" y="4063" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler.log_message</text>
-<text x="111" y="4091" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self, format_string, *args</text>
-<text x="111" y="4110" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
-<text x="111" y="4129" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="4148" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
+<rect x="95" y="3380" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="3400" r="5" fill="#53d6bd"/>
+<text x="127" y="3407" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler.log_message</text>
+<text x="111" y="3435" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self, format_string, *args</text>
+<text x="111" y="3454" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
+<text x="111" y="3473" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="111" y="3492" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.make_handler.handler._send self, status: int, body: bytes, content_type: str, extra_headers side effects / completion — _send_json, do_get">
 <title>deck_agent/ui.make_handler.Handler._send | IN: self, status: int, body: bytes, content_type: str, extra_headers | OUT: side effects / completion | CALLS: — | CALLED BY: _send_json, do_GET</title>
-<rect x="95" y="4200" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="4220" r="5" fill="#53d6bd"/>
-<text x="127" y="4227" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler._send</text>
-<text x="111" y="4255" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self, status: int, body: bytes, content_type: str, extra_headers</text>
-<text x="111" y="4274" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
-<text x="111" y="4293" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="4312" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · _send_json, do_GET</text>
+<rect x="95" y="3544" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="3564" r="5" fill="#53d6bd"/>
+<text x="127" y="3571" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler._send</text>
+<text x="111" y="3599" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self, status: int, body: bytes, content_type: str, extra_headers</text>
+<text x="111" y="3618" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
+<text x="111" y="3637" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="111" y="3656" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · _send_json, do_GET</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.make_handler.handler._send_json self, status: int, data: dict side effects / completion _send do_get, do_post">
 <title>deck_agent/ui.make_handler.Handler._send_json | IN: self, status: int, data: dict | OUT: side effects / completion | CALLS: _send | CALLED BY: do_GET, do_POST</title>
-<rect x="95" y="4364" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="4384" r="5" fill="#53d6bd"/>
-<text x="127" y="4391" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler._send_json</text>
-<text x="111" y="4419" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self, status: int, data: dict</text>
-<text x="111" y="4438" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
-<text x="111" y="4457" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _send</text>
-<text x="111" y="4476" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · do_GET, do_POST</text>
+<rect x="95" y="3708" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="3728" r="5" fill="#53d6bd"/>
+<text x="127" y="3735" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler._send_json</text>
+<text x="111" y="3763" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self, status: int, data: dict</text>
+<text x="111" y="3782" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
+<text x="111" y="3801" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _send</text>
+<text x="111" y="3820" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · do_GET, do_POST</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.make_handler.handler.do_get self side effects / completion _send, _send_json —">
 <title>deck_agent/ui.make_handler.Handler.do_GET | IN: self | OUT: side effects / completion | CALLS: _send, _send_json | CALLED BY: —</title>
-<rect x="95" y="4528" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="4548" r="5" fill="#53d6bd"/>
-<text x="127" y="4555" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler.do_GET</text>
-<text x="111" y="4583" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self</text>
-<text x="111" y="4602" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
-<text x="111" y="4621" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _send, _send_json</text>
-<text x="111" y="4640" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
+<rect x="95" y="3872" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="3892" r="5" fill="#53d6bd"/>
+<text x="127" y="3899" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler.do_GET</text>
+<text x="111" y="3927" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self</text>
+<text x="111" y="3946" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
+<text x="111" y="3965" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _send, _send_json</text>
+<text x="111" y="3984" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.make_handler.handler.do_post self side effects / completion _send_json, compare_from_prompt —">
 <title>deck_agent/ui.make_handler.Handler.do_POST | IN: self | OUT: side effects / completion | CALLS: _send_json, compare_from_prompt | CALLED BY: —</title>
-<rect x="95" y="4692" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="4712" r="5" fill="#53d6bd"/>
-<text x="127" y="4719" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler.do_POST</text>
-<text x="111" y="4747" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self</text>
-<text x="111" y="4766" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
-<text x="111" y="4785" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _send_json, compare_from_prompt</text>
-<text x="111" y="4804" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
+<rect x="95" y="4036" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="4056" r="5" fill="#53d6bd"/>
+<text x="127" y="4063" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler.do_POST</text>
+<text x="111" y="4091" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self</text>
+<text x="111" y="4110" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
+<text x="111" y="4129" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _send_json, compare_from_prompt</text>
+<text x="111" y="4148" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.serve host: str, port: int side effects / completion make_handler main, main">
 <title>deck_agent/ui.serve | IN: host: str, port: int | OUT: side effects / completion | CALLS: make_handler | CALLED BY: main, main</title>
-<rect x="95" y="4856" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="4876" r="5" fill="#53d6bd"/>
-<text x="127" y="4883" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.serve</text>
-<text x="111" y="4911" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · host: str, port: int</text>
-<text x="111" y="4930" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
-<text x="111" y="4949" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · make_handler</text>
-<text x="111" y="4968" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main, main</text>
+<rect x="95" y="4200" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="4220" r="5" fill="#53d6bd"/>
+<text x="127" y="4227" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.serve</text>
+<text x="111" y="4255" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · host: str, port: int</text>
+<text x="111" y="4274" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
+<text x="111" y="4293" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · make_handler</text>
+<text x="111" y="4312" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main, main</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.main none side effects / completion serve —">
 <title>deck_agent/ui.main | IN: none | OUT: side effects / completion | CALLS: serve | CALLED BY: —</title>
-<rect x="95" y="5020" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="5040" r="5" fill="#53d6bd"/>
-<text x="127" y="5047" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.main</text>
-<text x="111" y="5075" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · none</text>
-<text x="111" y="5094" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
-<text x="111" y="5113" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · serve</text>
-<text x="111" y="5132" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
+<rect x="95" y="4364" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="4384" r="5" fill="#53d6bd"/>
+<text x="127" y="4391" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.main</text>
+<text x="111" y="4419" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · none</text>
+<text x="111" y="4438" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
+<text x="111" y="4457" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · serve</text>
+<text x="111" y="4476" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
 </g>
 <rect x="3365" y="865" width="3230" height="1077" rx="17" fill="#0d1c25" stroke="#263e49" stroke-width="2"/>
 <path d="M3383 869 H6577" stroke="#53d6bd" stroke-width="5"/>
@@ -368,334 +328,284 @@
 <text x="3396" y="1505" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · inspect_pptx</text>
 <text x="3396" y="1524" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
 </g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/agent.create_standalone_agent model: any, project_root: path, output_path: path, skill_prompt: str returns create_agent(model=model, tools=[make_render_tool(project_root, output_path), make_review_tool(proje… make_render_tool, make_review_tool run_benchmark, compare_prompt">
-<title>deck_agent/agent.create_standalone_agent | IN: model: Any, project_root: Path, output_path: Path, skill_prompt: str | OUT: returns create_agent(model=model, tools=[make_render_tool(project_root, output_path), make_review_tool(proje… | CALLS: make_render_tool, make_review_tool | CALLED BY: run_benchmark, compare_prompt</title>
+<g class="function-node hover-node" tabindex="0" data-search="deck_agent/agent.create_standalone_agent model: any, project_root: path, output_path: path, skill_prompt: str returns create_agent(model=model, tools=[make_render_tool(project_root, output_path), make_review_tool(proje… make_render_tool, make_review_tool compare_prompt">
+<title>deck_agent/agent.create_standalone_agent | IN: model: Any, project_root: Path, output_path: Path, skill_prompt: str | OUT: returns create_agent(model=model, tools=[make_render_tool(project_root, output_path), make_review_tool(proje… | CALLS: make_render_tool, make_review_tool | CALLED BY: compare_prompt</title>
 <rect x="3380" y="1576" width="3200" height="154" rx="12" fill="#132834" stroke="#c0a0ff" stroke-width="2"/>
 <circle cx="3397" cy="1596" r="5" fill="#c0a0ff"/>
 <text x="3412" y="1603" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/agent.create_standalone_agent</text>
 <text x="3396" y="1631" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · model: Any, project_root: Path, output_path: Path, skill_prompt: str</text>
 <text x="3396" y="1650" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns create_agent(model=model, tools=[make_render_tool(project_root, output_path), make_review_tool(proje…</text>
 <text x="3396" y="1669" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · make_render_tool, make_review_tool</text>
-<text x="3396" y="1688" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · run_benchmark, compare_prompt</text>
+<text x="3396" y="1688" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · compare_prompt</text>
 </g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/agent.create_presentation_agent model: any, project_root: path, spec_path: str / path returns create_deep_agent(model=model, system_prompt=task_prompt, skills=[skill_source], backend=backend, pe… — run_benchmark, main, compare_prompt">
-<title>deck_agent/agent.create_presentation_agent | IN: model: Any, project_root: Path, spec_path: str / Path | OUT: returns create_deep_agent(model=model, system_prompt=task_prompt, skills=[skill_source], backend=backend, pe… | CALLS: — | CALLED BY: run_benchmark, main, compare_prompt</title>
+<g class="function-node hover-node" tabindex="0" data-search="deck_agent/agent.create_presentation_agent model: any, project_root: path, spec_path: str / path returns create_deep_agent(model=model, system_prompt=task_prompt, skills=[skill_source], backend=backend, pe… — main, compare_prompt">
+<title>deck_agent/agent.create_presentation_agent | IN: model: Any, project_root: Path, spec_path: str / Path | OUT: returns create_deep_agent(model=model, system_prompt=task_prompt, skills=[skill_source], backend=backend, pe… | CALLS: — | CALLED BY: main, compare_prompt</title>
 <rect x="3380" y="1740" width="3200" height="154" rx="12" fill="#132834" stroke="#c0a0ff" stroke-width="2"/>
 <circle cx="3397" cy="1760" r="5" fill="#c0a0ff"/>
 <text x="3412" y="1767" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/agent.create_presentation_agent</text>
 <text x="3396" y="1795" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · model: Any, project_root: Path, spec_path: str / Path</text>
 <text x="3396" y="1814" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns create_deep_agent(model=model, system_prompt=task_prompt, skills=[skill_source], backend=backend, pe…</text>
 <text x="3396" y="1833" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="3396" y="1852" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · run_benchmark, main, compare_prompt</text>
+<text x="3396" y="1852" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main, compare_prompt</text>
 </g>
-<rect x="6650" y="865" width="3230" height="5013" rx="17" fill="#0d1c25" stroke="#263e49" stroke-width="2"/>
+<rect x="6650" y="865" width="3230" height="4193" rx="17" fill="#0d1c25" stroke="#263e49" stroke-width="2"/>
 <path d="M6668 869 H9862" stroke="#53d6bd" stroke-width="5"/>
-<text x="6668" y="903" fill="#53d6bd" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">DECK SPEC + RENDER + OPERATIONS  ·  30 functions</text>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/benchmark._call name: str, args: dict[str, any], call_id: str returns aimessage — _standalone_model, _deep_agent_model">
-<title>deck_agent/benchmark._call | IN: name: str, args: dict[str, Any], call_id: str | OUT: returns AIMessage | CALLS: — | CALLED BY: _standalone_model, _deep_agent_model</title>
-<rect x="6665" y="920" width="3200" height="154" rx="12" fill="#132834" stroke="#60d9ca" stroke-width="2"/>
-<circle cx="6682" cy="940" r="5" fill="#60d9ca"/>
-<text x="6697" y="947" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/benchmark._call</text>
-<text x="6681" y="975" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · name: str, args: dict[str, Any], call_id: str</text>
-<text x="6681" y="994" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns AIMessage</text>
-<text x="6681" y="1013" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="6681" y="1032" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · _standalone_model, _deep_agent_model</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/benchmark._standalone_model spec: dict[str, any] returns toolcallingfakemodel _call run_benchmark">
-<title>deck_agent/benchmark._standalone_model | IN: spec: dict[str, Any] | OUT: returns ToolCallingFakeModel | CALLS: _call | CALLED BY: run_benchmark</title>
-<rect x="6665" y="1084" width="3200" height="154" rx="12" fill="#132834" stroke="#60d9ca" stroke-width="2"/>
-<circle cx="6682" cy="1104" r="5" fill="#60d9ca"/>
-<text x="6697" y="1111" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/benchmark._standalone_model</text>
-<text x="6681" y="1139" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · spec: dict[str, Any]</text>
-<text x="6681" y="1158" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns ToolCallingFakeModel</text>
-<text x="6681" y="1177" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _call</text>
-<text x="6681" y="1196" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · run_benchmark</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/benchmark._deep_agent_model spec: dict[str, any], skill_source: str, spec_virtual_path: str returns toolcallingfakemodel _call run_benchmark">
-<title>deck_agent/benchmark._deep_agent_model | IN: spec: dict[str, Any], skill_source: str, spec_virtual_path: str | OUT: returns ToolCallingFakeModel | CALLS: _call | CALLED BY: run_benchmark</title>
-<rect x="6665" y="1248" width="3200" height="154" rx="12" fill="#132834" stroke="#60d9ca" stroke-width="2"/>
-<circle cx="6682" cy="1268" r="5" fill="#60d9ca"/>
-<text x="6697" y="1275" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/benchmark._deep_agent_model</text>
-<text x="6681" y="1303" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · spec: dict[str, Any], skill_source: str, spec_virtual_path: str</text>
-<text x="6681" y="1322" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns ToolCallingFakeModel</text>
-<text x="6681" y="1341" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _call</text>
-<text x="6681" y="1360" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · run_benchmark</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/benchmark.run_benchmark spec_path: str / path, project_root: path returns dict[str, any] parse_deck_spec_json, create_standalone_agent, _standalone_model, discover_skill_catalog, create_presentation_agent, _deep_agent_model, render_spec, … main">
-<title>deck_agent/benchmark.run_benchmark | IN: spec_path: str / Path, project_root: Path | OUT: returns dict[str, Any] | CALLS: parse_deck_spec_json, create_standalone_agent, _standalone_model, discover_skill_catalog, create_presentation_agent, _deep_agent_model, render_spec, … | CALLED BY: main</title>
-<rect x="6665" y="1412" width="3200" height="154" rx="12" fill="#132834" stroke="#60d9ca" stroke-width="2"/>
-<circle cx="6682" cy="1432" r="5" fill="#60d9ca"/>
-<text x="6697" y="1439" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/benchmark.run_benchmark</text>
-<text x="6681" y="1467" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · spec_path: str / Path, project_root: Path</text>
-<text x="6681" y="1486" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, Any]</text>
-<text x="6681" y="1505" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · parse_deck_spec_json, create_standalone_agent, _standalone_model, discover_skill_catalog, create_presentation_agent, _deep_agent_model, render_spec, …</text>
-<text x="6681" y="1524" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main</text>
-</g>
+<text x="6668" y="903" fill="#53d6bd" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">DECK SPEC + RENDER + OPERATIONS  ·  25 functions</text>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/cli._read_spec path: str, root: path returns tuple[path, dict[str, any]] parse_deck_spec_json main">
 <title>deck_agent/cli._read_spec | IN: path: str, root: Path | OUT: returns tuple[Path, dict[str, Any]] | CALLS: parse_deck_spec_json | CALLED BY: main</title>
-<rect x="6665" y="1576" width="3200" height="154" rx="12" fill="#132834" stroke="#60d9ca" stroke-width="2"/>
-<circle cx="6682" cy="1596" r="5" fill="#60d9ca"/>
-<text x="6697" y="1603" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/cli._read_spec</text>
-<text x="6681" y="1631" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · path: str, root: Path</text>
-<text x="6681" y="1650" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns tuple[Path, dict[str, Any]]</text>
-<text x="6681" y="1669" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · parse_deck_spec_json</text>
-<text x="6681" y="1688" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main</text>
+<rect x="6665" y="920" width="3200" height="154" rx="12" fill="#132834" stroke="#60d9ca" stroke-width="2"/>
+<circle cx="6682" cy="940" r="5" fill="#60d9ca"/>
+<text x="6697" y="947" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/cli._read_spec</text>
+<text x="6681" y="975" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · path: str, root: Path</text>
+<text x="6681" y="994" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns tuple[Path, dict[str, Any]]</text>
+<text x="6681" y="1013" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · parse_deck_spec_json</text>
+<text x="6681" y="1032" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main</text>
 </g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/cli._write_benchmark_report result: dict[str, any], root: path returns path — main">
-<title>deck_agent/cli._write_benchmark_report | IN: result: dict[str, Any], root: Path | OUT: returns Path | CALLS: — | CALLED BY: main</title>
-<rect x="6665" y="1740" width="3200" height="154" rx="12" fill="#132834" stroke="#60d9ca" stroke-width="2"/>
-<circle cx="6682" cy="1760" r="5" fill="#60d9ca"/>
-<text x="6697" y="1767" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/cli._write_benchmark_report</text>
-<text x="6681" y="1795" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · result: dict[str, Any], root: Path</text>
-<text x="6681" y="1814" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns Path</text>
-<text x="6681" y="1833" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="6681" y="1852" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/cli.main none returns none _read_spec, render_spec, inspect_pptx, run_benchmark, _write_benchmark_report, create_chat_model, resolve_api_key, create_presentation_agent, parse_d… —">
-<title>deck_agent/cli.main | IN: none | OUT: returns None | CALLS: _read_spec, render_spec, inspect_pptx, run_benchmark, _write_benchmark_report, create_chat_model, resolve_api_key, create_presentation_agent, parse_d… | CALLED BY: —</title>
-<rect x="6665" y="1904" width="3200" height="154" rx="12" fill="#132834" stroke="#60d9ca" stroke-width="2"/>
-<circle cx="6682" cy="1924" r="5" fill="#60d9ca"/>
-<text x="6697" y="1931" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/cli.main</text>
-<text x="6681" y="1959" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · none</text>
-<text x="6681" y="1978" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns None</text>
-<text x="6681" y="1997" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _read_spec, render_spec, inspect_pptx, run_benchmark, _write_benchmark_report, create_chat_model, resolve_api_key, create_presentation_agent, parse_d…</text>
-<text x="6681" y="2016" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
+<g class="function-node hover-node" tabindex="0" data-search="deck_agent/cli.main none returns none _read_spec, render_spec, inspect_pptx, create_chat_model, resolve_api_key, create_presentation_agent, parse_deck_spec_json, serve —">
+<title>deck_agent/cli.main | IN: none | OUT: returns None | CALLS: _read_spec, render_spec, inspect_pptx, create_chat_model, resolve_api_key, create_presentation_agent, parse_deck_spec_json, serve | CALLED BY: —</title>
+<rect x="6665" y="1084" width="3200" height="154" rx="12" fill="#132834" stroke="#60d9ca" stroke-width="2"/>
+<circle cx="6682" cy="1104" r="5" fill="#60d9ca"/>
+<text x="6697" y="1111" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/cli.main</text>
+<text x="6681" y="1139" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · none</text>
+<text x="6681" y="1158" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns None</text>
+<text x="6681" y="1177" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _read_spec, render_spec, inspect_pptx, create_chat_model, resolve_api_key, create_presentation_agent, parse_deck_spec_json, serve</text>
+<text x="6681" y="1196" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/models.chartdata.validate_series self returns chartdata — —">
 <title>deck_agent/models.ChartData.validate_series | IN: self | OUT: returns ChartData | CALLS: — | CALLED BY: —</title>
-<rect x="6665" y="2068" width="3200" height="154" rx="12" fill="#132834" stroke="#86c8ff" stroke-width="2"/>
-<circle cx="6682" cy="2088" r="5" fill="#86c8ff"/>
-<text x="6697" y="2095" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/models.ChartData.validate_series</text>
-<text x="6681" y="2123" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self</text>
-<text x="6681" y="2142" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns ChartData</text>
-<text x="6681" y="2161" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="6681" y="2180" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
+<rect x="6665" y="1248" width="3200" height="154" rx="12" fill="#132834" stroke="#86c8ff" stroke-width="2"/>
+<circle cx="6682" cy="1268" r="5" fill="#86c8ff"/>
+<text x="6697" y="1275" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/models.ChartData.validate_series</text>
+<text x="6681" y="1303" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self</text>
+<text x="6681" y="1322" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns ChartData</text>
+<text x="6681" y="1341" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="6681" y="1360" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/models.tabledata.validate_rows self returns tabledata — —">
 <title>deck_agent/models.TableData.validate_rows | IN: self | OUT: returns TableData | CALLS: — | CALLED BY: —</title>
-<rect x="6665" y="2232" width="3200" height="154" rx="12" fill="#132834" stroke="#86c8ff" stroke-width="2"/>
-<circle cx="6682" cy="2252" r="5" fill="#86c8ff"/>
-<text x="6697" y="2259" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/models.TableData.validate_rows</text>
-<text x="6681" y="2287" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self</text>
-<text x="6681" y="2306" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns TableData</text>
-<text x="6681" y="2325" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="6681" y="2344" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
+<rect x="6665" y="1412" width="3200" height="154" rx="12" fill="#132834" stroke="#86c8ff" stroke-width="2"/>
+<circle cx="6682" cy="1432" r="5" fill="#86c8ff"/>
+<text x="6697" y="1439" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/models.TableData.validate_rows</text>
+<text x="6681" y="1467" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self</text>
+<text x="6681" y="1486" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns TableData</text>
+<text x="6681" y="1505" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="6681" y="1524" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/models.contentslide.validate_layout_content self returns contentslide — —">
 <title>deck_agent/models.ContentSlide.validate_layout_content | IN: self | OUT: returns ContentSlide | CALLS: — | CALLED BY: —</title>
-<rect x="6665" y="2396" width="3200" height="154" rx="12" fill="#132834" stroke="#86c8ff" stroke-width="2"/>
-<circle cx="6682" cy="2416" r="5" fill="#86c8ff"/>
-<text x="6697" y="2423" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/models.ContentSlide.validate_layout_content</text>
-<text x="6681" y="2451" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self</text>
-<text x="6681" y="2470" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns ContentSlide</text>
-<text x="6681" y="2489" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="6681" y="2508" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
+<rect x="6665" y="1576" width="3200" height="154" rx="12" fill="#132834" stroke="#86c8ff" stroke-width="2"/>
+<circle cx="6682" cy="1596" r="5" fill="#86c8ff"/>
+<text x="6697" y="1603" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/models.ContentSlide.validate_layout_content</text>
+<text x="6681" y="1631" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self</text>
+<text x="6681" y="1650" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns ContentSlide</text>
+<text x="6681" y="1669" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="6681" y="1688" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/models._sanitize_json_text value: any returns any — parse_deck_spec_json">
 <title>deck_agent/models._sanitize_json_text | IN: value: Any | OUT: returns Any | CALLS: — | CALLED BY: parse_deck_spec_json</title>
-<rect x="6665" y="2560" width="3200" height="154" rx="12" fill="#132834" stroke="#86c8ff" stroke-width="2"/>
-<circle cx="6682" cy="2580" r="5" fill="#86c8ff"/>
-<text x="6697" y="2587" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/models._sanitize_json_text</text>
-<text x="6681" y="2615" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · value: Any</text>
-<text x="6681" y="2634" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns Any</text>
-<text x="6681" y="2653" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="6681" y="2672" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · parse_deck_spec_json</text>
+<rect x="6665" y="1740" width="3200" height="154" rx="12" fill="#132834" stroke="#86c8ff" stroke-width="2"/>
+<circle cx="6682" cy="1760" r="5" fill="#86c8ff"/>
+<text x="6697" y="1767" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/models._sanitize_json_text</text>
+<text x="6681" y="1795" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · value: Any</text>
+<text x="6681" y="1814" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns Any</text>
+<text x="6681" y="1833" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="6681" y="1852" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · parse_deck_spec_json</text>
 </g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/models.parse_deck_spec_json raw_json: str returns deckspec _sanitize_json_text render_presentation, run_benchmark, _read_spec, main, _run_deep_agent">
-<title>deck_agent/models.parse_deck_spec_json | IN: raw_json: str | OUT: returns DeckSpec | CALLS: _sanitize_json_text | CALLED BY: render_presentation, run_benchmark, _read_spec, main, _run_deep_agent</title>
-<rect x="6665" y="2724" width="3200" height="154" rx="12" fill="#132834" stroke="#86c8ff" stroke-width="2"/>
-<circle cx="6682" cy="2744" r="5" fill="#86c8ff"/>
-<text x="6697" y="2751" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/models.parse_deck_spec_json</text>
-<text x="6681" y="2779" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · raw_json: str</text>
-<text x="6681" y="2798" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns DeckSpec</text>
-<text x="6681" y="2817" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _sanitize_json_text</text>
-<text x="6681" y="2836" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · render_presentation, run_benchmark, _read_spec, main, _run_deep_agent</text>
+<g class="function-node hover-node" tabindex="0" data-search="deck_agent/models.parse_deck_spec_json raw_json: str returns deckspec _sanitize_json_text render_presentation, _read_spec, main, _run_deep_agent">
+<title>deck_agent/models.parse_deck_spec_json | IN: raw_json: str | OUT: returns DeckSpec | CALLS: _sanitize_json_text | CALLED BY: render_presentation, _read_spec, main, _run_deep_agent</title>
+<rect x="6665" y="1904" width="3200" height="154" rx="12" fill="#132834" stroke="#86c8ff" stroke-width="2"/>
+<circle cx="6682" cy="1924" r="5" fill="#86c8ff"/>
+<text x="6697" y="1931" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/models.parse_deck_spec_json</text>
+<text x="6681" y="1959" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · raw_json: str</text>
+<text x="6681" y="1978" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns DeckSpec</text>
+<text x="6681" y="1997" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _sanitize_json_text</text>
+<text x="6681" y="2016" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · render_presentation, _read_spec, main, _run_deep_agent</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/renderer.project_path path: str / path, root: path returns path — render_spec">
 <title>deck_agent/renderer.project_path | IN: path: str / Path, root: Path | OUT: returns Path | CALLS: — | CALLED BY: render_spec</title>
-<rect x="6665" y="2888" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="2908" r="5" fill="#8de3a8"/>
-<text x="6697" y="2915" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/renderer.project_path</text>
-<text x="6681" y="2943" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · path: str / Path, root: Path</text>
-<text x="6681" y="2962" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns Path</text>
-<text x="6681" y="2981" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="6681" y="3000" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · render_spec</text>
+<rect x="6665" y="2068" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="2088" r="5" fill="#8de3a8"/>
+<text x="6697" y="2095" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/renderer.project_path</text>
+<text x="6681" y="2123" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · path: str / Path, root: Path</text>
+<text x="6681" y="2142" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns Path</text>
+<text x="6681" y="2161" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="6681" y="2180" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · render_spec</text>
 </g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/renderer.render_spec spec: dict[str, any], output_path: str / path, project_root: path returns dict[str, any] project_path render_presentation, run_benchmark, main, _run_deep_agent">
-<title>deck_agent/renderer.render_spec | IN: spec: dict[str, Any], output_path: str / Path, project_root: Path | OUT: returns dict[str, Any] | CALLS: project_path | CALLED BY: render_presentation, run_benchmark, main, _run_deep_agent</title>
-<rect x="6665" y="3052" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="3072" r="5" fill="#8de3a8"/>
-<text x="6697" y="3079" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/renderer.render_spec</text>
-<text x="6681" y="3107" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · spec: dict[str, Any], output_path: str / Path, project_root: Path</text>
-<text x="6681" y="3126" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, Any]</text>
-<text x="6681" y="3145" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · project_path</text>
-<text x="6681" y="3164" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · render_presentation, run_benchmark, main, _run_deep_agent</text>
+<g class="function-node hover-node" tabindex="0" data-search="deck_agent/renderer.render_spec spec: dict[str, any], output_path: str / path, project_root: path returns dict[str, any] project_path render_presentation, main, _run_deep_agent">
+<title>deck_agent/renderer.render_spec | IN: spec: dict[str, Any], output_path: str / Path, project_root: Path | OUT: returns dict[str, Any] | CALLS: project_path | CALLED BY: render_presentation, main, _run_deep_agent</title>
+<rect x="6665" y="2232" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="2252" r="5" fill="#8de3a8"/>
+<text x="6697" y="2259" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/renderer.render_spec</text>
+<text x="6681" y="2287" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · spec: dict[str, Any], output_path: str / Path, project_root: Path</text>
+<text x="6681" y="2306" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, Any]</text>
+<text x="6681" y="2325" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · project_path</text>
+<text x="6681" y="2344" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · render_presentation, main, _run_deep_agent</text>
 </g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/validation.inspect_pptx path: str / path, expected_slides: int / none returns dict[str, any] — review_presentation, run_benchmark, main, _run_deep_agent, compare_prompt">
-<title>deck_agent/validation.inspect_pptx | IN: path: str / Path, expected_slides: int / None | OUT: returns dict[str, Any] | CALLS: — | CALLED BY: review_presentation, run_benchmark, main, _run_deep_agent, compare_prompt</title>
-<rect x="6665" y="3216" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="3236" r="5" fill="#8de3a8"/>
-<text x="6697" y="3243" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/validation.inspect_pptx</text>
-<text x="6681" y="3271" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · path: str / Path, expected_slides: int / None</text>
-<text x="6681" y="3290" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, Any]</text>
-<text x="6681" y="3309" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="6681" y="3328" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · review_presentation, run_benchmark, main, _run_deep_agent, compare_prompt</text>
+<g class="function-node hover-node" tabindex="0" data-search="deck_agent/validation.inspect_pptx path: str / path, expected_slides: int / none returns dict[str, any] — review_presentation, main, _run_deep_agent, compare_prompt">
+<title>deck_agent/validation.inspect_pptx | IN: path: str / Path, expected_slides: int / None | OUT: returns dict[str, Any] | CALLS: — | CALLED BY: review_presentation, main, _run_deep_agent, compare_prompt</title>
+<rect x="6665" y="2396" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="2416" r="5" fill="#8de3a8"/>
+<text x="6697" y="2423" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/validation.inspect_pptx</text>
+<text x="6681" y="2451" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · path: str / Path, expected_slides: int / None</text>
+<text x="6681" y="2470" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, Any]</text>
+<text x="6681" y="2489" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="6681" y="2508" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · review_presentation, main, _run_deep_agent, compare_prompt</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.argsfrom argv slide element / render helper — main">
 <title>build_deck.mjs.argsFrom | IN: argv | OUT: slide element / render helper | CALLS: — | CALLED BY: main</title>
-<rect x="6665" y="3380" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="3400" r="5" fill="#8de3a8"/>
-<text x="6697" y="3407" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.argsFrom</text>
-<text x="6681" y="3435" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · argv</text>
-<text x="6681" y="3454" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
-<text x="6681" y="3473" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="6681" y="3492" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main</text>
+<rect x="6665" y="2560" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="2580" r="5" fill="#8de3a8"/>
+<text x="6697" y="2587" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.argsFrom</text>
+<text x="6681" y="2615" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · argv</text>
+<text x="6681" y="2634" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
+<text x="6681" y="2653" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="6681" y="2672" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addtext slide, text, options slide element / render helper — addcover, addheader, addchrome, addmetrics, addchart, addtable, addcolumns, addtimeline, addinsight">
 <title>build_deck.mjs.addText | IN: slide, text, options | OUT: slide element / render helper | CALLS: — | CALLED BY: addCover, addHeader, addChrome, addMetrics, addChart, addTable, addColumns, addTimeline, addInsight</title>
-<rect x="6665" y="3544" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="3564" r="5" fill="#8de3a8"/>
-<text x="6697" y="3571" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addText</text>
-<text x="6681" y="3599" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, text, options</text>
-<text x="6681" y="3618" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
-<text x="6681" y="3637" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="6681" y="3656" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addCover, addHeader, addChrome, addMetrics, addChart, addTable, addColumns, addTimeline, addInsight</text>
+<rect x="6665" y="2724" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="2744" r="5" fill="#8de3a8"/>
+<text x="6697" y="2751" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addText</text>
+<text x="6681" y="2779" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, text, options</text>
+<text x="6681" y="2798" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
+<text x="6681" y="2817" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="6681" y="2836" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addCover, addHeader, addChrome, addMetrics, addChart, addTable, addColumns, addTimeline, addInsight</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addshape slide, pptx, type, options slide element / render helper — addcover, addheader, addmetrics, addcolumns, addtimeline, addinsight">
 <title>build_deck.mjs.addShape | IN: slide, pptx, type, options | OUT: slide element / render helper | CALLS: — | CALLED BY: addCover, addHeader, addMetrics, addColumns, addTimeline, addInsight</title>
-<rect x="6665" y="3708" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="3728" r="5" fill="#8de3a8"/>
-<text x="6697" y="3735" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addShape</text>
-<text x="6681" y="3763" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, type, options</text>
-<text x="6681" y="3782" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
-<text x="6681" y="3801" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="6681" y="3820" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addCover, addHeader, addMetrics, addColumns, addTimeline, addInsight</text>
+<rect x="6665" y="2888" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="2908" r="5" fill="#8de3a8"/>
+<text x="6697" y="2915" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addShape</text>
+<text x="6681" y="2943" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, type, options</text>
+<text x="6681" y="2962" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
+<text x="6681" y="2981" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="6681" y="3000" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addCover, addHeader, addMetrics, addColumns, addTimeline, addInsight</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addcover pptx, spec slide element / render helper addtext, addshape main">
 <title>build_deck.mjs.addCover | IN: pptx, spec | OUT: slide element / render helper | CALLS: addText, addShape | CALLED BY: main</title>
-<rect x="6665" y="3872" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="3892" r="5" fill="#8de3a8"/>
-<text x="6697" y="3899" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addCover</text>
-<text x="6681" y="3927" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · pptx, spec</text>
-<text x="6681" y="3946" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
-<text x="6681" y="3965" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText, addShape</text>
-<text x="6681" y="3984" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main</text>
+<rect x="6665" y="3052" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="3072" r="5" fill="#8de3a8"/>
+<text x="6697" y="3079" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addCover</text>
+<text x="6681" y="3107" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · pptx, spec</text>
+<text x="6681" y="3126" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
+<text x="6681" y="3145" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText, addShape</text>
+<text x="6681" y="3164" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addheader slide, pptx, spec, item, index slide element / render helper addtext, addshape addbodyslide">
 <title>build_deck.mjs.addHeader | IN: slide, pptx, spec, item, index | OUT: slide element / render helper | CALLS: addText, addShape | CALLED BY: addBodySlide</title>
+<rect x="6665" y="3216" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="3236" r="5" fill="#8de3a8"/>
+<text x="6697" y="3243" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addHeader</text>
+<text x="6681" y="3271" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, spec, item, index</text>
+<text x="6681" y="3290" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
+<text x="6681" y="3309" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText, addShape</text>
+<text x="6681" y="3328" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addBodySlide</text>
+</g>
+<g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addchrome slide, spec, item, index slide element / render helper addtext addbodyslide">
+<title>build_deck.mjs.addChrome | IN: slide, spec, item, index | OUT: slide element / render helper | CALLS: addText | CALLED BY: addBodySlide</title>
+<rect x="6665" y="3380" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="3400" r="5" fill="#8de3a8"/>
+<text x="6697" y="3407" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addChrome</text>
+<text x="6681" y="3435" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, spec, item, index</text>
+<text x="6681" y="3454" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
+<text x="6681" y="3473" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText</text>
+<text x="6681" y="3492" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addBodySlide</text>
+</g>
+<g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addmetrics slide, pptx, item slide element / render helper addtext, addshape addbodyslide">
+<title>build_deck.mjs.addMetrics | IN: slide, pptx, item | OUT: slide element / render helper | CALLS: addText, addShape | CALLED BY: addBodySlide</title>
+<rect x="6665" y="3544" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="3564" r="5" fill="#8de3a8"/>
+<text x="6697" y="3571" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addMetrics</text>
+<text x="6681" y="3599" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, item</text>
+<text x="6681" y="3618" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
+<text x="6681" y="3637" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText, addShape</text>
+<text x="6681" y="3656" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addBodySlide</text>
+</g>
+<g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addchart slide, pptx, item slide element / render helper addtext addbodyslide">
+<title>build_deck.mjs.addChart | IN: slide, pptx, item | OUT: slide element / render helper | CALLS: addText | CALLED BY: addBodySlide</title>
+<rect x="6665" y="3708" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="3728" r="5" fill="#8de3a8"/>
+<text x="6697" y="3735" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addChart</text>
+<text x="6681" y="3763" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, item</text>
+<text x="6681" y="3782" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
+<text x="6681" y="3801" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText</text>
+<text x="6681" y="3820" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addBodySlide</text>
+</g>
+<g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addtable slide, pptx, item slide element / render helper addtext addbodyslide">
+<title>build_deck.mjs.addTable | IN: slide, pptx, item | OUT: slide element / render helper | CALLS: addText | CALLED BY: addBodySlide</title>
+<rect x="6665" y="3872" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="3892" r="5" fill="#8de3a8"/>
+<text x="6697" y="3899" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addTable</text>
+<text x="6681" y="3927" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, item</text>
+<text x="6681" y="3946" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
+<text x="6681" y="3965" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText</text>
+<text x="6681" y="3984" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addBodySlide</text>
+</g>
+<g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addcolumns slide, pptx, item slide element / render helper addtext, addshape addbodyslide">
+<title>build_deck.mjs.addColumns | IN: slide, pptx, item | OUT: slide element / render helper | CALLS: addText, addShape | CALLED BY: addBodySlide</title>
 <rect x="6665" y="4036" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
 <circle cx="6682" cy="4056" r="5" fill="#8de3a8"/>
-<text x="6697" y="4063" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addHeader</text>
-<text x="6681" y="4091" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, spec, item, index</text>
+<text x="6697" y="4063" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addColumns</text>
+<text x="6681" y="4091" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, item</text>
 <text x="6681" y="4110" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
 <text x="6681" y="4129" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText, addShape</text>
 <text x="6681" y="4148" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addBodySlide</text>
 </g>
-<g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addchrome slide, spec, item, index slide element / render helper addtext addbodyslide">
-<title>build_deck.mjs.addChrome | IN: slide, spec, item, index | OUT: slide element / render helper | CALLS: addText | CALLED BY: addBodySlide</title>
+<g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addtimeline slide, pptx, item slide element / render helper addtext, addshape addbodyslide">
+<title>build_deck.mjs.addTimeline | IN: slide, pptx, item | OUT: slide element / render helper | CALLS: addText, addShape | CALLED BY: addBodySlide</title>
 <rect x="6665" y="4200" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
 <circle cx="6682" cy="4220" r="5" fill="#8de3a8"/>
-<text x="6697" y="4227" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addChrome</text>
-<text x="6681" y="4255" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, spec, item, index</text>
+<text x="6697" y="4227" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addTimeline</text>
+<text x="6681" y="4255" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, item</text>
 <text x="6681" y="4274" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
-<text x="6681" y="4293" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText</text>
+<text x="6681" y="4293" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText, addShape</text>
 <text x="6681" y="4312" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addBodySlide</text>
 </g>
-<g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addmetrics slide, pptx, item slide element / render helper addtext, addshape addbodyslide">
-<title>build_deck.mjs.addMetrics | IN: slide, pptx, item | OUT: slide element / render helper | CALLS: addText, addShape | CALLED BY: addBodySlide</title>
+<g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addinsight slide, pptx, item slide element / render helper addtext, addshape addbodyslide">
+<title>build_deck.mjs.addInsight | IN: slide, pptx, item | OUT: slide element / render helper | CALLS: addText, addShape | CALLED BY: addBodySlide</title>
 <rect x="6665" y="4364" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
 <circle cx="6682" cy="4384" r="5" fill="#8de3a8"/>
-<text x="6697" y="4391" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addMetrics</text>
+<text x="6697" y="4391" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addInsight</text>
 <text x="6681" y="4419" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, item</text>
 <text x="6681" y="4438" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
 <text x="6681" y="4457" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText, addShape</text>
 <text x="6681" y="4476" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addBodySlide</text>
 </g>
-<g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addchart slide, pptx, item slide element / render helper addtext addbodyslide">
-<title>build_deck.mjs.addChart | IN: slide, pptx, item | OUT: slide element / render helper | CALLS: addText | CALLED BY: addBodySlide</title>
-<rect x="6665" y="4528" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="4548" r="5" fill="#8de3a8"/>
-<text x="6697" y="4555" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addChart</text>
-<text x="6681" y="4583" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, item</text>
-<text x="6681" y="4602" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
-<text x="6681" y="4621" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText</text>
-<text x="6681" y="4640" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addBodySlide</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addtable slide, pptx, item slide element / render helper addtext addbodyslide">
-<title>build_deck.mjs.addTable | IN: slide, pptx, item | OUT: slide element / render helper | CALLS: addText | CALLED BY: addBodySlide</title>
-<rect x="6665" y="4692" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="4712" r="5" fill="#8de3a8"/>
-<text x="6697" y="4719" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addTable</text>
-<text x="6681" y="4747" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, item</text>
-<text x="6681" y="4766" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
-<text x="6681" y="4785" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText</text>
-<text x="6681" y="4804" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addBodySlide</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addcolumns slide, pptx, item slide element / render helper addtext, addshape addbodyslide">
-<title>build_deck.mjs.addColumns | IN: slide, pptx, item | OUT: slide element / render helper | CALLS: addText, addShape | CALLED BY: addBodySlide</title>
-<rect x="6665" y="4856" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="4876" r="5" fill="#8de3a8"/>
-<text x="6697" y="4883" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addColumns</text>
-<text x="6681" y="4911" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, item</text>
-<text x="6681" y="4930" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
-<text x="6681" y="4949" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText, addShape</text>
-<text x="6681" y="4968" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addBodySlide</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addtimeline slide, pptx, item slide element / render helper addtext, addshape addbodyslide">
-<title>build_deck.mjs.addTimeline | IN: slide, pptx, item | OUT: slide element / render helper | CALLS: addText, addShape | CALLED BY: addBodySlide</title>
-<rect x="6665" y="5020" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="5040" r="5" fill="#8de3a8"/>
-<text x="6697" y="5047" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addTimeline</text>
-<text x="6681" y="5075" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, item</text>
-<text x="6681" y="5094" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
-<text x="6681" y="5113" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText, addShape</text>
-<text x="6681" y="5132" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addBodySlide</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addinsight slide, pptx, item slide element / render helper addtext, addshape addbodyslide">
-<title>build_deck.mjs.addInsight | IN: slide, pptx, item | OUT: slide element / render helper | CALLS: addText, addShape | CALLED BY: addBodySlide</title>
-<rect x="6665" y="5184" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="5204" r="5" fill="#8de3a8"/>
-<text x="6697" y="5211" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addInsight</text>
-<text x="6681" y="5239" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · slide, pptx, item</text>
-<text x="6681" y="5258" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
-<text x="6681" y="5277" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addText, addShape</text>
-<text x="6681" y="5296" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · addBodySlide</text>
-</g>
 <g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.addbodyslide pptx, spec, item, index slide element / render helper addheader, addchrome, addmetrics, addchart, addtable, addcolumns, addtimeline, addinsight main">
 <title>build_deck.mjs.addBodySlide | IN: pptx, spec, item, index | OUT: slide element / render helper | CALLS: addHeader, addChrome, addMetrics, addChart, addTable, addColumns, addTimeline, addInsight | CALLED BY: main</title>
-<rect x="6665" y="5348" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="5368" r="5" fill="#8de3a8"/>
-<text x="6697" y="5375" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addBodySlide</text>
-<text x="6681" y="5403" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · pptx, spec, item, index</text>
-<text x="6681" y="5422" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
-<text x="6681" y="5441" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addHeader, addChrome, addMetrics, addChart, addTable, addColumns, addTimeline, addInsight</text>
-<text x="6681" y="5460" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main</text>
+<rect x="6665" y="4528" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="4548" r="5" fill="#8de3a8"/>
+<text x="6697" y="4555" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.addBodySlide</text>
+<text x="6681" y="4583" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · pptx, spec, item, index</text>
+<text x="6681" y="4602" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
+<text x="6681" y="4621" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · addHeader, addChrome, addMetrics, addChart, addTable, addColumns, addTimeline, addInsight</text>
+<text x="6681" y="4640" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.assertspec spec slide element / render helper — main">
 <title>build_deck.mjs.assertSpec | IN: spec | OUT: slide element / render helper | CALLS: — | CALLED BY: main</title>
-<rect x="6665" y="5512" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="5532" r="5" fill="#8de3a8"/>
-<text x="6697" y="5539" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.assertSpec</text>
-<text x="6681" y="5567" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · spec</text>
-<text x="6681" y="5586" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
-<text x="6681" y="5605" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="6681" y="5624" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main</text>
+<rect x="6665" y="4692" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="4712" r="5" fill="#8de3a8"/>
+<text x="6697" y="4719" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.assertSpec</text>
+<text x="6681" y="4747" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · spec</text>
+<text x="6681" y="4766" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · slide element / render helper</text>
+<text x="6681" y="4785" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="6681" y="4804" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="build_deck.mjs.main none writes editable pptx via pptxgenjs argsfrom, addcover, addbodyslide, assertspec —">
 <title>build_deck.mjs.main | IN: none | OUT: writes editable PPTX via PptxGenJS | CALLS: argsFrom, addCover, addBodySlide, assertSpec | CALLED BY: —</title>
-<rect x="6665" y="5676" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<circle cx="6682" cy="5696" r="5" fill="#8de3a8"/>
-<text x="6697" y="5703" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.main</text>
-<text x="6681" y="5731" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · none</text>
-<text x="6681" y="5750" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · writes editable PPTX via PptxGenJS</text>
-<text x="6681" y="5769" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · argsFrom, addCover, addBodySlide, assertSpec</text>
-<text x="6681" y="5788" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
+<rect x="6665" y="4856" width="3200" height="154" rx="12" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
+<circle cx="6682" cy="4876" r="5" fill="#8de3a8"/>
+<text x="6697" y="4883" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">build_deck.mjs.main</text>
+<text x="6681" y="4911" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · none</text>
+<text x="6681" y="4930" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · writes editable PPTX via PptxGenJS</text>
+<text x="6681" y="4949" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · argsFrom, addCover, addBodySlide, assertSpec</text>
+<text x="6681" y="4968" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
 </g>
 <text x="80" y="6320" fill="#a4b8c2" font-size="15" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">Solid arrows are execution hand-offs. Function cards show source-resolved calls/callers; see the HTML viewer to search, zoom, hover, and highlight function names.</text>
 </svg></div>
 <div class="diagram" id="workflow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9800 4450" role="img" aria-labelledby="workflow-title workflow-desc">
 <title id="workflow-title">Execution workflow</title>
-<desc id="workflow-desc">End-to-end user prompt flow through Standalone and Deep Agent, host rendering, review, and reports</desc>
+<desc id="workflow-desc">End-to-end user prompt flow through Standalone and Deep Agent, host rendering, review, and result summary</desc>
 <defs>
 <marker id="workflow-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker>
 <marker id="workflow-arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker>
@@ -729,14 +639,14 @@
 <text x="3546" y="411" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Same brief and model for both paths</text>
 <text x="3546" y="474" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Provider: Google AI Studio</text>
 </g>
-<g class="hover-node" tabindex="0" data-search="compare_prompt runs both independently writes separate artifacts and reports orchestrator">
-<title>compare_prompt — Runs both independently; Writes separate artifacts and reports</title>
+<g class="hover-node" tabindex="0" data-search="compare_prompt runs both independently saves two pptx files; returns inline summary orchestrator">
+<title>compare_prompt — Runs both independently; Saves two PPTX files; returns inline summary</title>
 <rect x="6950" y="315" width="2760" height="240" rx="20" fill="#10212b" stroke="#5dd5e8" stroke-width="3"/>
 <rect x="6950" y="315" width="9" height="240" rx="4" fill="#5dd5e8"/>
 <text x="6976" y="347" fill="#5dd5e8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">ORCHESTRATOR</text>
 <text x="6976" y="381" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">compare_prompt</text>
 <text x="6976" y="411" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Runs both independently</text>
-<text x="6976" y="474" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Writes separate artifacts and reports</text>
+<text x="6976" y="474" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Saves two PPTX files; returns inline summary</text>
 </g>
 <path d="M2705 435 L3500 435" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#workflow-arrow)"/>
 <path d="M6135 435 L6930 435" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#workflow-arrow)"/>
@@ -831,17 +741,14 @@
 <text x="6460" y="2693" fill="#f1c46d" font-size="15" font-weight="700" font-family="Inter, Segoe UI, Arial, sans-serif">invalid DeckSpec / PPTX → repair → render again (max 3 attempts)</text>
 <rect x="90" y="2940" width="9620" height="900" rx="22" fill="#101e26" stroke="#314550" stroke-width="2"/>
 <text x="125" y="2990" fill="#f1c46d" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">COMPARE + SAVE</text>
-<rect x="150" y="3060" width="3000" height="500" rx="15" fill="#132834" stroke="#8de3a8" stroke-width="2"/>
-<text x="172" y="3115" fill="#8de3a8" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Two PPTX files</text>
-<text x="172" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">One independently generated deck per path</text>
-<rect x="3330" y="3060" width="3000" height="500" rx="15" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
-<text x="3352" y="3115" fill="#72b5ff" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">comparison_&lt;id&gt;.md</text>
-<text x="3352" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Structure metrics + human scorecard left blank</text>
-<rect x="6510" y="3060" width="3000" height="500" rx="15" fill="#132834" stroke="#f1c46d" stroke-width="2"/>
-<text x="6532" y="3115" fill="#f1c46d" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">skills_comparison_&lt;id&gt;.md</text>
-<text x="6532" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Skills supplied/read + actual tools called</text>
+<rect x="150" y="3060" width="4550" height="500" rx="15" fill="#132834" stroke="#c0a0ff" stroke-width="2"/>
+<text x="172" y="3115" fill="#c0a0ff" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Standalone PPTX</text>
+<text x="172" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Shared PowerPoint skill + fixed application tools</text>
+<rect x="4930" y="3060" width="4550" height="500" rx="15" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
+<text x="4952" y="3115" fill="#5dd5e8" font-size="19" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Deep Agent PPTX</text>
+<text x="4952" y="3165" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Shared skill + harness-selected specialist skills</text>
 <path d="M4900 2845 L4900 2920" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#workflow-arrow)"/>
-<text x="90" y="3910" fill="#a4b8c2" font-size="15" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">Automated review checks the PPTX package and structure. A person still needs to inspect both rendered decks side by side to score narrative and visual quality.</text>
+<text x="90" y="3910" fill="#a4b8c2" font-size="15" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">Structural review checks each PPTX package. Inspect both rendered decks side by side to compare narrative and visual quality.</text>
 </svg></div>
 <div class="diagram" id="comparison"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10200 2000" role="img" aria-labelledby="comparison-title comparison-desc">
 <title id="comparison-title">Standalone and Deep Agent comparison</title>
@@ -928,26 +835,25 @@
 <text x="5952" y="833" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Host calls the shared renderer and `inspect_pptx`, then</text>
 <text x="5952" y="854" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">can return validation errors for repair.</text>
 </g>
-<g class="comparison-row hover-node" tabindex="0" data-search="usage report lists skills supplied to the prompt and the fixed tools actually called. lists skill files actually read, selected specialists and rationale, and harness tools actually called.">
-<title>Usage report | A: Lists skills supplied to the prompt and the fixed tools actually called. | B: Lists skill files actually read, selected specialists and rationale, and harness tools actually called.</title>
+<g class="comparison-row hover-node" tabindex="0" data-search="run summary interface shows output path, slide count, and fixed tools called. interface shows output path, selected skills and rationale, and harness tools called.">
+<title>Run summary | A: Interface shows output path, slide count, and fixed tools called. | B: Interface shows output path, selected skills and rationale, and harness tools called.</title>
 <rect x="80" y="896" width="1750" height="84" rx="8" fill="#10232d" stroke="#29414d" stroke-width="1"/>
-<text x="98" y="925" fill="#b8cad1" font-size="17" font-weight="700" font-family="Inter, Segoe UI, Arial, sans-serif">Usage report</text>
+<text x="98" y="925" fill="#b8cad1" font-size="17" font-weight="700" font-family="Inter, Segoe UI, Arial, sans-serif">Run summary</text>
 <rect x="1842" y="896" width="4080" height="84" rx="8" fill="#10232d" stroke="#29414d" stroke-width="1"/>
-<text x="1860" y="925" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Lists skills supplied to the prompt and the fixed tools</text>
-<text x="1860" y="946" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">actually called.</text>
+<text x="1860" y="925" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Interface shows output path, slide count, and fixed tools</text>
+<text x="1860" y="946" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">called.</text>
 <rect x="5934" y="896" width="4080" height="84" rx="8" fill="#10232d" stroke="#29414d" stroke-width="1"/>
-<text x="5952" y="925" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Lists skill files actually read, selected specialists and</text>
-<text x="5952" y="946" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">rationale, and harness tools actually called.</text>
+<text x="5952" y="925" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Interface shows output path, selected skills and</text>
+<text x="5952" y="946" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">rationale, and harness tools called.</text>
 </g>
-<g class="comparison-row hover-node" tabindex="0" data-search="quality evidence automated pptx structure plus the same human review rubric. same automated checks and human rubric; shared renderer keeps visual styling controlled.">
-<title>Quality evidence | A: Automated PPTX structure plus the same human review rubric. | B: Same automated checks and human rubric; shared renderer keeps visual styling controlled.</title>
+<g class="comparison-row hover-node" tabindex="0" data-search="quality evidence structural pptx review plus the same human review rubric. same structural review and human rubric; shared renderer keeps visual styling controlled.">
+<title>Quality evidence | A: Structural PPTX review plus the same human review rubric. | B: Same structural review and human rubric; shared renderer keeps visual styling controlled.</title>
 <rect x="80" y="988" width="1750" height="84" rx="8" fill="#0d1d26" stroke="#29414d" stroke-width="1"/>
 <text x="98" y="1017" fill="#b8cad1" font-size="17" font-weight="700" font-family="Inter, Segoe UI, Arial, sans-serif">Quality evidence</text>
 <rect x="1842" y="988" width="4080" height="84" rx="8" fill="#0d1d26" stroke="#29414d" stroke-width="1"/>
-<text x="1860" y="1017" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Automated PPTX structure plus the same human review</text>
-<text x="1860" y="1038" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">rubric.</text>
+<text x="1860" y="1017" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Structural PPTX review plus the same human review rubric.</text>
 <rect x="5934" y="988" width="4080" height="84" rx="8" fill="#0d1d26" stroke="#29414d" stroke-width="1"/>
-<text x="5952" y="1017" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Same automated checks and human rubric; shared renderer</text>
+<text x="5952" y="1017" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Same structural review and human rubric; shared renderer</text>
 <text x="5952" y="1038" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">keeps visual styling controlled.</text>
 </g>
 <g class="comparison-row hover-node" tabindex="0" data-search="current limit tool calls do not prove the model followed every skill instruction. harness offers existing tools; the model selects them but does not create new executable tools.">
@@ -965,7 +871,7 @@
 <text x="108" y="1236" fill="#f1c46d" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">WHAT THIS COMPARISON CAN CLAIM</text>
 <text x="115" y="1286" fill="#eef6f7" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">1.  Deep Agent has autonomous specialist-skill selection and more harness capabilities; these create room for stronger planning and review, not a guarantee of better output.</text>
 <text x="115" y="1315" fill="#eef6f7" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">2.  Both paths independently create content specifications; the same renderer controls the visual system for a fairer comparison.</text>
-<text x="115" y="1344" fill="#eef6f7" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">3.  Automated tests establish package/structure validity, not visual appeal. Human ratings remain blank until both rendered decks are reviewed side by side.</text>
+<text x="115" y="1344" fill="#eef6f7" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">3.  Structural review checks package integrity; a human scorecard captures narrative, evidence, visual hierarchy, and creativity after both decks are reviewed side by side.</text>
 <text x="80" y="1975" fill="#a4b8c2" font-size="15" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">Harness tools are built in by LangChain; the model chooses and calls them. It does not invent executable tools from the prompt.</text>
 </svg></div>
 </section>
