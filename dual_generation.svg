@@ -1,63 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9200 1800" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 620" role="img" aria-labelledby="title desc">
 <title id="title">Dual PowerPoint generation paths</title>
 <desc id="desc">The same user brief is sent through Standalone and Deep Agent, producing separate PowerPoint files without result scoring</desc>
 <defs>
 <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker>
 <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker>
 </defs>
-<rect width="9200" height="1800" fill="#08141c"/>
-<path d="M0 0H9200V14H0Z" fill="#53d6bd"/>
-<text x="90" y="100" fill="#53d6bd" font-size="19" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">TWO-PATH GENERATION</text>
-<text x="90" y="170" fill="#eef6f7" font-size="42" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">One brief in · two independent PowerPoint files out</text>
-<text x="90" y="230" fill="#a4b8c2" font-size="18" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Both agents receive the same user prompt and Gemini model. Each deck is checked individually.</text>
-<g class="hover-node" tabindex="0" data-search="user brief one prompt from the ui no model or key fields input">
-<title>User brief — One prompt from the UI; No model or key fields</title>
-<rect x="120" y="520" width="1900" height="470" rx="20" fill="#10212b" stroke="#53d6bd" stroke-width="3"/>
-<rect x="120" y="520" width="9" height="470" rx="4" fill="#53d6bd"/>
-<text x="146" y="552" fill="#53d6bd" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">INPUT</text>
-<text x="146" y="586" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">User brief</text>
-<text x="146" y="616" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">One prompt from the UI</text>
-<text x="146" y="679" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">No model or key fields</text>
+<rect width="1800" height="620" fill="#08141c"/>
+<path d="M0 0H1800V14H0Z" fill="#53d6bd"/>
+<text x="50" y="48" fill="#53d6bd" font-size="14" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">POWERPOINT STUDIO / DUAL GENERATION</text>
+<text x="50" y="94" fill="#eef6f7" font-size="30" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">One brief in. Two editable decks out.</text>
+<text x="50" y="128" fill="#a4b8c2" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Same prompt and model; each path runs independently and each file is checked on its own.</text>
+<g class="hover-node" tabindex="0" data-search="user brief one prompt from the ui input">
+<title>User brief — One prompt from the UI</title>
+<rect x="50" y="244" width="360" height="190" rx="20" fill="#10212b" stroke="#53d6bd" stroke-width="3"/>
+<rect x="50" y="244" width="9" height="190" rx="4" fill="#53d6bd"/>
+<text x="76" y="276" fill="#53d6bd" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">INPUT</text>
+<text x="76" y="310" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">User brief</text>
+<text x="76" y="340" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">One prompt from the UI</text>
 </g>
-<g class="hover-node" tabindex="0" data-search="standalone shared powerpoint skill fixed renderer and review tools path a">
-<title>Standalone — Shared PowerPoint skill; Fixed renderer and review tools</title>
-<rect x="3350" y="330" width="2300" height="470" rx="20" fill="#10212b" stroke="#c0a0ff" stroke-width="3"/>
-<rect x="3350" y="330" width="9" height="470" rx="4" fill="#c0a0ff"/>
-<text x="3376" y="362" fill="#c0a0ff" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">PATH A</text>
-<text x="3376" y="396" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Standalone</text>
-<text x="3376" y="426" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Shared PowerPoint skill</text>
-<text x="3376" y="489" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Fixed renderer and review tools</text>
+<g class="hover-node" tabindex="0" data-search="standalone shared powerpoint skill fixed renderer + review tools path a">
+<title>Standalone — Shared PowerPoint skill; Fixed renderer + review tools</title>
+<rect x="650" y="160" width="460" height="190" rx="20" fill="#10212b" stroke="#c0a0ff" stroke-width="3"/>
+<rect x="650" y="160" width="9" height="190" rx="4" fill="#c0a0ff"/>
+<text x="676" y="192" fill="#c0a0ff" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">PATH A</text>
+<text x="676" y="226" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Standalone</text>
+<text x="676" y="256" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Shared PowerPoint skill</text>
+<text x="676" y="319" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Fixed renderer + review tools</text>
 </g>
-<g class="hover-node" tabindex="0" data-search="langchain deep agent same powerpoint skill harness tools and selected specialist skills path b">
-<title>LangChain Deep Agent — Same PowerPoint skill; Harness tools and selected specialist skills</title>
-<rect x="3350" y="890" width="2300" height="470" rx="20" fill="#10212b" stroke="#5dd5e8" stroke-width="3"/>
-<rect x="3350" y="890" width="9" height="470" rx="4" fill="#5dd5e8"/>
-<text x="3376" y="922" fill="#5dd5e8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">PATH B</text>
-<text x="3376" y="956" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">LangChain Deep Agent</text>
-<text x="3376" y="986" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Same PowerPoint skill</text>
-<text x="3376" y="1049" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Harness tools and selected specialist skills</text>
+<g class="hover-node" tabindex="0" data-search="langchain deep agent same powerpoint skill harness + selected specialist skills path b">
+<title>LangChain Deep Agent — Same PowerPoint skill; Harness + selected specialist skills</title>
+<rect x="650" y="388" width="460" height="190" rx="20" fill="#10212b" stroke="#5dd5e8" stroke-width="3"/>
+<rect x="650" y="388" width="9" height="190" rx="4" fill="#5dd5e8"/>
+<text x="676" y="420" fill="#5dd5e8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">PATH B</text>
+<text x="676" y="454" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">LangChain Deep Agent</text>
+<text x="676" y="484" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Same PowerPoint skill</text>
+<text x="676" y="547" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Harness + selected specialist skills</text>
 </g>
-<g class="hover-node" tabindex="0" data-search="standalone pptx saved in output/ checked on its own file a">
-<title>Standalone PPTX — Saved in output/; Checked on its own</title>
-<rect x="7100" y="330" width="1900" height="470" rx="20" fill="#10212b" stroke="#8de3a8" stroke-width="3"/>
-<rect x="7100" y="330" width="9" height="470" rx="4" fill="#8de3a8"/>
-<text x="7126" y="362" fill="#8de3a8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">FILE A</text>
-<text x="7126" y="396" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Standalone PPTX</text>
-<text x="7126" y="426" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Saved in output/</text>
-<text x="7126" y="489" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Checked on its own</text>
+<g class="hover-node" tabindex="0" data-search="standalone pptx saved in output/ checked individually file a">
+<title>Standalone PPTX — Saved in output/; Checked individually</title>
+<rect x="1300" y="160" width="450" height="190" rx="20" fill="#10212b" stroke="#8de3a8" stroke-width="3"/>
+<rect x="1300" y="160" width="9" height="190" rx="4" fill="#8de3a8"/>
+<text x="1326" y="192" fill="#8de3a8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">FILE A</text>
+<text x="1326" y="226" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Standalone PPTX</text>
+<text x="1326" y="256" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Saved in output/</text>
+<text x="1326" y="319" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Checked individually</text>
 </g>
-<g class="hover-node" tabindex="0" data-search="deep agent pptx saved in output/ checked on its own file b">
-<title>Deep Agent PPTX — Saved in output/; Checked on its own</title>
-<rect x="7100" y="890" width="1900" height="470" rx="20" fill="#10212b" stroke="#8de3a8" stroke-width="3"/>
-<rect x="7100" y="890" width="9" height="470" rx="4" fill="#8de3a8"/>
-<text x="7126" y="922" fill="#8de3a8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">FILE B</text>
-<text x="7126" y="956" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Deep Agent PPTX</text>
-<text x="7126" y="986" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Saved in output/</text>
-<text x="7126" y="1049" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Checked on its own</text>
+<g class="hover-node" tabindex="0" data-search="deep agent pptx saved in output/ checked individually file b">
+<title>Deep Agent PPTX — Saved in output/; Checked individually</title>
+<rect x="1300" y="388" width="450" height="190" rx="20" fill="#10212b" stroke="#8de3a8" stroke-width="3"/>
+<rect x="1300" y="388" width="9" height="190" rx="4" fill="#8de3a8"/>
+<text x="1326" y="420" fill="#8de3a8" font-size="12" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">FILE B</text>
+<text x="1326" y="454" fill="#eef6f7" font-size="22" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">Deep Agent PPTX</text>
+<text x="1326" y="484" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Saved in output/</text>
+<text x="1326" y="547" fill="#a4b8c2" font-size="15" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">Checked individually</text>
 </g>
-<path d="M2040 755 L3320 565" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow-teal)"/>
-<path d="M2040 755 L3320 1125" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow-teal)"/>
-<path d="M5680 565 L7070 565" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
-<path d="M5680 1125 L7070 1125" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
-<text x="90" y="1580" fill="#a4b8c2" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">LangSmith records each run&#x27;s model, tool, and skill activity. The app displays both file paths; it does not score or compare the decks.</text>
+<path d="M425 314 L620 255" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow-teal)"/>
+<path d="M425 364 L620 485" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow-teal)"/>
+<path d="M1125 255 L1270 255" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M1125 485 L1270 485" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>
 </svg>

@@ -9,7 +9,7 @@
 <path d="M0 0H10000V14H0Z" fill="#53d6bd"/>
 <text x="80" y="85" fill="#53d6bd" font-size="19" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">NORTHSTAR  /  POWERPOINT STUDIO</text>
 <text x="80" y="150" fill="#eef6f7" font-size="42" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">Project architecture · harness boundaries · function map</text>
-<text x="80" y="195" fill="#a4b8c2" font-size="18" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">43 named runtime functions · larger labels · compact canvas · hover any function for its full call summary</text>
+<text x="80" y="195" fill="#a4b8c2" font-size="18" font-weight="450" font-family="Inter, Segoe UI, Arial, sans-serif">40 named runtime functions · larger labels · compact canvas · hover any function for its full call summary</text>
 <rect x="80" y="325" width="2380" height="170" rx="17" fill="#10212b" stroke="#53d6bd" stroke-width="2"/>
 <text x="100" y="364" fill="#53d6bd" font-size="18" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">01  REQUEST + ORCHESTRATOR</text>
 <text x="100" y="407" fill="#eef6f7" font-size="16" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">UI → Gemini model → generate_both</text>
@@ -36,158 +36,128 @@
 <text x="2656" y="840" fill="#a4b8c2" font-size="13" font-weight="600" font-family="Inter, Segoe UI, Arial, sans-serif">agents + skills</text>
 <circle cx="5190" cy="835" r="6" fill="#8de3a8"/>
 <text x="5206" y="840" fill="#a4b8c2" font-size="13" font-weight="600" font-family="Inter, Segoe UI, Arial, sans-serif">spec + renderer + operations</text>
-<rect x="80" y="865" width="3230" height="2553" rx="17" fill="#0d1c25" stroke="#263e49" stroke-width="2"/>
+<rect x="80" y="865" width="3230" height="2061" rx="17" fill="#0d1c25" stroke="#263e49" stroke-width="2"/>
 <path d="M98 869 H3292" stroke="#53d6bd" stroke-width="5"/>
-<text x="98" y="903" fill="#53d6bd" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">REQUEST + DUAL GENERATION  ·  15 functions</text>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/generation._named_run runnable: any, name: str, tags: list[str] returns any — generate_both">
-<title>deck_agent/generation._named_run | IN: runnable: Any, name: str, tags: list[str] | OUT: returns Any | CALLS: — | CALLED BY: generate_both</title>
-<rect x="95" y="920" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
-<circle cx="112" cy="940" r="5" fill="#5dd5e8"/>
-<text x="127" y="947" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/generation._named_run</text>
-<text x="111" y="975" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · runnable: Any, name: str, tags: list[str]</text>
-<text x="111" y="994" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns Any</text>
-<text x="111" y="1013" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="1032" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · generate_both</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/generation._trace_inputs inputs: dict[str, any] returns dict[str, str] — —">
-<title>deck_agent/generation._trace_inputs | IN: inputs: dict[str, Any] | OUT: returns dict[str, str] | CALLS: — | CALLED BY: —</title>
-<rect x="95" y="1084" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
-<circle cx="112" cy="1104" r="5" fill="#5dd5e8"/>
-<text x="127" y="1111" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/generation._trace_inputs</text>
-<text x="111" y="1139" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · inputs: dict[str, Any]</text>
-<text x="111" y="1158" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, str]</text>
-<text x="111" y="1177" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="1196" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
-</g>
+<text x="98" y="903" fill="#53d6bd" font-size="17" font-weight="760" font-family="Inter, Segoe UI, Arial, sans-serif">REQUEST + DUAL GENERATION  ·  12 functions</text>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/generation._run_deep_agent agent: any, prompt: str, root: path, spec_path: path, output_path: path returns dict[str, any] parse_deck_spec_json, render_spec, inspect_pptx generate_both">
 <title>deck_agent/generation._run_deep_agent | IN: agent: Any, prompt: str, root: Path, spec_path: Path, output_path: Path | OUT: returns dict[str, Any] | CALLS: parse_deck_spec_json, render_spec, inspect_pptx | CALLED BY: generate_both</title>
-<rect x="95" y="1248" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
-<circle cx="112" cy="1268" r="5" fill="#5dd5e8"/>
-<text x="127" y="1275" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/generation._run_deep_agent</text>
-<text x="111" y="1303" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · agent: Any, prompt: str, root: Path, spec_path: Path, output_path: Path</text>
-<text x="111" y="1322" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, Any]</text>
-<text x="111" y="1341" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · parse_deck_spec_json, render_spec, inspect_pptx</text>
-<text x="111" y="1360" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · generate_both</text>
+<rect x="95" y="920" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
+<circle cx="112" cy="940" r="5" fill="#5dd5e8"/>
+<text x="127" y="947" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/generation._run_deep_agent</text>
+<text x="111" y="975" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · agent: Any, prompt: str, root: Path, spec_path: Path, output_path: Path</text>
+<text x="111" y="994" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, Any]</text>
+<text x="111" y="1013" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · parse_deck_spec_json, render_spec, inspect_pptx</text>
+<text x="111" y="1032" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · generate_both</text>
 </g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/generation.generate_both prompt: str, model: any, project_root: path returns dict[str, any] create_standalone_agent, _named_run, inspect_pptx, create_presentation_agent, _run_deep_agent generate_both_from_prompt">
-<title>deck_agent/generation.generate_both | IN: prompt: str, model: Any, project_root: Path | OUT: returns dict[str, Any] | CALLS: create_standalone_agent, _named_run, inspect_pptx, create_presentation_agent, _run_deep_agent | CALLED BY: generate_both_from_prompt</title>
-<rect x="95" y="1412" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
-<circle cx="112" cy="1432" r="5" fill="#5dd5e8"/>
-<text x="127" y="1439" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/generation.generate_both</text>
-<text x="111" y="1467" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · prompt: str, model: Any, project_root: Path</text>
+<g class="function-node hover-node" tabindex="0" data-search="deck_agent/generation.generate_both prompt: str, model: any, project_root: path returns dict[str, any] create_standalone_agent, inspect_pptx, create_presentation_agent, _run_deep_agent generate_both_from_prompt">
+<title>deck_agent/generation.generate_both | IN: prompt: str, model: Any, project_root: Path | OUT: returns dict[str, Any] | CALLS: create_standalone_agent, inspect_pptx, create_presentation_agent, _run_deep_agent | CALLED BY: generate_both_from_prompt</title>
+<rect x="95" y="1084" width="3200" height="154" rx="12" fill="#132834" stroke="#5dd5e8" stroke-width="2"/>
+<circle cx="112" cy="1104" r="5" fill="#5dd5e8"/>
+<text x="127" y="1111" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/generation.generate_both</text>
+<text x="111" y="1139" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · prompt: str, model: Any, project_root: Path</text>
+<text x="111" y="1158" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, Any]</text>
+<text x="111" y="1177" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · create_standalone_agent, inspect_pptx, create_presentation_agent, _run_deep_agent</text>
+<text x="111" y="1196" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · generate_both_from_prompt</text>
+</g>
+<g class="function-node hover-node" tabindex="0" data-search="deck_agent/model.create_chat_model none returns any — generate_both_from_prompt">
+<title>deck_agent/model.create_chat_model | IN: none | OUT: returns Any | CALLS: — | CALLED BY: generate_both_from_prompt</title>
+<rect x="95" y="1248" width="3200" height="154" rx="12" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
+<circle cx="112" cy="1268" r="5" fill="#72b5ff"/>
+<text x="127" y="1275" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/model.create_chat_model</text>
+<text x="111" y="1303" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · none</text>
+<text x="111" y="1322" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns Any</text>
+<text x="111" y="1341" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="111" y="1360" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · generate_both_from_prompt</text>
+</g>
+<g class="function-node hover-node" tabindex="0" data-search="deck_agent/service.generate_both_from_prompt prompt: str, project_root: path returns dict[str, any] create_chat_model, generate_both do_post">
+<title>deck_agent/service.generate_both_from_prompt | IN: prompt: str, project_root: Path | OUT: returns dict[str, Any] | CALLS: create_chat_model, generate_both | CALLED BY: do_POST</title>
+<rect x="95" y="1412" width="3200" height="154" rx="12" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
+<circle cx="112" cy="1432" r="5" fill="#72b5ff"/>
+<text x="127" y="1439" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/service.generate_both_from_prompt</text>
+<text x="111" y="1467" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · prompt: str, project_root: Path</text>
 <text x="111" y="1486" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, Any]</text>
-<text x="111" y="1505" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · create_standalone_agent, _named_run, inspect_pptx, create_presentation_agent, _run_deep_agent</text>
-<text x="111" y="1524" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · generate_both_from_prompt</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/model.resolve_google_api_key none returns str — generate_both_from_prompt">
-<title>deck_agent/model.resolve_google_api_key | IN: none | OUT: returns str | CALLS: — | CALLED BY: generate_both_from_prompt</title>
-<rect x="95" y="1576" width="3200" height="154" rx="12" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
-<circle cx="112" cy="1596" r="5" fill="#72b5ff"/>
-<text x="127" y="1603" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/model.resolve_google_api_key</text>
-<text x="111" y="1631" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · none</text>
-<text x="111" y="1650" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns str</text>
-<text x="111" y="1669" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="1688" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · generate_both_from_prompt</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/model.create_chat_model api_key: str returns any — generate_both_from_prompt">
-<title>deck_agent/model.create_chat_model | IN: api_key: str | OUT: returns Any | CALLS: — | CALLED BY: generate_both_from_prompt</title>
-<rect x="95" y="1740" width="3200" height="154" rx="12" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
-<circle cx="112" cy="1760" r="5" fill="#72b5ff"/>
-<text x="127" y="1767" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/model.create_chat_model</text>
-<text x="111" y="1795" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · api_key: str</text>
-<text x="111" y="1814" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns Any</text>
-<text x="111" y="1833" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="1852" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · generate_both_from_prompt</text>
-</g>
-<g class="function-node hover-node" tabindex="0" data-search="deck_agent/service.generate_both_from_prompt prompt: str, project_root: path returns dict[str, any] resolve_google_api_key, create_chat_model, generate_both do_post">
-<title>deck_agent/service.generate_both_from_prompt | IN: prompt: str, project_root: Path | OUT: returns dict[str, Any] | CALLS: resolve_google_api_key, create_chat_model, generate_both | CALLED BY: do_POST</title>
-<rect x="95" y="1904" width="3200" height="154" rx="12" fill="#132834" stroke="#72b5ff" stroke-width="2"/>
-<circle cx="112" cy="1924" r="5" fill="#72b5ff"/>
-<text x="127" y="1931" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/service.generate_both_from_prompt</text>
-<text x="111" y="1959" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · prompt: str, project_root: Path</text>
-<text x="111" y="1978" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns dict[str, Any]</text>
-<text x="111" y="1997" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · resolve_google_api_key, create_chat_model, generate_both</text>
-<text x="111" y="2016" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · do_POST</text>
+<text x="111" y="1505" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · create_chat_model, generate_both</text>
+<text x="111" y="1524" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · do_POST</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.make_handler project_root: path returns handler — serve">
 <title>deck_agent/ui.make_handler | IN: project_root: Path | OUT: returns Handler | CALLS: — | CALLED BY: serve</title>
-<rect x="95" y="2068" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="2088" r="5" fill="#53d6bd"/>
-<text x="127" y="2095" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler</text>
-<text x="111" y="2123" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · project_root: Path</text>
-<text x="111" y="2142" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns Handler</text>
-<text x="111" y="2161" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="2180" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · serve</text>
+<rect x="95" y="1576" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="1596" r="5" fill="#53d6bd"/>
+<text x="127" y="1603" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler</text>
+<text x="111" y="1631" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · project_root: Path</text>
+<text x="111" y="1650" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · returns Handler</text>
+<text x="111" y="1669" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="111" y="1688" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · serve</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.make_handler.handler.log_message self, format_string, *args side effects / completion — —">
 <title>deck_agent/ui.make_handler.Handler.log_message | IN: self, format_string, *args | OUT: side effects / completion | CALLS: — | CALLED BY: —</title>
-<rect x="95" y="2232" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="2252" r="5" fill="#53d6bd"/>
-<text x="127" y="2259" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler.log_message</text>
-<text x="111" y="2287" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self, format_string, *args</text>
-<text x="111" y="2306" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
-<text x="111" y="2325" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="2344" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
+<rect x="95" y="1740" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="1760" r="5" fill="#53d6bd"/>
+<text x="127" y="1767" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler.log_message</text>
+<text x="111" y="1795" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self, format_string, *args</text>
+<text x="111" y="1814" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
+<text x="111" y="1833" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="111" y="1852" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.make_handler.handler._send self, status: int, body: bytes, content_type: str, extra_headers side effects / completion — _send_json, do_get">
 <title>deck_agent/ui.make_handler.Handler._send | IN: self, status: int, body: bytes, content_type: str, extra_headers | OUT: side effects / completion | CALLS: — | CALLED BY: _send_json, do_GET</title>
-<rect x="95" y="2396" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="2416" r="5" fill="#53d6bd"/>
-<text x="127" y="2423" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler._send</text>
-<text x="111" y="2451" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self, status: int, body: bytes, content_type: str, extra_headers</text>
-<text x="111" y="2470" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
-<text x="111" y="2489" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
-<text x="111" y="2508" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · _send_json, do_GET</text>
+<rect x="95" y="1904" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="1924" r="5" fill="#53d6bd"/>
+<text x="127" y="1931" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler._send</text>
+<text x="111" y="1959" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self, status: int, body: bytes, content_type: str, extra_headers</text>
+<text x="111" y="1978" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
+<text x="111" y="1997" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · —</text>
+<text x="111" y="2016" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · _send_json, do_GET</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.make_handler.handler._send_json self, status: int, data: dict side effects / completion _send do_get, do_post">
 <title>deck_agent/ui.make_handler.Handler._send_json | IN: self, status: int, data: dict | OUT: side effects / completion | CALLS: _send | CALLED BY: do_GET, do_POST</title>
-<rect x="95" y="2560" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="2580" r="5" fill="#53d6bd"/>
-<text x="127" y="2587" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler._send_json</text>
-<text x="111" y="2615" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self, status: int, data: dict</text>
-<text x="111" y="2634" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
-<text x="111" y="2653" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _send</text>
-<text x="111" y="2672" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · do_GET, do_POST</text>
+<rect x="95" y="2068" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="2088" r="5" fill="#53d6bd"/>
+<text x="127" y="2095" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler._send_json</text>
+<text x="111" y="2123" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self, status: int, data: dict</text>
+<text x="111" y="2142" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
+<text x="111" y="2161" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _send</text>
+<text x="111" y="2180" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · do_GET, do_POST</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.make_handler.handler.do_get self side effects / completion _send, _send_json —">
 <title>deck_agent/ui.make_handler.Handler.do_GET | IN: self | OUT: side effects / completion | CALLS: _send, _send_json | CALLED BY: —</title>
-<rect x="95" y="2724" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="2744" r="5" fill="#53d6bd"/>
-<text x="127" y="2751" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler.do_GET</text>
-<text x="111" y="2779" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self</text>
-<text x="111" y="2798" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
-<text x="111" y="2817" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _send, _send_json</text>
-<text x="111" y="2836" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
+<rect x="95" y="2232" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="2252" r="5" fill="#53d6bd"/>
+<text x="127" y="2259" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler.do_GET</text>
+<text x="111" y="2287" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self</text>
+<text x="111" y="2306" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
+<text x="111" y="2325" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _send, _send_json</text>
+<text x="111" y="2344" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.make_handler.handler.do_post self side effects / completion _send_json, generate_both_from_prompt —">
 <title>deck_agent/ui.make_handler.Handler.do_POST | IN: self | OUT: side effects / completion | CALLS: _send_json, generate_both_from_prompt | CALLED BY: —</title>
-<rect x="95" y="2888" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="2908" r="5" fill="#53d6bd"/>
-<text x="127" y="2915" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler.do_POST</text>
-<text x="111" y="2943" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self</text>
-<text x="111" y="2962" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
-<text x="111" y="2981" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _send_json, generate_both_from_prompt</text>
-<text x="111" y="3000" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
+<rect x="95" y="2396" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="2416" r="5" fill="#53d6bd"/>
+<text x="127" y="2423" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.make_handler.Handler.do_POST</text>
+<text x="111" y="2451" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · self</text>
+<text x="111" y="2470" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
+<text x="111" y="2489" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · _send_json, generate_both_from_prompt</text>
+<text x="111" y="2508" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.serve host: str, port: int side effects / completion make_handler main">
 <title>deck_agent/ui.serve | IN: host: str, port: int | OUT: side effects / completion | CALLS: make_handler | CALLED BY: main</title>
-<rect x="95" y="3052" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="3072" r="5" fill="#53d6bd"/>
-<text x="127" y="3079" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.serve</text>
-<text x="111" y="3107" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · host: str, port: int</text>
-<text x="111" y="3126" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
-<text x="111" y="3145" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · make_handler</text>
-<text x="111" y="3164" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main</text>
+<rect x="95" y="2560" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="2580" r="5" fill="#53d6bd"/>
+<text x="127" y="2587" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.serve</text>
+<text x="111" y="2615" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · host: str, port: int</text>
+<text x="111" y="2634" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
+<text x="111" y="2653" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · make_handler</text>
+<text x="111" y="2672" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · main</text>
 </g>
 <g class="function-node hover-node" tabindex="0" data-search="deck_agent/ui.main none side effects / completion serve —">
 <title>deck_agent/ui.main | IN: none | OUT: side effects / completion | CALLS: serve | CALLED BY: —</title>
-<rect x="95" y="3216" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
-<circle cx="112" cy="3236" r="5" fill="#53d6bd"/>
-<text x="127" y="3243" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.main</text>
-<text x="111" y="3271" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · none</text>
-<text x="111" y="3290" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
-<text x="111" y="3309" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · serve</text>
-<text x="111" y="3328" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
+<rect x="95" y="2724" width="3200" height="154" rx="12" fill="#132834" stroke="#53d6bd" stroke-width="2"/>
+<circle cx="112" cy="2744" r="5" fill="#53d6bd"/>
+<text x="127" y="2751" fill="#eef6f7" font-size="17" font-weight="750" font-family="Inter, Segoe UI, Arial, sans-serif">deck_agent/ui.main</text>
+<text x="111" y="2779" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">IN · none</text>
+<text x="111" y="2798" fill="#b8cad1" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">OUT · side effects / completion</text>
+<text x="111" y="2817" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLS · serve</text>
+<text x="111" y="2836" fill="#a9d8cb" font-size="14" font-weight="500" font-family="Inter, Segoe UI, Arial, sans-serif">CALLED BY · —</text>
 </g>
 <rect x="3365" y="865" width="3230" height="1077" rx="17" fill="#0d1c25" stroke="#263e49" stroke-width="2"/>
 <path d="M3383 869 H6577" stroke="#53d6bd" stroke-width="5"/>

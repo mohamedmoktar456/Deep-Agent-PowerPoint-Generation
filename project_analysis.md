@@ -47,22 +47,19 @@ The renderer standardizes the visual system and native PowerPoint objects. Any l
 
 ## Function-level map
 
-The architecture SVG lists **43 named application functions** across the Python runtime. Anonymous browser callbacks are shown in the UI notes but are not counted as named functions. Calls/callers below are statically resolved from source and therefore omit framework dispatch, decorators, dynamic `tool_calls`, and indirect callback invocation.
+The architecture SVG lists **40 named application functions** across the Python runtime. Anonymous browser callbacks are shown in the UI notes but are not counted as named functions. Calls/callers below are statically resolved from source and therefore omit framework dispatch, decorators, dynamic `tool_calls`, and indirect callback invocation.
 
 | Function | Source | Inputs | Output | Direct calls | Direct callers |
 | --- | --- | --- | --- | --- | --- |
-| `deck_agent/agent.make_render_tool` | `deck_agent/agent`:53 | `project_root: Path, output_path: Path` | `returns render_presentation, json.dumps({'ok': True, **result})` | `—` | `create_standalone_agent` |
-| `deck_agent/agent.make_render_tool.render_presentation` | `deck_agent/agent`:57 | `deck_spec_json: str` | `returns str` | `parse_deck_spec_json, render_spec` | `—` |
-| `deck_agent/agent.make_review_tool` | `deck_agent/agent`:69 | `project_root: Path, output_path: Path` | `returns review_presentation, json.dumps(inspect_pptx(target), ensure_ascii=False)` | `—` | `create_standalone_agent` |
-| `deck_agent/agent.make_review_tool.review_presentation` | `deck_agent/agent`:73 | `none` | `returns str` | `inspect_pptx` | `—` |
-| `deck_agent/agent.create_standalone_agent` | `deck_agent/agent`:81 | `model: Any, project_root: Path, output_path: Path, skill_prompt: str` | `returns create_agent(model=model, tools=[make_render_tool(project_root, output_path), make_review_tool(proje…` | `make_render_tool, make_review_tool` | `generate_both` |
-| `deck_agent/agent.create_presentation_agent` | `deck_agent/agent`:100 | `model: Any, project_root: Path, spec_path: str \| Path` | `returns create_deep_agent(model=model, system_prompt=task_prompt, skills=[skill_source], backend=backend, pe…` | `—` | `generate_both` |
-| `deck_agent/generation._named_run` | `deck_agent/generation`:25 | `runnable: Any, name: str, tags: list[str]` | `returns Any` | `—` | `generate_both` |
-| `deck_agent/generation._trace_inputs` | `deck_agent/generation`:32 | `inputs: dict[str, Any]` | `returns dict[str, str]` | `—` | `—` |
-| `deck_agent/generation._run_deep_agent` | `deck_agent/generation`:37 | `agent: Any, prompt: str, root: Path, spec_path: Path, output_path: Path` | `returns dict[str, Any]` | `parse_deck_spec_json, render_spec, inspect_pptx` | `generate_both` |
-| `deck_agent/generation.generate_both` | `deck_agent/generation`:82 | `prompt: str, model: Any, project_root: Path` | `returns dict[str, Any]` | `create_standalone_agent, _named_run, inspect_pptx, create_presentation_agent, _run_deep_agent` | `generate_both_from_prompt` |
-| `deck_agent/model.resolve_google_api_key` | `deck_agent/model`:11 | `none` | `returns str` | `—` | `generate_both_from_prompt` |
-| `deck_agent/model.create_chat_model` | `deck_agent/model`:18 | `api_key: str` | `returns Any` | `—` | `generate_both_from_prompt` |
+| `deck_agent/agent.make_render_tool` | `deck_agent/agent`:50 | `project_root: Path, output_path: Path` | `returns render_presentation, json.dumps({'ok': True, **result})` | `—` | `create_standalone_agent` |
+| `deck_agent/agent.make_render_tool.render_presentation` | `deck_agent/agent`:54 | `deck_spec_json: str` | `returns str` | `parse_deck_spec_json, render_spec` | `—` |
+| `deck_agent/agent.make_review_tool` | `deck_agent/agent`:66 | `project_root: Path, output_path: Path` | `returns review_presentation, json.dumps(inspect_pptx(target), ensure_ascii=False)` | `—` | `create_standalone_agent` |
+| `deck_agent/agent.make_review_tool.review_presentation` | `deck_agent/agent`:70 | `none` | `returns str` | `inspect_pptx` | `—` |
+| `deck_agent/agent.create_standalone_agent` | `deck_agent/agent`:78 | `model: Any, project_root: Path, output_path: Path, skill_prompt: str` | `returns create_agent(model=model, tools=[make_render_tool(project_root, output_path), make_review_tool(proje…` | `make_render_tool, make_review_tool` | `generate_both` |
+| `deck_agent/agent.create_presentation_agent` | `deck_agent/agent`:97 | `model: Any, project_root: Path, spec_path: str \| Path` | `returns create_deep_agent(model=model, system_prompt=task_prompt, skills=[skill_source], backend=backend, pe…` | `—` | `generate_both` |
+| `deck_agent/generation._run_deep_agent` | `deck_agent/generation`:24 | `agent: Any, prompt: str, root: Path, spec_path: Path, output_path: Path` | `returns dict[str, Any]` | `parse_deck_spec_json, render_spec, inspect_pptx` | `generate_both` |
+| `deck_agent/generation.generate_both` | `deck_agent/generation`:63 | `prompt: str, model: Any, project_root: Path` | `returns dict[str, Any]` | `create_standalone_agent, inspect_pptx, create_presentation_agent, _run_deep_agent` | `generate_both_from_prompt` |
+| `deck_agent/model.create_chat_model` | `deck_agent/model`:17 | `none` | `returns Any` | `—` | `generate_both_from_prompt` |
 | `deck_agent/models.ChartData.validate_series` | `deck_agent/models`:36 | `self` | `returns ChartData` | `—` | `—` |
 | `deck_agent/models.TableData.validate_rows` | `deck_agent/models`:50 | `self` | `returns TableData` | `—` | `—` |
 | `deck_agent/models.ContentSlide.validate_layout_content` | `deck_agent/models`:81 | `self` | `returns ContentSlide` | `—` | `—` |
@@ -84,7 +81,7 @@ The architecture SVG lists **43 named application functions** across the Python 
 | `deck_agent/renderer._timeline` | `deck_agent/renderer`:281 | `slide: Any, item: Any` | `returns None` | `_line, _shape, _text` | `render_spec` |
 | `deck_agent/renderer._insight` | `deck_agent/renderer`:295 | `slide: Any, item: Any` | `returns None` | `_shape, _text` | `render_spec` |
 | `deck_agent/renderer.render_spec` | `deck_agent/renderer`:304 | `spec: dict[str, Any], output_path: str \| Path, project_root: Path` | `returns dict[str, Any]` | `project_path, _cover, _header, _metrics, _chart, _table, _columns, _timeline, _insight, _chrome` | `render_presentation, _run_deep_agent` |
-| `deck_agent/service.generate_both_from_prompt` | `deck_agent/service`:14 | `prompt: str, project_root: Path` | `returns dict[str, Any]` | `resolve_google_api_key, create_chat_model, generate_both` | `do_POST` |
+| `deck_agent/service.generate_both_from_prompt` | `deck_agent/service`:14 | `prompt: str, project_root: Path` | `returns dict[str, Any]` | `create_chat_model, generate_both` | `do_POST` |
 | `deck_agent/ui.make_handler` | `deck_agent/ui`:21 | `project_root: Path` | `returns Handler` | `—` | `serve` |
 | `deck_agent/ui.make_handler.Handler.log_message` | `deck_agent/ui`:25 | `self, format_string, *args` | `side effects / completion` | `—` | `—` |
 | `deck_agent/ui.make_handler.Handler._send` | `deck_agent/ui`:29 | `self, status: int, body: bytes, content_type: str, extra_headers` | `side effects / completion` | `—` | `_send_json, do_GET` |

@@ -55,13 +55,7 @@ The diagram below is a vector image. [Open the full interactive workflow](dual_g
 
 ## 🏗️ Project architecture
 
-This architecture map shows the application modules, agent paths, shared skills, and their connections. [Open the SVG at full size](project_architecture.svg) or [search and zoom in the interactive maps](project_maps.html).
-
-<p align="center">
-  <a href="project_architecture.svg">
-    <img src="project_architecture.svg" alt="Project architecture map showing the UI, generation service, Standalone and Deep Agent paths, shared skills, renderer, and validation" width="100%">
-  </a>
-</p>
+The complete source-level map contains every named function, so it is best explored in the [interactive project maps](project_maps.html), where search, hover, and zoom keep labels readable. You can also [open the full architecture SVG](project_architecture.svg).
 
 ## 🚀 Run locally
 

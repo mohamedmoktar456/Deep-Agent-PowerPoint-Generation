@@ -194,7 +194,7 @@ def inventory() -> list[dict[str, object]]:
 
 
 def _short_ids(values: list[str], max_chars: int = 150) -> str:
-    labels = [value.split(".")[-1] for value in values]
+    labels = list(dict.fromkeys(value.split(".")[-1] for value in values))
     result = ", ".join(labels) or "—"
     return result if len(result) <= max_chars else result[: max_chars - 1] + "…"
 
@@ -207,9 +207,9 @@ def _function_card(row: dict[str, object], x: int, y: int, width: int, height: i
     out_text = str(row["output"]).replace("|", "/")
     fields = [
         ("IN", in_text, "#b8cad1"),
-        ("OUT", out_text, "#b8cad1"),
-        ("CALLS", _short_ids(calls), "#a9d8cb"),
-        ("CALLED BY", _short_ids(callers), "#a9d8cb"),
+        ("OUT", out_text if out_text != "side effects / completion" else "", "#b8cad1"),
+        ("CALLS", _short_ids(calls) if calls else "", "#a9d8cb"),
+        ("CALLED BY", _short_ids(callers) if callers else "", "#a9d8cb"),
     ]
     searchable = " ".join([full_id, in_text, out_text, _short_ids(calls), _short_ids(callers)])
     lines = [f'<g class="function-node hover-node" tabindex="0" data-search="{esc(searchable.lower())}">']
@@ -221,6 +221,8 @@ def _function_card(row: dict[str, object], x: int, y: int, width: int, height: i
     baseline = y + 55
     max_chars = max(70, int((width - 30) / 8.1))
     for label, value, color in fields:
+        if not value:
+            continue
         wrapped = wrap(f"{label} · {value}", max_chars)
         for wrapped_line in wrapped[:2]:
             lines.append(text(x + 16, baseline, wrapped_line, 14, color, 500))
@@ -305,101 +307,79 @@ def _node(x: int, y: int, w: int, h: int, title: str, lines: list[str], accent: 
 
 
 def generate_workflow() -> str:
-    width, height = 9800, 4450
-    parts = svg_start("Execution workflow", "End-to-end user prompt flow through Standalone and Deep Agent, host rendering, review, and result summary", width, height)
-    parts.extend([text(90, 92, "EXECUTION TRACE", 19, "#53d6bd", 760), text(90, 158, "One prompt · two agent setups · one shared PowerPoint skill", 42, INK, 760)])
-    # Legend: every arrow uses the encoding stated here.
-    parts.append('<path d="M95 230 H190" stroke="#b9cbd3" stroke-width="3" marker-end="url(#arrow)"/>')
-    parts.append(text(205, 236, "solid: executed hand-off", 14, MUTED, 500))
-    parts.append('<path d="M470 230 H565" stroke="#c0a0ff" stroke-width="3" stroke-dasharray="10 10" marker-end="url(#arrow-teal)"/>')
-    parts.append(text(580, 236, "dashed: skill/config association", 14, MUTED, 500))
-    parts.append('<path d="M980 230 H1075" stroke="#f1c46d" stroke-width="3" stroke-dasharray="2 8" marker-end="url(#arrow-teal)"/>')
-    parts.append(text(1090, 236, "dotted: conditional retry", 14, MUTED, 500))
-    parts.append(text(90, 292, "COMMON INPUT", 15, PALETTE["ui"], 760))
-    parts.extend(_node(90, 315, 2600, 240, "Prompt interface + API", ["index.html → do_POST → generate_both_from_prompt", "Google key stays server-side"], PALETTE["ui"], "Input"))
-    parts.extend(_node(3520, 315, 2600, 240, "One Google model instance", ["Same brief and model for both paths", "Provider: Google AI Studio"], PALETTE["service"], "Shared"))
-    parts.extend(_node(6950, 315, 2760, 240, "generate_both", ["Runs both paths from the same brief", "Saves two PPTX files"], PALETTE["deep_agent"], "Orchestrator"))
-    parts.append(arrow(2705, 435, 3500, 435))
-    parts.append(arrow(6135, 435, 6930, 435))
+    width, height = 1800, 1120
+    parts = svg_start("Execution workflow", "The same user prompt runs through Standalone and Deep Agent, with visible skill/tool handoffs, repair loops, and two independently saved decks", width, height)
+    parts.extend([text(48, 58, "POWERPOINT STUDIO / EXECUTION WORKFLOW", 14, "#53d6bd", 760), text(48, 100, "One brief. Two agent paths. Two editable decks.", 30, INK, 760)])
+    parts.extend([text(48, 136, "SOLID  Executed hand-off", 14, MUTED, 600), text(340, 136, "DASHED  Skill/config input", 14, MUTED, 600), text(680, 136, "DOTTED  Conditional retry", 14, MUTED, 600)])
+    parts.append(arrow(260, 131, 318, 131))
+    parts.append(arrow(586, 131, 656, 131, color=PALETTE["skills"], dash="8 7"))
+    parts.append(arrow(914, 131, 982, 131, color="#f1c46d", dash="2 7"))
 
-    # Standalone row: setup inputs are dashed; agent/tool execution is solid.
-    parts.append(box(90, 650, 9620, 1020, "#0b1b25", "#493c62", 24, 2))
-    parts.append(text(125, 700, "PATH A  ·  STANDALONE / FIXED TOOLSET", 20, PALETTE["agent"], 760))
-    ax = [150, 2540, 4930, 7320]
-    aw = 2220
-    nodes_a = [
-        ("Supplied skill set", ["powerpoint-generation", "Contract + research + review"], PALETTE["skills"], "Same main skill"),
-        ("create_agent", ["Regular LangChain agent", "App passes two fixed tools"], PALETTE["agent"], "Agent"),
-        ("Agent calls tools", ["render_presentation → review_presentation", "Errors can return for repair"], PALETTE["service"], "Tool calls"),
-        ("Standalone output", ["Editable PPTX saved under output/", "Host inspector records structure"], PALETTE["renderer"], "Saved file"),
-    ]
-    for i, (title, detail, accent, badge) in enumerate(nodes_a):
-        parts.extend(_node(ax[i], 785, aw, 430, title, detail, accent, badge))
-        if i >= 2:
-            parts.append(arrow(ax[i - 1] + aw + 12, 1000, ax[i] - 14, 1000))
-    parts.append(arrow(ax[0] + aw + 12, 1000, ax[1] - 14, 1000, color=PALETTE["agent"], dash="10 10", marker="arrow-teal"))
-    parts.append('<path d="M8330 555 V610 H3650 V770" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>')
-    parts.append('<path d="M8330 555 V1710 H3650 V1885" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>')
-    # Standalone tool feedback returns to its agent when an error is reported.
-    parts.append('<path d="M6040 1225 V1500 H3650 V1225" fill="none" stroke="#f1c46d" stroke-width="3" stroke-dasharray="2 8" marker-end="url(#arrow-teal)"/>')
-    parts.append(text(4080, 1483, "tool error → repair → retry", 14, "#f1c46d", 650))
+    # Shared brief and model dispatch.
+    parts.extend(_node(48, 168, 500, 116, "Prompt UI + server", ["One user brief; key stays server-side"], PALETTE["ui"], "Shared input"))
+    parts.extend(_node(650, 168, 500, 116, "generate_both", ["One model instance; invokes both paths"], PALETTE["service"], "Orchestrator"))
+    parts.extend(_node(1252, 168, 500, 116, "Two separate outputs", ["Each deck is checked on its own"], PALETTE["renderer"], "Result"))
+    parts.append(arrow(560, 226, 636, 226))
+    parts.append(arrow(1162, 226, 1238, 226))
 
-    # Deep Agent row: harness tools are supplied by the framework, not custom PPTX tools.
-    parts.append(box(90, 1760, 9620, 1090, "#0b1b25", "#36566b", 24, 2))
-    parts.append(text(125, 1810, "PATH B  ·  LANGCHAIN DEEP AGENT / HARNESS-NATIVE TOOLS", 20, PALETTE["deep_agent"], 760))
-    bx = [150, 2540, 4930, 7320]
-    nodes_b = [
-        ("Shared skill folder", ["Same PowerPoint skill", "SkillsMiddleware discovers SKILL.md files"], PALETTE["skills"], "Skill middleware"),
-        ("create_deep_agent", ["No custom tools= argument", "Harness default middleware only"], PALETTE["agent"], "Harness"),
-        ("Model chooses + writes", ["Reads 1–3 specialist skills", "Filesystem + task delegation", "Writes DeckSpec; no shell"], PALETTE["service"], "Agent calls"),
-        ("Host render + review", ["Renderer + inspect_pptx", "Validation feedback can retry ×3"], PALETTE["renderer"], "Application"),
+    # The same brief branches into aligned, color-coded paths.
+    rows = [
+        ("PATH A  /  STANDALONE", 328, PALETTE["agent"], [
+            ("Shared PowerPoint skill", "Fixed baseline guidance", PALETTE["skills"]),
+            ("LangChain agent", "App supplies renderer + review tools", PALETTE["agent"]),
+            ("Render + inspect", "Tool errors return to the agent", PALETTE["service"]),
+            ("Standalone PPTX", "Saved under output/", PALETTE["renderer"]),
+        ]),
+        ("PATH B  /  DEEP AGENT", 610, PALETTE["deep_agent"], [
+            ("Same PowerPoint skill", "Harness skill middleware", PALETTE["skills"]),
+            ("Deep Agent harness", "Built-in filesystem, planning, task tools", PALETTE["agent"]),
+            ("Write DeckSpec", "Host renders and inspects; repair up to 3 times", PALETTE["service"]),
+            ("Deep Agent PPTX", "Saved under output/", PALETTE["renderer"]),
+        ]),
     ]
-    for i, (title, detail, accent, badge) in enumerate(nodes_b):
-        parts.extend(_node(bx[i], 1900, aw, 430, title, detail, accent, badge))
-        if i >= 2:
-            parts.append(arrow(bx[i - 1] + aw + 12, 2115, bx[i] - 14, 2115))
-    parts.append(arrow(bx[0] + aw + 12, 2115, bx[1] - 14, 2115, color=PALETTE["agent"], dash="10 10", marker="arrow-teal"))
-    # Explicit retry loop: failed host inspection is sent back to the Deep Agent for DeckSpec repair.
-    parts.append('<path d="M8430 2335 V2710 H6040 V2335" fill="none" stroke="#f1c46d" stroke-width="4" stroke-dasharray="2 8" marker-end="url(#arrow-teal)"/>')
-    parts.append(text(6460, 2693, "invalid DeckSpec / PPTX → repair → render again (max 3 attempts)", 15, "#f1c46d", 700))
+    node_x = [48, 490, 932, 1374]
+    for label, y, accent, nodes in rows:
+        parts.append(text(48, y - 14, label, 15, accent, 760))
+        for i, (title, subtitle, color) in enumerate(nodes):
+            parts.extend(_node(node_x[i], y, 378, 154, title, [subtitle], color, f"Step {i+1}"))
+            if i:
+                parts.append(arrow(node_x[i-1] + 390, y + 82, node_x[i] - 12, y + 82))
 
-    # Review and outputs.
-    parts.append(box(90, 2940, 9620, 900, "#101e26", "#314550", 22, 2))
-    parts.append(text(125, 2990, "TWO DECKS + SAVE", 17, "#f1c46d", 760))
-    output_nodes = [
-        ("Standalone PPTX", "Shared PowerPoint skill + fixed application tools", PALETTE["agent"]),
-        ("Deep Agent PPTX", "Shared skill + harness-selected specialist skills", PALETTE["deep_agent"]),
-    ]
-    for i, (title, subtitle, accent) in enumerate(output_nodes):
-        x = 150 + i * 4780
-        parts.append(box(x, 3060, 4550, 500, CARD, accent, 15, 2))
-        parts.append(text(x + 22, 3115, title, 19, accent, 750))
-        for j, line in enumerate(wrap(subtitle, 58)):
-            parts.append(text(x + 22, 3165 + j * 25, line, 15, MUTED, 500))
-    parts.append(arrow(4900, 2845, 4900, 2920))
-    parts.append(text(90, 3910, "The host checks each generated deck separately, then shows both saved files. No side-by-side score or result comparison is produced.", 15, MUTED, 450))
+    # The orchestrator fans the same brief out to both agent paths.
+    parts.append('<path d="M900 284 V302 H237 V316" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>')
+    parts.append('<path d="M900 284 V590 H237 V598" fill="none" stroke="#8ca8b3" stroke-width="3" marker-end="url(#arrow)"/>')
+
+    # Show real retry edges with dotted arrows and labels.
+    parts.append('<path d="M1120 490 V534 H685 V490" fill="none" stroke="#f1c46d" stroke-width="3" stroke-dasharray="2 7" marker-end="url(#arrow-teal)"/>')
+    parts.append(text(775, 530, "Tool error / repair", 13, "#f1c46d", 650))
+    parts.append('<path d="M1562 772 V826 H1125 V772" fill="none" stroke="#f1c46d" stroke-width="3" stroke-dasharray="2 7" marker-end="url(#arrow-teal)"/>')
+    parts.append(text(1165, 822, "Invalid spec: repair and render again (max 3)", 13, "#f1c46d", 650))
+
+    # Both successful branches feed the final response/output area.
+    parts.append('<path d="M1752 405 H1770 V858 H1700" fill="none" stroke="#8de3a8" stroke-width="3" marker-end="url(#arrow)"/>')
+    parts.append('<path d="M1752 687 H1782 V870 H1700" fill="none" stroke="#8de3a8" stroke-width="3" marker-end="url(#arrow)"/>')
+    parts.extend(_node(48, 886, 1704, 132, "Files shown in the UI", ["Standalone and Deep Agent PowerPoints are saved separately; no output comparison is generated."], PALETTE["skills"], "Completion"))
     parts.append("</svg>")
     return "\n".join(parts)
 
 
 def generate_paths() -> str:
-    width, height = 9200, 1800
+    width, height = 1800, 620
     parts = svg_start("Dual PowerPoint generation paths", "The same user brief is sent through Standalone and Deep Agent, producing separate PowerPoint files without result scoring", width, height)
     parts.extend([
-        text(90, 100, "TWO-PATH GENERATION", 19, "#53d6bd", 760),
-        text(90, 170, "One brief in · two independent PowerPoint files out", 42, INK, 760),
-        text(90, 230, "Both agents receive the same user prompt and Gemini model. Each deck is checked individually.", 18, MUTED, 500),
+        text(50, 48, "POWERPOINT STUDIO / DUAL GENERATION", 14, "#53d6bd", 760),
+        text(50, 94, "One brief in. Two editable decks out.", 30, INK, 760),
+        text(50, 128, "Same prompt and model; each path runs independently and each file is checked on its own.", 16, MUTED, 500),
     ])
-    parts.extend(_node(120, 520, 1900, 470, "User brief", ["One prompt from the UI", "No model or key fields"], PALETTE["ui"], "Input"))
-    parts.extend(_node(3350, 330, 2300, 470, "Standalone", ["Shared PowerPoint skill", "Fixed renderer and review tools"], PALETTE["agent"], "Path A"))
-    parts.extend(_node(3350, 890, 2300, 470, "LangChain Deep Agent", ["Same PowerPoint skill", "Harness tools and selected specialist skills"], PALETTE["deep_agent"], "Path B"))
-    parts.extend(_node(7100, 330, 1900, 470, "Standalone PPTX", ["Saved in output/", "Checked on its own"], PALETTE["renderer"], "File A"))
-    parts.extend(_node(7100, 890, 1900, 470, "Deep Agent PPTX", ["Saved in output/", "Checked on its own"], PALETTE["renderer"], "File B"))
-    parts.append(arrow(2040, 755, 3320, 565, marker="arrow-teal"))
-    parts.append(arrow(2040, 755, 3320, 1125, marker="arrow-teal"))
-    parts.append(arrow(5680, 565, 7070, 565))
-    parts.append(arrow(5680, 1125, 7070, 1125))
-    parts.append(text(90, 1580, "LangSmith records each run's model, tool, and skill activity. The app displays both file paths; it does not score or compare the decks.", 16, MUTED, 500))
+    parts.extend(_node(50, 244, 360, 190, "User brief", ["One prompt from the UI"], PALETTE["ui"], "Input"))
+    parts.extend(_node(650, 160, 460, 190, "Standalone", ["Shared PowerPoint skill", "Fixed renderer + review tools"], PALETTE["agent"], "Path A"))
+    parts.extend(_node(650, 388, 460, 190, "LangChain Deep Agent", ["Same PowerPoint skill", "Harness + selected specialist skills"], PALETTE["deep_agent"], "Path B"))
+    parts.extend(_node(1300, 160, 450, 190, "Standalone PPTX", ["Saved in output/", "Checked individually"], PALETTE["renderer"], "File A"))
+    parts.extend(_node(1300, 388, 450, 190, "Deep Agent PPTX", ["Saved in output/", "Checked individually"], PALETTE["renderer"], "File B"))
+    parts.append(arrow(425, 314, 620, 255, marker="arrow-teal"))
+    parts.append(arrow(425, 364, 620, 485, marker="arrow-teal"))
+    parts.append(arrow(1125, 255, 1270, 255))
+    parts.append(arrow(1125, 485, 1270, 485))
     parts.append("</svg>")
     return "\n".join(parts)
 
